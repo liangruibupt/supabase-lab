@@ -284,6 +284,8 @@ flowchart TB
 | 16XL | 3,730 | 64 vCPU 独占 | 256 GB | 500 | 12,000 |
 | >16XL | 联系销售 | 定制 | 定制 | 定制 | 定制 |
 
+> 实测（实验 4）：在 Free 项目上（文档对应 Nano，连接数与 Micro 相同）验证了 `max_connections=60`、共享池客户端上限 200（第 201 个报 `EMAXCONN`）、session 模式上限 = pool size 15（第 16 个报 `EMAXCONNSESSION`）。平台服务自己占约 10–12 个连接，另有 3 个 superuser 保留位，所以应用能开的直连约 47 个（[实验 4](../experiments/04-coldstart-pooling/README.md)）。
+
 Medium 及以下是**共享 CPU**，性能有波动；要稳定性能至少选 Large。
 
 ### 5.3 磁盘
@@ -399,7 +401,7 @@ Medium 及以下是**共享 CPU**，性能有波动；要稳定性能至少选 L
 | **transaction 模式 + 会话特性** | prepared statement 报错、`LISTEN/NOTIFY` 失效、postgres.js pipelining 挂起或结果错位 | 按驱动关闭 prepared statement；需要会话状态就用直连或 session 模式 |
 | **IPv4-only 网络直连失败** | 连不上 `db.<ref>.supabase.co` | 用共享池，或买 IPv4 add-on |
 | **Free 项目被暂停** | Demo 突然不可用，冷启动恢复要时间 | 生产用 Pro；或保持每天有真实请求（官方不保证"保活脚本"一定有效） |
-| **Edge Functions 冷启动与限额** | 首次请求延迟；2 s CPU、256 MB 内存限制下重计算失败 | 重 CPU 任务放别处；冷启动具体时延官方未给统一数字（未查证） |
+| **Edge Functions 冷启动与限额** | 首次请求延迟；2 s CPU、256 MB 内存限制下重计算失败 | 重 CPU 任务放别处；官方没给统一冷启动数字。实测（实验 4）：isolate 启动 22–34 ms，但空闲 1 分钟后就已是冷启动；trivial 函数冷调用 119–413 ms、热调用 p50 25 ms，带 supabase-js 查库的函数冷调用多约 0.16–1 s；函数不在数据库所在区域执行时，跨区域调用比冷启动更慢（[实验 4](../experiments/04-coldstart-pooling/README.md)） |
 | **Egress 费用** | 数据库、Auth、Storage、函数、Realtime、Log Drain 出口都计费；Pro 超出 250 GB 后 $0.09/GB | 能走 CDN 缓存的走缓存（$0.03/GB）；避免大结果集直出客户端；看 Usage 页（[Manage Egress](https://supabase.com/docs/guides/platform/manage-your-usage/egress)） |
 | **多项目成本** | 每个项目都要独立算力费，只有一个 Micro 被 credits 抵掉 | 规划项目数；开发环境优先用 Branching 或本地 CLI |
 | **共享 CPU 规格性能抖动** | Micro/Small/Medium 是共享 CPU | 生产稳定负载用 Large 以上 |

@@ -1,0 +1,1610 @@
+{
+  "hold_s": 4,
+  "baseline_activity": {
+    "total": 18,
+    "rows": [
+      {
+        "usename": "(bg)",
+        "app": "-",
+        "count": 6
+      },
+      {
+        "usename": "authenticator",
+        "app": "PostgREST 17.1",
+        "count": 2
+      },
+      {
+        "usename": "postgres",
+        "app": "Supavisor",
+        "count": 2
+      },
+      {
+        "usename": "supabase_admin",
+        "app": "-",
+        "count": 1
+      },
+      {
+        "usename": "postgres",
+        "app": "pg_net 0.20.4",
+        "count": 1
+      },
+      {
+        "usename": "pgbouncer",
+        "app": "-",
+        "count": 1
+      },
+      {
+        "usename": "supabase_admin",
+        "app": "pg_cron scheduler",
+        "count": 1
+      },
+      {
+        "usename": "postgres",
+        "app": "mgmt-api",
+        "count": 1
+      },
+      {
+        "usename": "supabase_admin",
+        "app": "postgres_exporter",
+        "count": 1
+      },
+      {
+        "usename": "supabase_auth_admin",
+        "app": "-",
+        "count": 1
+      },
+      {
+        "usename": "pgbouncer",
+        "app": "Supavisor (auth_query)",
+        "count": 1
+      }
+    ]
+  },
+  "db_limits": [
+    {
+      "name": "max_connections",
+      "setting": "60"
+    },
+    {
+      "name": "reserved_connections",
+      "setting": "0"
+    },
+    {
+      "name": "superuser_reserved_connections",
+      "setting": "3"
+    }
+  ],
+  "role": [
+    {
+      "rolname": "postgres",
+      "rolsuper": false,
+      "rolconnlimit": -1
+    },
+    {
+      "rolname": "supabase_admin",
+      "rolsuper": true,
+      "rolconnlimit": -1
+    }
+  ],
+  "modes": {
+    "direct": [
+      {
+        "count": 10,
+        "ok": 10,
+        "failed": 0,
+        "errors": {},
+        "wall_ms": 4183.560150999998,
+        "_http": 200,
+        "_edge_region": "ap-northeast-2",
+        "connect_plus_hold_ms": {
+          "n": 10,
+          "p50": 4181.7,
+          "p95": 4183.3,
+          "p99": 4183.4,
+          "min": 4176.6,
+          "max": 4183.4,
+          "mean": 4180.8
+        },
+        "activity_during": {
+          "total": 26,
+          "rows": [
+            {
+              "usename": "postgres",
+              "app": "exp4-probe",
+              "count": 10
+            },
+            {
+              "usename": "(bg)",
+              "app": "-",
+              "count": 6
+            },
+            {
+              "usename": "postgres",
+              "app": "Supavisor",
+              "count": 2
+            },
+            {
+              "usename": "postgres",
+              "app": "pg_net 0.20.4",
+              "count": 1
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "pg_cron scheduler",
+              "count": 1
+            },
+            {
+              "usename": "authenticator",
+              "app": "PostgREST 17.1",
+              "count": 1
+            },
+            {
+              "usename": "postgres",
+              "app": "mgmt-api",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "postgres_exporter",
+              "count": 1
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "Supavisor (auth_query)",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "-",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "count": 20,
+        "ok": 20,
+        "failed": 0,
+        "errors": {},
+        "wall_ms": 4242.757872000002,
+        "_http": 200,
+        "_edge_region": "ap-northeast-2",
+        "connect_plus_hold_ms": {
+          "n": 20,
+          "p50": 4204.4,
+          "p95": 4240.1,
+          "p99": 4242.2,
+          "min": 4166.5,
+          "max": 4242.7,
+          "mean": 4209.4
+        },
+        "activity_during": {
+          "total": 36,
+          "rows": [
+            {
+              "usename": "postgres",
+              "app": "exp4-probe",
+              "count": 20
+            },
+            {
+              "usename": "(bg)",
+              "app": "-",
+              "count": 6
+            },
+            {
+              "usename": "postgres",
+              "app": "Supavisor",
+              "count": 2
+            },
+            {
+              "usename": "postgres",
+              "app": "pg_net 0.20.4",
+              "count": 1
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "pg_cron scheduler",
+              "count": 1
+            },
+            {
+              "usename": "authenticator",
+              "app": "PostgREST 17.1",
+              "count": 1
+            },
+            {
+              "usename": "postgres",
+              "app": "mgmt-api",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "postgres_exporter",
+              "count": 1
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "Supavisor (auth_query)",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "-",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "count": 30,
+        "ok": 30,
+        "failed": 0,
+        "errors": {},
+        "wall_ms": 4323.063779,
+        "_http": 200,
+        "_edge_region": "ap-northeast-2",
+        "connect_plus_hold_ms": {
+          "n": 30,
+          "p50": 4317.9,
+          "p95": 4322.3,
+          "p99": 4322.7,
+          "min": 4275.2,
+          "max": 4322.7,
+          "mean": 4306.4
+        },
+        "activity_during": {
+          "total": 47,
+          "rows": [
+            {
+              "usename": "postgres",
+              "app": "exp4-probe",
+              "count": 30
+            },
+            {
+              "usename": "(bg)",
+              "app": "-",
+              "count": 6
+            },
+            {
+              "usename": "postgres",
+              "app": "Supavisor",
+              "count": 2
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "postgres",
+              "app": "pg_net 0.20.4",
+              "count": 1
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "pg_cron scheduler",
+              "count": 1
+            },
+            {
+              "usename": "authenticator",
+              "app": "PostgREST 17.1",
+              "count": 1
+            },
+            {
+              "usename": "postgres",
+              "app": "mgmt-api",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "postgres_exporter",
+              "count": 1
+            },
+            {
+              "usename": "supabase_auth_admin",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "Supavisor (auth_query)",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "count": 40,
+        "ok": 40,
+        "failed": 0,
+        "errors": {},
+        "wall_ms": 4742.311438000001,
+        "_http": 200,
+        "_edge_region": "ap-northeast-2",
+        "connect_plus_hold_ms": {
+          "n": 40,
+          "p50": 4633.6,
+          "p95": 4701.4,
+          "p99": 4742.1,
+          "min": 4329.7,
+          "max": 4742.2,
+          "mean": 4594.9
+        },
+        "activity_during": {
+          "total": 58,
+          "rows": [
+            {
+              "usename": "postgres",
+              "app": "exp4-probe",
+              "count": 40
+            },
+            {
+              "usename": "(bg)",
+              "app": "-",
+              "count": 6
+            },
+            {
+              "usename": "authenticator",
+              "app": "PostgREST 17.1",
+              "count": 2
+            },
+            {
+              "usename": "postgres",
+              "app": "Supavisor",
+              "count": 2
+            },
+            {
+              "usename": "postgres",
+              "app": "pg_net 0.20.4",
+              "count": 1
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "pg_cron scheduler",
+              "count": 1
+            },
+            {
+              "usename": "postgres",
+              "app": "mgmt-api",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "postgres_exporter",
+              "count": 1
+            },
+            {
+              "usename": "supabase_auth_admin",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "Supavisor (auth_query)",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "-",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "count": 45,
+        "ok": 45,
+        "failed": 0,
+        "errors": {},
+        "wall_ms": 4404.149411999999,
+        "_http": 200,
+        "_edge_region": "ap-northeast-2",
+        "connect_plus_hold_ms": {
+          "n": 45,
+          "p50": 4373.1,
+          "p95": 4402.1,
+          "p99": 4403.3,
+          "min": 4308.8,
+          "max": 4404.1,
+          "mean": 4376.3
+        },
+        "activity_during": {
+          "total": 63,
+          "rows": [
+            {
+              "usename": "postgres",
+              "app": "exp4-probe",
+              "count": 45
+            },
+            {
+              "usename": "(bg)",
+              "app": "-",
+              "count": 6
+            },
+            {
+              "usename": "authenticator",
+              "app": "PostgREST 17.1",
+              "count": 2
+            },
+            {
+              "usename": "postgres",
+              "app": "Supavisor",
+              "count": 2
+            },
+            {
+              "usename": "postgres",
+              "app": "pg_net 0.20.4",
+              "count": 1
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "pg_cron scheduler",
+              "count": 1
+            },
+            {
+              "usename": "postgres",
+              "app": "mgmt-api",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "postgres_exporter",
+              "count": 1
+            },
+            {
+              "usename": "supabase_auth_admin",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "Supavisor (auth_query)",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "-",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "count": 50,
+        "ok": 47,
+        "failed": 3,
+        "errors": {
+          "remaining connection slots are reserved for roles with the SUPERUSER attribute": 3
+        },
+        "wall_ms": 4472.581426000001,
+        "_http": 200,
+        "_edge_region": "ap-northeast-2",
+        "connect_plus_hold_ms": {
+          "n": 47,
+          "p50": 4444.2,
+          "p95": 4471.5,
+          "p99": 4472.4,
+          "min": 4328.2,
+          "max": 4472.5,
+          "mean": 4424.9
+        },
+        "activity_during": {
+          "total": 65,
+          "rows": [
+            {
+              "usename": "postgres",
+              "app": "exp4-probe",
+              "count": 47
+            },
+            {
+              "usename": "(bg)",
+              "app": "-",
+              "count": 6
+            },
+            {
+              "usename": "authenticator",
+              "app": "PostgREST 17.1",
+              "count": 2
+            },
+            {
+              "usename": "postgres",
+              "app": "Supavisor",
+              "count": 2
+            },
+            {
+              "usename": "postgres",
+              "app": "pg_net 0.20.4",
+              "count": 1
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "pg_cron scheduler",
+              "count": 1
+            },
+            {
+              "usename": "postgres",
+              "app": "mgmt-api",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "postgres_exporter",
+              "count": 1
+            },
+            {
+              "usename": "supabase_auth_admin",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "Supavisor (auth_query)",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "-",
+              "count": 1
+            }
+          ]
+        }
+      }
+    ],
+    "session": [
+      {
+        "count": 5,
+        "ok": 5,
+        "failed": 0,
+        "open_at_peak": 5,
+        "errors": {},
+        "connect_ms": {
+          "n": 5,
+          "p50": 1248.4,
+          "p95": 1287.9,
+          "p99": 1294.9,
+          "min": 1235.1,
+          "max": 1296.7,
+          "mean": 1254.7
+        },
+        "wall_ms": 5303,
+        "activity_during": {
+          "total": 23,
+          "rows": [
+            {
+              "usename": "postgres",
+              "app": "Supavisor",
+              "count": 7
+            },
+            {
+              "usename": "(bg)",
+              "app": "-",
+              "count": 6
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "Supavisor (auth_query)",
+              "count": 2
+            },
+            {
+              "usename": "postgres",
+              "app": "pg_net 0.20.4",
+              "count": 1
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "pg_cron scheduler",
+              "count": 1
+            },
+            {
+              "usename": "authenticator",
+              "app": "PostgREST 17.1",
+              "count": 1
+            },
+            {
+              "usename": "postgres",
+              "app": "mgmt-api",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "postgres_exporter",
+              "count": 1
+            },
+            {
+              "usename": "supabase_auth_admin",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "-",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "count": 10,
+        "ok": 10,
+        "failed": 0,
+        "open_at_peak": 10,
+        "errors": {},
+        "connect_ms": {
+          "n": 10,
+          "p50": 1263.3,
+          "p95": 1303.0,
+          "p99": 1310.5,
+          "min": 1225.9,
+          "max": 1312.4,
+          "mean": 1264.3
+        },
+        "wall_ms": 5407,
+        "activity_during": {
+          "total": 28,
+          "rows": [
+            {
+              "usename": "postgres",
+              "app": "Supavisor",
+              "count": 12
+            },
+            {
+              "usename": "(bg)",
+              "app": "-",
+              "count": 6
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "Supavisor (auth_query)",
+              "count": 2
+            },
+            {
+              "usename": "postgres",
+              "app": "pg_net 0.20.4",
+              "count": 1
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "pg_cron scheduler",
+              "count": 1
+            },
+            {
+              "usename": "authenticator",
+              "app": "PostgREST 17.1",
+              "count": 1
+            },
+            {
+              "usename": "postgres",
+              "app": "mgmt-api",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "postgres_exporter",
+              "count": 1
+            },
+            {
+              "usename": "supabase_auth_admin",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "-",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "count": 14,
+        "ok": 14,
+        "failed": 0,
+        "open_at_peak": 14,
+        "errors": {},
+        "connect_ms": {
+          "n": 14,
+          "p50": 1258.1,
+          "p95": 1300.9,
+          "p99": 1304.3,
+          "min": 1217.0,
+          "max": 1305.2,
+          "mean": 1262.5
+        },
+        "wall_ms": 5409,
+        "activity_during": {
+          "total": 29,
+          "rows": [
+            {
+              "usename": "postgres",
+              "app": "Supavisor",
+              "count": 14
+            },
+            {
+              "usename": "(bg)",
+              "app": "-",
+              "count": 6
+            },
+            {
+              "usename": "postgres",
+              "app": "mgmt-api",
+              "count": 2
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "postgres",
+              "app": "pg_net 0.20.4",
+              "count": 1
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "Supavisor (auth_query)",
+              "count": 1
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "pg_cron scheduler",
+              "count": 1
+            },
+            {
+              "usename": "authenticator",
+              "app": "PostgREST 17.1",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "postgres_exporter",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "count": 15,
+        "ok": 15,
+        "failed": 0,
+        "open_at_peak": 15,
+        "errors": {},
+        "connect_ms": {
+          "n": 15,
+          "p50": 1247.0,
+          "p95": 1291.2,
+          "p99": 1300.1,
+          "min": 1213.7,
+          "max": 1302.3,
+          "mean": 1256.3
+        },
+        "wall_ms": 5309,
+        "activity_during": {
+          "total": 31,
+          "rows": [
+            {
+              "usename": "postgres",
+              "app": "Supavisor",
+              "count": 15
+            },
+            {
+              "usename": "(bg)",
+              "app": "-",
+              "count": 6
+            },
+            {
+              "usename": "postgres",
+              "app": "mgmt-api",
+              "count": 2
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "postgres",
+              "app": "pg_net 0.20.4",
+              "count": 1
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "pg_cron scheduler",
+              "count": 1
+            },
+            {
+              "usename": "authenticator",
+              "app": "PostgREST 17.1",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "postgres_exporter",
+              "count": 1
+            },
+            {
+              "usename": "supabase_auth_admin",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "Supavisor (auth_query)",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "count": 16,
+        "ok": 15,
+        "failed": 1,
+        "open_at_peak": 15,
+        "errors": {
+          "OperationalError: connection failed: connection to server at \"15.164.188.235\", port 5432 failed: FATAL:  (EMAXCONNSESSION) max clients reached in session mode - max clients are limited to pool_size: 15\nMultiple connection attempts failed. All failures were:\n- host: 'aws-1-ap-northeast-2.pooler.supabase.com', port: 54": 1
+        },
+        "connect_ms": {
+          "n": 15,
+          "p50": 1262.2,
+          "p95": 1299.2,
+          "p99": 1300.1,
+          "min": 1212.1,
+          "max": 1300.3,
+          "mean": 1258.6
+        },
+        "wall_ms": 6210,
+        "activity_during": {
+          "total": 30,
+          "rows": [
+            {
+              "usename": "postgres",
+              "app": "Supavisor",
+              "count": 15
+            },
+            {
+              "usename": "(bg)",
+              "app": "-",
+              "count": 6
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "Supavisor (auth_query)",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "postgres",
+              "app": "pg_net 0.20.4",
+              "count": 1
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "pg_cron scheduler",
+              "count": 1
+            },
+            {
+              "usename": "authenticator",
+              "app": "PostgREST 17.1",
+              "count": 1
+            },
+            {
+              "usename": "postgres",
+              "app": "mgmt-api",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "postgres_exporter",
+              "count": 1
+            },
+            {
+              "usename": "supabase_auth_admin",
+              "app": "-",
+              "count": 1
+            }
+          ]
+        }
+      }
+    ],
+    "tx": [
+      {
+        "count": 25,
+        "ok": 25,
+        "failed": 0,
+        "open_at_peak": 25,
+        "errors": {},
+        "connect_ms": {
+          "n": 25,
+          "p50": 1261.3,
+          "p95": 1291.2,
+          "p99": 1293.2,
+          "min": 1213.7,
+          "max": 1293.6,
+          "mean": 1261.2
+        },
+        "wall_ms": 5317,
+        "activity_during": {
+          "total": 34,
+          "rows": [
+            {
+              "usename": "postgres",
+              "app": "Supavisor",
+              "count": 18
+            },
+            {
+              "usename": "(bg)",
+              "app": "-",
+              "count": 6
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "Supavisor (auth_query)",
+              "count": 2
+            },
+            {
+              "usename": "postgres",
+              "app": "pg_net 0.20.4",
+              "count": 1
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "pg_cron scheduler",
+              "count": 1
+            },
+            {
+              "usename": "authenticator",
+              "app": "PostgREST 17.1",
+              "count": 1
+            },
+            {
+              "usename": "postgres",
+              "app": "mgmt-api",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "postgres_exporter",
+              "count": 1
+            },
+            {
+              "usename": "supabase_auth_admin",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "-",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "count": 50,
+        "ok": 50,
+        "failed": 0,
+        "open_at_peak": 50,
+        "errors": {},
+        "connect_ms": {
+          "n": 50,
+          "p50": 1284.3,
+          "p95": 1318.0,
+          "p99": 1326.1,
+          "min": 1216.4,
+          "max": 1328.5,
+          "mean": 1277.0
+        },
+        "wall_ms": 5425,
+        "activity_during": {
+          "total": 36,
+          "rows": [
+            {
+              "usename": "postgres",
+              "app": "Supavisor",
+              "count": 20
+            },
+            {
+              "usename": "(bg)",
+              "app": "-",
+              "count": 6
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "Supavisor (auth_query)",
+              "count": 2
+            },
+            {
+              "usename": "postgres",
+              "app": "pg_net 0.20.4",
+              "count": 1
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "pg_cron scheduler",
+              "count": 1
+            },
+            {
+              "usename": "authenticator",
+              "app": "PostgREST 17.1",
+              "count": 1
+            },
+            {
+              "usename": "postgres",
+              "app": "mgmt-api",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "postgres_exporter",
+              "count": 1
+            },
+            {
+              "usename": "supabase_auth_admin",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "-",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "count": 100,
+        "ok": 100,
+        "failed": 0,
+        "open_at_peak": 100,
+        "errors": {},
+        "connect_ms": {
+          "n": 100,
+          "p50": 1345.8,
+          "p95": 1393.9,
+          "p99": 1409.0,
+          "min": 1196.3,
+          "max": 1415.2,
+          "mean": 1327.6
+        },
+        "wall_ms": 5467,
+        "activity_during": {
+          "total": 41,
+          "rows": [
+            {
+              "usename": "postgres",
+              "app": "Supavisor",
+              "count": 25
+            },
+            {
+              "usename": "(bg)",
+              "app": "-",
+              "count": 6
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "Supavisor (auth_query)",
+              "count": 2
+            },
+            {
+              "usename": "postgres",
+              "app": "pg_net 0.20.4",
+              "count": 1
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "pg_cron scheduler",
+              "count": 1
+            },
+            {
+              "usename": "authenticator",
+              "app": "PostgREST 17.1",
+              "count": 1
+            },
+            {
+              "usename": "postgres",
+              "app": "mgmt-api",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "postgres_exporter",
+              "count": 1
+            },
+            {
+              "usename": "supabase_auth_admin",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "-",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "count": 150,
+        "ok": 150,
+        "failed": 0,
+        "open_at_peak": 150,
+        "errors": {},
+        "connect_ms": {
+          "n": 150,
+          "p50": 1413.2,
+          "p95": 1468.2,
+          "p99": 1479.1,
+          "min": 1221.5,
+          "max": 1488.2,
+          "mean": 1385.6
+        },
+        "wall_ms": 5538,
+        "activity_during": {
+          "total": 41,
+          "rows": [
+            {
+              "usename": "postgres",
+              "app": "Supavisor",
+              "count": 25
+            },
+            {
+              "usename": "(bg)",
+              "app": "-",
+              "count": 6
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "Supavisor (auth_query)",
+              "count": 2
+            },
+            {
+              "usename": "postgres",
+              "app": "pg_net 0.20.4",
+              "count": 1
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "pg_cron scheduler",
+              "count": 1
+            },
+            {
+              "usename": "authenticator",
+              "app": "PostgREST 17.1",
+              "count": 1
+            },
+            {
+              "usename": "postgres",
+              "app": "mgmt-api",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "postgres_exporter",
+              "count": 1
+            },
+            {
+              "usename": "supabase_auth_admin",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "-",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "count": 190,
+        "ok": 190,
+        "failed": 0,
+        "open_at_peak": 190,
+        "errors": {},
+        "connect_ms": {
+          "n": 190,
+          "p50": 1473.3,
+          "p95": 1518.7,
+          "p99": 1537.4,
+          "min": 1224.3,
+          "max": 1564.4,
+          "mean": 1446.1
+        },
+        "wall_ms": 5619,
+        "activity_during": {
+          "total": 42,
+          "rows": [
+            {
+              "usename": "postgres",
+              "app": "Supavisor",
+              "count": 25
+            },
+            {
+              "usename": "(bg)",
+              "app": "-",
+              "count": 6
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "Supavisor (auth_query)",
+              "count": 2
+            },
+            {
+              "usename": "authenticator",
+              "app": "PostgREST 17.1",
+              "count": 2
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "pg_cron scheduler",
+              "count": 1
+            },
+            {
+              "usename": "postgres",
+              "app": "mgmt-api",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "postgres_exporter",
+              "count": 1
+            },
+            {
+              "usename": "supabase_auth_admin",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "postgres",
+              "app": "pg_net 0.20.4",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "count": 200,
+        "ok": 200,
+        "failed": 0,
+        "open_at_peak": 200,
+        "errors": {},
+        "connect_ms": {
+          "n": 200,
+          "p50": 1485.6,
+          "p95": 1538.5,
+          "p99": 1547.2,
+          "min": 1199.8,
+          "max": 1564.4,
+          "mean": 1462.8
+        },
+        "wall_ms": 5677,
+        "activity_during": {
+          "total": 43,
+          "rows": [
+            {
+              "usename": "postgres",
+              "app": "Supavisor",
+              "count": 27
+            },
+            {
+              "usename": "(bg)",
+              "app": "-",
+              "count": 6
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "Supavisor (auth_query)",
+              "count": 2
+            },
+            {
+              "usename": "authenticator",
+              "app": "PostgREST 17.1",
+              "count": 2
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "pg_cron scheduler",
+              "count": 1
+            },
+            {
+              "usename": "postgres",
+              "app": "mgmt-api",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "postgres_exporter",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "postgres",
+              "app": "pg_net 0.20.4",
+              "count": 1
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "-",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "count": 210,
+        "ok": 200,
+        "failed": 10,
+        "open_at_peak": 200,
+        "errors": {
+          "OperationalError: connection failed: connection to server at \"43.202.154.182\", port 6543 failed: FATAL:  (EMAXCONN) max client connections reached, limit: 200\nMultiple connection attempts failed. All failures were:\n- host: 'aws-1-ap-northeast-2.pooler.supabase.com', port: 6543, hostaddr: '15.164.188.235': connection ": 10
+        },
+        "connect_ms": {
+          "n": 200,
+          "p50": 1501.1,
+          "p95": 1550.3,
+          "p99": 1571.1,
+          "min": 1210.5,
+          "max": 1583.3,
+          "mean": 1475.5
+        },
+        "wall_ms": 6247,
+        "activity_during": {
+          "total": 43,
+          "rows": [
+            {
+              "usename": "postgres",
+              "app": "Supavisor",
+              "count": 27
+            },
+            {
+              "usename": "(bg)",
+              "app": "-",
+              "count": 6
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "Supavisor (auth_query)",
+              "count": 2
+            },
+            {
+              "usename": "authenticator",
+              "app": "PostgREST 17.1",
+              "count": 2
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "pg_cron scheduler",
+              "count": 1
+            },
+            {
+              "usename": "postgres",
+              "app": "mgmt-api",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "postgres_exporter",
+              "count": 1
+            },
+            {
+              "usename": "supabase_admin",
+              "app": "-",
+              "count": 1
+            },
+            {
+              "usename": "postgres",
+              "app": "pg_net 0.20.4",
+              "count": 1
+            },
+            {
+              "usename": "pgbouncer",
+              "app": "-",
+              "count": 1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "after_activity": {
+    "total": 43,
+    "rows": [
+      {
+        "usename": "postgres",
+        "app": "Supavisor",
+        "count": 27
+      },
+      {
+        "usename": "(bg)",
+        "app": "-",
+        "count": 6
+      },
+      {
+        "usename": "pgbouncer",
+        "app": "Supavisor (auth_query)",
+        "count": 2
+      },
+      {
+        "usename": "authenticator",
+        "app": "PostgREST 17.1",
+        "count": 2
+      },
+      {
+        "usename": "supabase_admin",
+        "app": "pg_cron scheduler",
+        "count": 1
+      },
+      {
+        "usename": "postgres",
+        "app": "mgmt-api",
+        "count": 1
+      },
+      {
+        "usename": "supabase_admin",
+        "app": "postgres_exporter",
+        "count": 1
+      },
+      {
+        "usename": "supabase_admin",
+        "app": "-",
+        "count": 1
+      },
+      {
+        "usename": "postgres",
+        "app": "pg_net 0.20.4",
+        "count": 1
+      },
+      {
+        "usename": "pgbouncer",
+        "app": "-",
+        "count": 1
+      }
+    ]
+  },
+  "baseline_activity_direct_run": {
+    "total": 18,
+    "rows": [
+      {
+        "usename": "(bg)",
+        "app": "-",
+        "count": 6
+      },
+      {
+        "usename": "postgres",
+        "app": "Supavisor",
+        "count": 2
+      },
+      {
+        "usename": "postgres",
+        "app": "mgmt-api",
+        "count": 2
+      },
+      {
+        "usename": "authenticator",
+        "app": "PostgREST 17.1",
+        "count": 2
+      },
+      {
+        "usename": "postgres",
+        "app": "pg_net 0.20.4",
+        "count": 1
+      },
+      {
+        "usename": "pgbouncer",
+        "app": "Supavisor (auth_query)",
+        "count": 1
+      },
+      {
+        "usename": "pgbouncer",
+        "app": "-",
+        "count": 1
+      },
+      {
+        "usename": "supabase_admin",
+        "app": "pg_cron scheduler",
+        "count": 1
+      },
+      {
+        "usename": "supabase_admin",
+        "app": "postgres_exporter",
+        "count": 1
+      },
+      {
+        "usename": "supabase_admin",
+        "app": "-",
+        "count": 1
+      }
+    ]
+  }
+}

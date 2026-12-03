@@ -1,0 +1,182 @@
+{
+  "n": 100,
+  "client": {
+    "tx_6543/simple": {
+      "connect_ms": 1131.3,
+      "query_ms": {
+        "n": 100,
+        "p50": 179.1,
+        "p95": 179.3,
+        "p99": 179.5,
+        "min": 179.0,
+        "max": 183.4,
+        "mean": 179.2
+      }
+    },
+    "tx_6543/indexed": {
+      "connect_ms": 1105.0,
+      "query_ms": {
+        "n": 100,
+        "p50": 183.8,
+        "p95": 184.0,
+        "p99": 184.6,
+        "min": 183.5,
+        "max": 184.6,
+        "mean": 183.8
+      }
+    },
+    "session_5432/simple": {
+      "connect_ms": 1077.1,
+      "query_ms": {
+        "n": 100,
+        "p50": 176.2,
+        "p95": 176.4,
+        "p99": 176.5,
+        "min": 176.0,
+        "max": 176.7,
+        "mean": 176.2
+      }
+    },
+    "session_5432/indexed": {
+      "connect_ms": 1075.2,
+      "query_ms": {
+        "n": 100,
+        "p50": 180.1,
+        "p95": 180.4,
+        "p99": 181.0,
+        "min": 180.0,
+        "max": 181.1,
+        "mean": 180.2
+      }
+    }
+  },
+  "rest": {
+    "rpc_graphql_stub": {
+      "statuses": {
+        "200": 100
+      },
+      "latency_ms": {
+        "n": 100,
+        "p50": 249.5,
+        "p95": 641.8,
+        "p99": 650.8,
+        "min": 200.3,
+        "max": 754.2,
+        "mean": 410.8
+      },
+      "sample_body": "{\"errors\": [{\"message\": \"pg_graphql extension is not enabled.\"}]}",
+      "headers": {
+        "CF-Ray": "a643469e9b95e10e-IAD",
+        "Server": "cloudflare",
+        "content-profile": "graphql_public"
+      }
+    },
+    "exp4_items_over_rest": {
+      "status": 406,
+      "body": "{\"code\":\"PGRST106\",\"details\":null,\"hint\":\"Only the following schemas are exposed: public, graphql_public\",\"message\":\"Invalid schema: exp4\"}"
+    }
+  },
+  "in_region": {
+    "direct/simple": {
+      "connect_ms": 154.4,
+      "query_ms": {
+        "n": 100,
+        "p50": 2.6,
+        "p95": 2.9,
+        "p99": 3.1,
+        "min": 1.4,
+        "max": 3.7,
+        "mean": 2.5
+      },
+      "edge_region": "ap-northeast-2"
+    },
+    "direct/indexed": {
+      "connect_ms": 133.6,
+      "query_ms": {
+        "n": 100,
+        "p50": 2.6,
+        "p95": 3.1,
+        "p99": 4.3,
+        "min": 1.5,
+        "max": 6.9,
+        "mean": 2.7
+      },
+      "edge_region": "ap-northeast-2"
+    },
+    "tx/simple": {
+      "connect_ms": 91.5,
+      "query_ms": {
+        "n": 100,
+        "p50": 5.4,
+        "p95": 5.8,
+        "p99": 6.4,
+        "min": 4.1,
+        "max": 6.6,
+        "mean": 5.4
+      },
+      "edge_region": "ap-northeast-2"
+    },
+    "tx/indexed": {
+      "connect_ms": 80.0,
+      "query_ms": {
+        "n": 100,
+        "p50": 8.9,
+        "p95": 10.1,
+        "p99": 10.8,
+        "min": 7.6,
+        "max": 10.8,
+        "mean": 9.0
+      },
+      "edge_region": "ap-northeast-2"
+    },
+    "session/simple": {
+      "connect_ms": 101.0,
+      "query_ms": {
+        "n": 100,
+        "p50": 5.6,
+        "p95": 6.6,
+        "p99": 7.5,
+        "min": 4.3,
+        "max": 15.0,
+        "mean": 5.8
+      },
+      "edge_region": "ap-northeast-2"
+    },
+    "session/indexed": {
+      "connect_ms": 105.4,
+      "query_ms": {
+        "n": 100,
+        "p50": 4.7,
+        "p95": 5.5,
+        "p99": 10.4,
+        "min": 3.5,
+        "max": 17.7,
+        "mean": 4.9
+      },
+      "edge_region": "ap-northeast-2"
+    }
+  },
+  "prepared_tx": {
+    "psycopg_prepare_threshold_0_8_threads_x30": {
+      "ok": 185,
+      "errors": {
+        "DuplicatePreparedStatement: prepared statement \"_pg3_0\" already exists": 6,
+        "DuplicatePreparedStatement: prepared statement \"_pg3_1\" already exists": 5,
+        "DuplicatePreparedStatement: prepared statement \"_pg3_2\" already exists": 3,
+        "InvalidSqlStatementName: prepared statement \"_pg3_1\" does not exist": 24,
+        "DuplicatePreparedStatement: prepared statement \"_pg3_3\" already exists": 2,
+        "DuplicatePreparedStatement: prepared statement \"_pg3_4\" already exists": 1,
+        "InvalidSqlStatementName: prepared statement \"_pg3_5\" does not exist": 6,
+        "InvalidSqlStatementName: prepared statement \"_pg3_3\" does not exist": 4,
+        "InvalidSqlStatementName: prepared statement \"_pg3_4\" does not exist": 4
+      }
+    },
+    "sql_prepare_then_execute_x10": {
+      "PREPARE ok": 1,
+      "EXECUTE ok": 10
+    },
+    "session_mode_prepare_threshold_0_x30": {
+      "ok": 30
+    }
+  }
+}
