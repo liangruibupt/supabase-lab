@@ -179,6 +179,7 @@ sequenceDiagram
 
 - 这是由 Lovable 生成的站点 RLS 策略不足导致的问题：未认证的远程攻击者可以读写生成站点的任意表。见 [CVE-2025-48757 披露](https://gist.github.com/lhchavez/625ee42a6c408a850d35e50f8e649de9) 和 [SentinelOne 漏洞库](https://www.sentinelone.com/vulnerability-database/cve-2025-48757/)。第三方汇总称，扫描的 1,645 个 Lovable 应用中有 170 多个受影响（第三方数据，未经官方确认），见 [appssemble 汇总](https://appssemble.com/blog/supabase-rls-five-queries)。
 - 这不是 Supabase 平台漏洞，而是"Agent 生成 schema + 前端直连 publishable/anon key"模式的典型失效：只要 RLS 漏开或写成 `USING (true)`，公开 key 就等于全表访问。对"Agent Ready"的启示是，**Agent 写迁移之后必须跑安全顾问**（`get_advisors` / `GET /advisors/security`）。
+- **实测（实验 1）**：在真实项目上复现了 RLS 关闭和 `USING (true)` 两种情况，publishable key 都能匿名增删改查。`GET /advisors/security` 对 RLS 关闭报 ERROR，但对 `USING (true)`（包括 `for all to public` 和逐条 `to anon` 的写策略）**一条都没报**。所以只跑安全顾问不够，CI 里还要自己检查策略表达式。见 [实验 1](../experiments/01-rls-baseline/README.md#t6security-advisor)。
 
 ### 4.3 风险清单
 
