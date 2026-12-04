@@ -22,7 +22,7 @@
 
 | 数据 | 来源 | 范围 |
 |---|---|---|
-| GitHub 事件 | [GH Archive](https://www.gharchive.org/) 小时级 JSON（代码 MIT、网站文字 CC-BY-4.0，事件内容受 GitHub 使用政策约束，详见 `data/README.md`） | **2026-10-13 00:00 至 2026-10-19 23:00 UTC**，共 7 天；只保留 `WatchEvent`、`ForkEvent`、`PullRequestEvent`、`IssuesEvent`；全量仓库，上限 30,000,000 行。**变更（2026-12-04）**：原定 11-20 至 11-26，但 GH Archive 自约 2026-10-26 起每小时只剩约 3k 事件（[gharchive.org#326](https://github.com/igrigorik/gharchive.org/issues/326)；实测小时文件从 11–14 MB 降到约 3 MB），目录仓库的 star 数近乎为零，所以改用降级前一周的官方数据。若 TiDB Starter 的免费存储或 RU 额度不够，加载脚本停在上限并记录实际行数 |
+| GitHub 事件 | **变更（2026-12-04，第二次）：改用 [OpenDigger 的 GH Archive 兼容归档](https://github.com/igrigorik/gharchive.org/issues/323)**（`https://gharchive.open-digger.net/YYYY-MM-DD-H.json.gz`，2026-09-06 起，同样来自 GitHub 公开 Events API；维护方声明公开供任何人下载使用，未附单独的数据许可，OpenDigger 代码为 Apache-2.0；事件内容同样受 GitHub 使用政策约束）。官方 [GH Archive](https://www.gharchive.org/) 自 2025 年 10 月前后大量丢数据（[社区讨论](https://github.com/orgs/community/discussions/178788)），2026 年没有完整的一周。每小时文件约 500 MB 压缩、约 73 万事件，附 `.manifest.json`（事件数与 SHA-256）用于校验 | **2026-10-13 00:00 至 2026-10-19 23:00 UTC**，共 7 天；只保留 `WatchEvent`、`ForkEvent`、`PullRequestEvent`、`IssuesEvent`；全量仓库，上限 30,000,000 行。**变更（2026-12-04）**：原定 11-20 至 11-26，但 GH Archive 自约 2026-10-26 起每小时只剩约 3k 事件（[gharchive.org#326](https://github.com/igrigorik/gharchive.org/issues/326)；实测小时文件从 11–14 MB 降到约 3 MB），目录仓库的 star 数近乎为零，所以改用降级前一周的官方数据。若 TiDB Starter 的免费存储或 RU 额度不够，加载脚本停在上限并记录实际行数 |
 | 项目目录 | 人工整理的 `data/catalog.csv`，约 150–250 个仓库 | 分类固定为 §3.3 的 6 类 |
 | README | `https://raw.githubusercontent.com/<repo>/HEAD/README.md`（各仓库自己的许可） | 只取目录里的仓库；每个 README 截前 20,000 字符，按约 1,500 字符切块 |
 
