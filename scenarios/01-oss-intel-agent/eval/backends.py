@@ -20,6 +20,7 @@ UA = "supabase-lab-scn01-eval/1.0 (+https://github.com/liangruibupt/supabase-lab
 CA = "/etc/ssl/certs/ca-certificates.crt"
 
 _SECRETS: list[str] = []
+_PREFIXES: list[str] = []   # TiDB cluster user prefix (TIDB_MYSQL_USER before the first '.')
 
 
 def _kv(path: Path) -> dict:
@@ -41,6 +42,9 @@ def redact(s) -> str:
     for sec in sorted(_SECRETS, key=len, reverse=True):
         if sec:
             s = s.replace(sec, "<redacted>")
+    for p in _PREFIXES:
+        if p:
+            s = s.replace(p, "<cluster-prefix>")  # 'abc.root' -> '<cluster-prefix>.root'
     return re.sub(r"(postgres(?:ql)?://[^:/\s]+:)[^@\s]+@", r"\1<redacted>@", s)
 
 
@@ -50,6 +54,8 @@ def tidb_connect():
     import pymysql
     env = _kv(Path(os.environ.get("TIDB_ENV_FILE", CONF / "tidb.env")))
     _SECRETS.append(env.get("TIDB_MYSQL_PASSWORD", ""))
+    if "." in env.get("TIDB_MYSQL_USER", ""):
+        _PREFIXES.append(env["TIDB_MYSQL_USER"].split(".", 1)[0])
     return pymysql.connect(host=env["TIDB_MYSQL_HOST"], port=int(env.get("TIDB_MYSQL_PORT", 4000)),
                            user=env["TIDB_MYSQL_USER"], password=env["TIDB_MYSQL_PASSWORD"],
                            ssl={"ca": CA}, connect_timeout=15, read_timeout=120, autocommit=True)
