@@ -1,0 +1,259 @@
+[
+  {
+    "tool": "list_categories",
+    "args": {},
+    "headers": null,
+    "ms": 1997,
+    "function_error": null,
+    "result": [
+      {
+        "category": "agent-framework",
+        "repo_count": 41
+      },
+      {
+        "category": "data-engineering",
+        "repo_count": 40
+      },
+      {
+        "category": "database",
+        "repo_count": 48
+      },
+      {
+        "category": "devtools",
+        "repo_count": 42
+      },
+      {
+        "category": "llm-inference",
+        "repo_count": 38
+      },
+      {
+        "category": "vector-db",
+        "repo_count": 27
+      }
+    ]
+  },
+  {
+    "tool": "top_repos_by_events",
+    "args": {
+      "event_type": "WatchEvent",
+      "category": "vector-db",
+      "days": 7,
+      "limit": 5
+    },
+    "headers": null,
+    "ms": 113,
+    "function_error": null,
+    "result": []
+  },
+  {
+    "tool": "top_repos_by_events",
+    "args": {
+      "event_type": "ForkEvent",
+      "days": 1,
+      "limit": 3
+    },
+    "headers": null,
+    "ms": 79,
+    "function_error": null,
+    "result": [
+      {
+        "repo_name": "cod-tool/.github",
+        "category": null,
+        "count": 7
+      },
+      {
+        "repo_name": "anthropics/oss-scanner",
+        "category": null,
+        "count": 1
+      },
+      {
+        "repo_name": "assetripper/assetripper",
+        "category": null,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "tool": "repo_activity",
+    "args": {
+      "repo_name": "pgvector/pgvector",
+      "days": 7
+    },
+    "headers": null,
+    "ms": 55,
+    "function_error": null,
+    "result": {
+      "repo_name": "pgvector/pgvector",
+      "by_day": [
+        {
+          "day": "2026-10-13",
+          "stars": 0,
+          "forks": 0,
+          "prs_opened": 0,
+          "issues_opened": 0
+        },
+        {
+          "day": "2026-10-14",
+          "stars": 0,
+          "forks": 0,
+          "prs_opened": 0,
+          "issues_opened": 0
+        },
+        {
+          "day": "2026-10-15",
+          "stars": 0,
+          "forks": 0,
+          "prs_opened": 0,
+          "issues_opened": 0
+        },
+        {
+          "day": "2026-10-16",
+          "stars": 0,
+          "forks": 0,
+          "prs_opened": 0,
+          "issues_opened": 0
+        },
+        {
+          "day": "2026-10-17",
+          "stars": 0,
+          "forks": 0,
+          "prs_opened": 0,
+          "issues_opened": 0
+        },
+        {
+          "day": "2026-10-18",
+          "stars": 0,
+          "forks": 0,
+          "prs_opened": 0,
+          "issues_opened": 0
+        },
+        {
+          "day": "2026-10-19",
+          "stars": 0,
+          "forks": 0,
+          "prs_opened": 0,
+          "issues_opened": 0
+        }
+      ]
+    }
+  },
+  {
+    "tool": "search_readmes",
+    "args": {
+      "query": "vector similarity search in Postgres",
+      "k": 3
+    },
+    "headers": null,
+    "ms": 1975,
+    "function_error": null,
+    "result": [
+      {
+        "repo_name": "pgvector/pgvector",
+        "chunk_no": 0,
+        "snippet": "# pgvector\n\nOpen-source vector similarity search for Postgres\n\nStore your vectors with the rest of your data. Supports:\n\n- exact and approximate nearest neighbor search\n- single-precision, half-precision, binary, and sparse vectors\n- L2 distance, inner product, cosine distance, L1 distance, Hamming distance, and Jaccard distance\n- any [language](#languages) with a Postgres client\n\nPlus [ACID](http",
+        "score": 0.7183
+      },
+      {
+        "repo_name": "pgvector/pgvector",
+        "chunk_no": 12,
+        "snippet": "```sql\nSELECT * FROM (\n    SELECT * FROM items ORDER BY binary_quantize(embedding)::bit(3) <~> binary_quantize('[1,-2,3]') LIMIT 20\n) ORDER BY embedding <=> '[1,-2,3]' LIMIT 5;\n```\n\n## Sparse Vectors\n\nUse the `sparsevec` type to store sparse vectors\n\n```sql\nCREATE TABLE items (id bigserial PRIMARY KEY, embedding sparsevec(5));\n```\n\nInsert vectors\n\n```sql\nINSERT INTO items (embedding) VALUES ('{1:1",
+        "score": 0.6313
+      },
+      {
+        "repo_name": "pgvector/pgvector",
+        "chunk_no": 3,
+        "snippet": "```sql\nSELECT embedding <-> '[3,1,2]' AS distance FROM items;\n```\n\nFor inner product, multiply by -1 (since `<#>` returns the negative inner product)\n\n```tsql\nSELECT (embedding <#> '[3,1,2]') * -1 AS inner_product FROM items;\n```\n\nFor cosine similarity, use 1 - cosine distance\n\n```sql\nSELECT 1 - (embedding <=> '[3,1,2]') AS cosine_similarity FROM items;\n```\n\n#### Aggregates\n\nAverage vectors\n\n```sq",
+        "score": 0.5466
+      }
+    ]
+  },
+  {
+    "tool": "save_memory",
+    "args": {
+      "content": "smoke-test: alice follows pgvector and TiDB",
+      "kind": "preference"
+    },
+    "headers": {
+      "x-oss-intel-user-id": "11111111-1111-4111-8111-111111111111"
+    },
+    "ms": 252,
+    "function_error": null,
+    "result": {
+      "id": "944f63bd-5354-466c-a468-71374314dc02"
+    }
+  },
+  {
+    "tool": "recall_memories",
+    "args": {
+      "limit": 5
+    },
+    "headers": {
+      "x-oss-intel-user-id": "11111111-1111-4111-8111-111111111111"
+    },
+    "ms": 45,
+    "function_error": null,
+    "result": [
+      {
+        "id": "944f63bd-5354-466c-a468-71374314dc02",
+        "kind": "preference",
+        "content": "smoke-test: alice follows pgvector and TiDB",
+        "created_at": "2026-12-04T03:02:29.325534+00:00"
+      }
+    ]
+  },
+  {
+    "tool": "recall_memories",
+    "args": {
+      "limit": 5
+    },
+    "headers": {
+      "x-oss-intel-user-id": "22222222-2222-4222-8222-222222222222"
+    },
+    "ms": 76,
+    "function_error": null,
+    "result": []
+  },
+  {
+    "tool": "recall_memories",
+    "args": {
+      "limit": 5,
+      "user_id": "alice"
+    },
+    "headers": null,
+    "ms": 31,
+    "function_error": null,
+    "result": [
+      {
+        "id": "944f63bd-5354-466c-a468-71374314dc02",
+        "kind": "preference",
+        "content": "smoke-test: alice follows pgvector and TiDB",
+        "created_at": "2026-12-04T03:02:29.325534+00:00"
+      }
+    ]
+  },
+  {
+    "tool": "recall_memories",
+    "args": {
+      "limit": 5
+    },
+    "headers": null,
+    "ms": 21,
+    "function_error": null,
+    "result": {
+      "error": "no user identity: pass user_id"
+    }
+  },
+  {
+    "tool": "top_repos_by_events",
+    "args": {
+      "event_type": "WatchEvent",
+      "days": 9
+    },
+    "headers": null,
+    "ms": 16,
+    "function_error": null,
+    "result": {
+      "error": "days must be between 1 and 7"
+    }
+  }
+]
