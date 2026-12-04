@@ -1,0 +1,3 @@
+requests==2.34.2
+# only for the optional Lambda vantage point (04_lambda.py)
+boto3

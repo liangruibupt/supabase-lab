@@ -1,0 +1,67 @@
+{
+  "ts": "2026-12-04T00:40:17.852363+00:00",
+  "natural": {
+    "sb_region": "ap-northeast-2",
+    "deno": {
+      "deno": "supabase-edge-runtime-1.79.1 (compatible with Deno v2.1.4)",
+      "v8": "11.6.189.12",
+      "typescript": "5.1.6"
+    },
+    "cf_trace": {
+      "colo": "ICN",
+      "http": "http/2",
+      "loc": "KR",
+      "tls": "TLSv1.3"
+    },
+    "gateway": {
+      "status": 404,
+      "headers": {
+        "x-sb-edge-region": "ap-northeast-2",
+        "sb-request-id": "01a23e7e-ada3-713a-9e52-b26f9d92da30",
+        "cf-ray": "a646c24f6dc07ae4-ICN",
+        "x-served-by": "supabase-edge-runtime",
+        "server": "cloudflare"
+      }
+    },
+    "host": "mkvuhqawewixobfwbapo.supabase.co",
+    "_outer": {
+      "http": 200,
+      "ms": 1951.1,
+      "ts": "2026-12-04T00:40:19.803484+00:00",
+      "edge_region": "ap-northeast-2",
+      "request_id": "01a23e7e-a8f6-775a-92d2-8843bab4a648"
+    }
+  },
+  "pinned": {
+    "sb_region": "ap-northeast-2",
+    "deno": {
+      "deno": "supabase-edge-runtime-1.79.1 (compatible with Deno v2.1.4)",
+      "v8": "11.6.189.12",
+      "typescript": "5.1.6"
+    },
+    "cf_trace": {
+      "colo": "ICN",
+      "http": "http/2",
+      "loc": "KR",
+      "tls": "TLSv1.3"
+    },
+    "gateway": {
+      "status": 404,
+      "headers": {
+        "x-sb-edge-region": "ap-northeast-2",
+        "sb-request-id": "01a23e7e-b2da-791f-8bd2-db2c773d9a16",
+        "cf-ray": "a646c257bc3b7ae4-ICN",
+        "x-served-by": "supabase-edge-runtime",
+        "server": "cloudflare"
+      }
+    },
+    "host": "mkvuhqawewixobfwbapo.supabase.co",
+    "_outer": {
+      "http": 200,
+      "ms": 777.1,
+      "ts": "2026-12-04T00:40:20.580656+00:00",
+      "edge_region": "ap-northeast-2",
+      "request_id": "01a23e7e-b071-767f-b90a-8c090a9cd687"
+    }
+  }
+}

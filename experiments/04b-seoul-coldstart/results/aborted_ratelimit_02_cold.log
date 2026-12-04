@@ -1,0 +1,11 @@
+deploy exp4b-hello: HTTP 201 in 0.6s {"id":"07a6d12a-8db9-49f4-9621-1c03e12c749d","slug":"exp4b-hello","name":"exp4b-hello","status":"ACTIVE","version":3,"created_at":1796344857839,"updated_at":1796345042892,"verify_jwt":false,"import_map":false,"entrypoint_path":"file:///tmp/user_fn_mkvuhqawewixobfwbapo_07a6d12a-8db9-49f4-9621-1c03e12
+deploy exp4b-db: HTTP 201 in 1.3s {"id":"492ebc86-a7a8-42a1-b46f-2656fb07cd9a","slug":"exp4b-db","name":"exp4b-db","status":"ACTIVE","version":3,"created_at":1796344859131,"updated_at":1796345044236,"verify_jwt":false,"import_map":false,"entrypoint_path":"file:///tmp/user_fn_mkvuhqawewixobfwbapo_492ebc86-a7a8-42a1-b46f-2656fb07cd9a_
+after deploy [('exp4b-hello', 200, 842.4), ('exp4b-db', 200, 1969.3)]
+saved results/02_cold.json
+warm exp4b-hello 29 ok, p50 28.5
+warm exp4b-db 29 ok, p50 58.5
+saved results/02_cold.json
+00:44:23 r0 gap 10s [('exp4b-hello', 200, 36.1, 32, 25.4), ('exp4b-db', 200, 154.7, 21, 49.1)]
+saved results/02_cold.json
+00:44:43 r0 gap 20s [('exp4b-db', 200, 125.9, 23, 141.1), ('exp4b-hello', 200, 67.4, 34, 33.5)]
+saved results/02_cold.json

@@ -1,0 +1,790 @@
+{
+  "natural": {
+    "raw": {
+      "tcp_connect_ms": [
+        2.930844999999863,
+        2.658169000000271,
+        2.5494909999997617,
+        2.876123000000007,
+        2.689778999999362,
+        2.555663000000095,
+        2.7282979999999952,
+        2.5336579999993774,
+        2.079826000000139,
+        2.939672000000428,
+        2.6519719999996596,
+        2.755696000000171,
+        2.510204000000158,
+        9.993044000000737,
+        2.831836000000294,
+        2.045748000000458,
+        2.612546999999722,
+        2.6492859999998473,
+        2.6467579999998634,
+        2.551241000000118
+      ],
+      "gateway_404": [
+        {
+          "ts": "2026-12-04T00:40:25.672Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 29.958373000000392,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-c751-7280-814e-b402786840cb",
+            "cf-ray": "a646c2787cf57ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:25.702Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 31.231972000000496,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-c770-7303-8c37-cff6a0971211",
+            "cf-ray": "a646c278ad9b7ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:25.733Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 33.05926399999953,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-c78f-7723-9e75-dd5834cbb21c",
+            "cf-ray": "a646c278de4e7ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:25.766Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 29.310617999999522,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-c7af-7e73-8706-d71b1a58de67",
+            "cf-ray": "a646c2790eef7ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:25.795Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 27.766099000000395,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-c7cb-784c-b558-50f595449ee0",
+            "cf-ray": "a646c2793fb87ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:25.823Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 22.56035399999928,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-c7e5-733e-ad6c-39822e609c19",
+            "cf-ray": "a646c27968837ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:25.846Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 22.29450900000029,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-c7fc-7f2d-aac4-e827aedfe94d",
+            "cf-ray": "a646c279890e7ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:25.868Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 32.142651000000114,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-c812-7078-9d44-5de669483fc4",
+            "cf-ray": "a646c279b98b7ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:25.900Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 26.549063000000388,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-c834-7b88-adcf-61bdce885210",
+            "cf-ray": "a646c279ea657ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:25.927Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 34.18106699999953,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-c851-7b99-a70b-14c06e1fed4b",
+            "cf-ray": "a646c27a0af87ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:25.961Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 24.431977000000188,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-c86f-7426-92e7-1b5e900ccff5",
+            "cf-ray": "a646c27a4bac7ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:25.986Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 25.003128000000288,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-c888-752f-bdde-a9846cebe019",
+            "cf-ray": "a646c27a6c437ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:26.011Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 56.75763000000006,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-c8bd-7bbe-95ea-5b08237a129a",
+            "cf-ray": "a646c27a9ceb7ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:26.067Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 19.08416600000055,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-c8d9-71a0-991b-0d0dad13baa9",
+            "cf-ray": "a646c27afe357ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:26.087Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 26.10271599999942,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-c8ed-7a95-9d6e-8f60f923e6d6",
+            "cf-ray": "a646c27b0e9e7ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:26.113Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 27.465680000000248,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-c909-7eae-a481-ec3a0c92ed58",
+            "cf-ray": "a646c27b3f447ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:26.140Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 23.876900999999634,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-c922-7569-b5c8-e69b5ec6b699",
+            "cf-ray": "a646c27b6fd57ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:26.164Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 22.66350700000021,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-c93b-7199-8705-2778eceae17f",
+            "cf-ray": "a646c27b886c7ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:26.187Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 21.24330699999973,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-c951-70a3-9447-59add23106ae",
+            "cf-ray": "a646c27ba8e77ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:26.208Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 25.520644999999604,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-c966-78a8-9901-d78a8aff9f0f",
+            "cf-ray": "a646c27bd96c7ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        }
+      ],
+      "_outer": {
+        "http": 200,
+        "ms": 903.0,
+        "ts": "2026-12-04T00:40:26.349088+00:00",
+        "edge_region": "ap-northeast-2",
+        "request_id": "01a23e7e-c68a-7d14-b874-20f2129379fa"
+      }
+    },
+    "tcp_connect_ms": {
+      "n": 20,
+      "p50": 2.7,
+      "p95": 3.3,
+      "p99": 8.7,
+      "min": 2.0,
+      "max": 10.0,
+      "mean": 3.0
+    },
+    "gateway_404_first_ms": 29.958373000000392,
+    "gateway_404_reused_ms": {
+      "n": 19,
+      "p50": 26.1,
+      "p95": 36.4,
+      "p99": 52.7,
+      "min": 19.1,
+      "max": 56.8,
+      "mean": 28.0
+    }
+  },
+  "pinned": {
+    "raw": {
+      "tcp_connect_ms": [
+        3.043015999999625,
+        2.5225909999999203,
+        2.6608380000006946,
+        2.3935849999998027,
+        2.407444000000396,
+        2.808731999999509,
+        2.237742999999682,
+        2.754359000000477,
+        2.712578000000576,
+        2.803106999999727,
+        2.362950999999157,
+        2.7592389999999796,
+        2.6996319999998377,
+        2.3975399999999354,
+        2.68435799999952,
+        2.7039679999998043,
+        2.3576990000001388,
+        2.4484480000000985,
+        2.6765919999998005,
+        2.5070489999998244
+      ],
+      "gateway_404": [
+        {
+          "ts": "2026-12-04T00:40:26.904Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 24.191445999999814,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-cc1e-7124-b6fb-9d0b3d5d3c2d",
+            "cf-ray": "a646c2802b217ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:26.928Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 29.530494999999974,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-cc39-71f8-8d72-cf3dfbf1819c",
+            "cf-ray": "a646c2805bae7ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:26.958Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 24.710218000000168,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-cc55-7ad9-b6fa-218a570795f2",
+            "cf-ray": "a646c2808c837ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:26.982Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 24.091865000000325,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-cc6e-71d9-bd99-ba5b269c2693",
+            "cf-ray": "a646c280ad0a7ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:27.007Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 38.34819400000015,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-cc8a-7c44-a30a-7bc25fbd4342",
+            "cf-ray": "a646c280cdd07ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:27.045Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 42.50228699999934,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-ccae-7059-9019-1dc059a0461a",
+            "cf-ray": "a646c2810ef57ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:27.088Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 28.815217000000303,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-ccd7-7841-a3a3-ba053358811c",
+            "cf-ray": "a646c28158367ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:27.116Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 27.62832200000048,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-ccf4-7251-963a-de97e465174c",
+            "cf-ray": "a646c281790a7ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:27.144Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 26.81742899999972,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-cd10-7654-901b-4dc5eba38384",
+            "cf-ray": "a646c281a9da7ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:27.171Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 21.303985000000466,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-cd2a-753f-9f28-22c975305b04",
+            "cf-ray": "a646c281da947ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:27.192Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 23.60030199999983,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-cd3f-7dec-8929-d89780773e4e",
+            "cf-ray": "a646c281fb017ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:27.216Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 23.39175299999988,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-cd56-7512-ac8c-4dae1d7e6ceb",
+            "cf-ray": "a646c2821ba17ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:27.239Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 29.656653000000006,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-cd70-72af-bea1-f32f8563538f",
+            "cf-ray": "a646c2824c287ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:27.269Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 28.24925599999915,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-cd8d-7e7c-8c74-98b65f49f65a",
+            "cf-ray": "a646c2827cdd7ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:27.297Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 22.808387999999468,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-cda7-7735-bb7a-592a9288effa",
+            "cf-ray": "a646c282ad997ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:27.320Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 21.845503000000463,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-cdbf-730f-b7c7-b90e77fd5783",
+            "cf-ray": "a646c282ce0d7ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:27.342Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 22.578197000000728,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-cdd4-74a9-826d-e90aa1bbbff4",
+            "cf-ray": "a646c282eea47ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:27.365Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 22.6875770000006,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-cdea-7c16-b0c7-1160ed8840ea",
+            "cf-ray": "a646c2830f357ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:27.387Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 23.53950000000077,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-ce02-7b81-b080-f11ca8f965c9",
+            "cf-ray": "a646c2833fac7ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        },
+        {
+          "ts": "2026-12-04T00:40:27.411Z",
+          "path": "/functions/v1/exp4b-nonexistent",
+          "status": 404,
+          "client_ms": 24.393761999999697,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e7e-ce19-7c84-b8cc-ced9139a7d2c",
+            "cf-ray": "a646c28358497ae4-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "server": "cloudflare"
+          },
+          "body": {
+            "code": "NOT_FOUND",
+            "message": "Requested function was not found"
+          }
+        }
+      ],
+      "_outer": {
+        "http": 200,
+        "ms": 1188.3,
+        "ts": "2026-12-04T00:40:27.537683+00:00",
+        "edge_region": "ap-northeast-2",
+        "request_id": "01a23e7e-c9f7-7cb6-8cc5-88fa9e43e9ac"
+      }
+    },
+    "tcp_connect_ms": {
+      "n": 20,
+      "p50": 2.7,
+      "p95": 2.8,
+      "p99": 3.0,
+      "min": 2.2,
+      "max": 3.0,
+      "mean": 2.6
+    },
+    "gateway_404_first_ms": 24.191445999999814,
+    "gateway_404_reused_ms": {
+      "n": 19,
+      "p50": 24.4,
+      "p95": 38.8,
+      "p99": 41.8,
+      "min": 21.3,
+      "max": 42.5,
+      "mean": 26.7
+    }
+  }
+}

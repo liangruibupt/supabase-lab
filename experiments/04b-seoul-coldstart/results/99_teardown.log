@@ -1,0 +1,7 @@
+delete function exp4b-hello: HTTP 200 
+delete function exp4b-db: HTTP 200 
+delete function exp4b-probe: HTTP 200 
+delete secret EXP4B_PROBE_TOKEN: HTTP 200 
+exp4b-* functions left: []
+EXP4B_* secrets left: []
+removed local .env (probe token)

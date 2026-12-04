@@ -1,0 +1,2134 @@
+{
+  "started": "2026-12-04T00:43:59.399512+00:00",
+  "gaps_s": [
+    10,
+    20,
+    30,
+    45,
+    60,
+    300,
+    900
+  ],
+  "rounds": 3,
+  "deploy": {
+    "exp4b-hello": {
+      "deployed_at": "2026-12-04T00:44:03.184035+00:00",
+      "version": 3
+    },
+    "exp4b-db": {
+      "deployed_at": "2026-12-04T00:44:04.526573+00:00",
+      "version": 3
+    }
+  },
+  "after_deploy": [
+    {
+      "sb_region": "ap-northeast-2",
+      "gateway": {
+        "ts": "2026-12-04T00:44:05.470Z",
+        "path": "/functions/v1/exp4b-nonexistent",
+        "status": 404,
+        "client_ms": 55.30924399999999,
+        "headers": {
+          "x-sb-edge-region": "ap-northeast-2",
+          "sb-request-id": "01a23e82-21ff-706a-8d1d-7f783f1fd606",
+          "cf-ray": "a646c7d65f9c8127-ICN",
+          "x-served-by": "supabase-edge-runtime",
+          "server": "cloudflare"
+        },
+        "body": {
+          "code": "NOT_FOUND",
+          "message": "Requested function was not found"
+        }
+      },
+      "points": [
+        {
+          "fn": "exp4b-hello",
+          "first": {
+            "ts": "2026-12-04T00:44:05.526Z",
+            "path": "/functions/v1/exp4b-hello",
+            "status": 200,
+            "client_ms": 842.42291,
+            "headers": {
+              "x-sb-edge-region": "ap-northeast-2",
+              "sb-request-id": "01a23e82-221e-7c93-8544-dcbc75f79050",
+              "cf-ray": "a646c7d688328127-ICN",
+              "x-served-by": "supabase-edge-runtime",
+              "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+              "server": "cloudflare"
+            },
+            "body": {
+              "fn": "exp4b-hello",
+              "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+              "isolate_age_ms": 4,
+              "invocations": 1,
+              "region": "ap-northeast-2",
+              "handler_ms": 0.030865999999999616
+            }
+          },
+          "follow": {
+            "ts": "2026-12-04T00:44:06.369Z",
+            "path": "/functions/v1/exp4b-hello",
+            "status": 200,
+            "client_ms": 33.426784,
+            "headers": {
+              "x-sb-edge-region": "ap-northeast-2",
+              "sb-request-id": "01a23e82-256b-7c5d-a295-465b7a268ebb",
+              "cf-ray": "a646c7dbdde48127-ICN",
+              "x-served-by": "supabase-edge-runtime",
+              "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+              "server": "cloudflare"
+            },
+            "body": {
+              "fn": "exp4b-hello",
+              "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+              "isolate_age_ms": 39,
+              "invocations": 2,
+              "region": "ap-northeast-2",
+              "handler_ms": 0.015782999999998992
+            }
+          }
+        },
+        {
+          "fn": "exp4b-db",
+          "first": {
+            "ts": "2026-12-04T00:44:06.402Z",
+            "path": "/functions/v1/exp4b-db",
+            "status": 200,
+            "client_ms": 1969.312504,
+            "headers": {
+              "x-sb-edge-region": "ap-northeast-2",
+              "sb-request-id": "01a23e82-258c-7914-a8f6-a9e0b636d3f2",
+              "cf-ray": "a646c7dc0e558127-ICN",
+              "x-served-by": "supabase-edge-runtime",
+              "x-deno-execution-id": "815d4bf0-6f17-40ee-8963-1fd85f3d01f7",
+              "server": "cloudflare"
+            },
+            "body": {
+              "fn": "exp4b-db",
+              "isolate_id": "ae9beedd-53e7-4904-b695-e9a0049217e2",
+              "isolate_age_ms": 159,
+              "invocations": 1,
+              "region": "ap-northeast-2",
+              "query_ok": true,
+              "query_error": null,
+              "query_ms": 150.359938,
+              "handler_ms": 150.395853
+            }
+          },
+          "follow": {
+            "ts": "2026-12-04T00:44:08.371Z",
+            "path": "/functions/v1/exp4b-db",
+            "status": 200,
+            "client_ms": 143.96971799999983,
+            "headers": {
+              "x-sb-edge-region": "ap-northeast-2",
+              "sb-request-id": "01a23e82-2d4e-7a1a-9443-6d74f25fbb4f",
+              "cf-ray": "a646c7e85cce8127-ICN",
+              "x-served-by": "supabase-edge-runtime",
+              "x-deno-execution-id": "815d4bf0-6f17-40ee-8963-1fd85f3d01f7",
+              "server": "cloudflare"
+            },
+            "body": {
+              "fn": "exp4b-db",
+              "isolate_id": "ae9beedd-53e7-4904-b695-e9a0049217e2",
+              "isolate_age_ms": 303,
+              "invocations": 2,
+              "region": "ap-northeast-2",
+              "query_ok": true,
+              "query_error": null,
+              "query_ms": 58.67318399999999,
+              "handler_ms": 58.694091000000014
+            }
+          }
+        }
+      ],
+      "_outer": {
+        "http": 200,
+        "ms": 4105.2,
+        "ts": "2026-12-04T00:44:08.631790+00:00",
+        "edge_region": "ap-northeast-2",
+        "request_id": "01a23e82-1e55-788e-a4f2-bac1b8210170"
+      }
+    }
+  ],
+  "warm": {
+    "exp4b-hello": {
+      "sb_region": "ap-northeast-2",
+      "samples": [
+        {
+          "ts": "2026-12-04T00:44:08.876Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 36.045998,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-2f38-77bb-ad6f-56f12ab25e10",
+            "cf-ray": "a646c7eb78b9d1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 2549,
+            "invocations": 3,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.017119999999977153
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:08.912Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 27.586051999999995,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-2f58-7568-b7d9-0ccab2a350d6",
+            "cf-ray": "a646c7ebb8efd1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 2577,
+            "invocations": 4,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.016868999999587686
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:08.940Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 38.825447999999994,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-2f76-782d-a6c5-582f6c8a8f97",
+            "cf-ray": "a646c7ebe929d1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 2617,
+            "invocations": 5,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.018777000000227417
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:08.979Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 29.592236000000014,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-2f9c-7722-82a5-125c393dc8ae",
+            "cf-ray": "a646c7ec2971d1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 2646,
+            "invocations": 6,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.015698000000156753
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.009Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 23.533616999999992,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-2fb7-7c55-8a4e-8cf9d2142f60",
+            "cf-ray": "a646c7ec59bad1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 2669,
+            "invocations": 7,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.016722000000299886
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.032Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 28.486617999999964,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-2fd0-7366-a58e-10c2a641965d",
+            "cf-ray": "a646c7ec79ded1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 2698,
+            "invocations": 8,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.018990000000030705
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.061Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 31.089405999999997,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-2fee-7243-b089-cfe3f68d520b",
+            "cf-ray": "a646c7ecaa25d1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 2729,
+            "invocations": 9,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.017146000000138883
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.092Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 23.048451,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-300a-718d-bda3-4fba78cdd36c",
+            "cf-ray": "a646c7ecda8ad1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 2752,
+            "invocations": 10,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.018395999999938795
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.115Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 29.295859000000007,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-3022-7585-96ef-4f4c2568fefd",
+            "cf-ray": "a646c7ecfac1d1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 2781,
+            "invocations": 11,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.014149999999972351
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.144Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 24.119803999999988,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-303f-709b-8ff0-a6a215ac92d3",
+            "cf-ray": "a646c7ed2b08d1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 2806,
+            "invocations": 12,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.011484000000109518
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.169Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 31.39358199999998,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-305c-704e-9afb-00745a9b05e2",
+            "cf-ray": "a646c7ed5b34d1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 2837,
+            "invocations": 13,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.011799999999766442
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.200Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 21.79391899999996,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-3076-77ff-9a49-2a964521ce3a",
+            "cf-ray": "a646c7ed8b7ad1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 2859,
+            "invocations": 14,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.011804999999640131
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.222Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 27.037086000000045,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-308e-7310-9aa0-32934ba8e8d7",
+            "cf-ray": "a646c7edab9dd1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 2887,
+            "invocations": 15,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.015315000000100554
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.249Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 28.076026000000013,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-30aa-7a7d-bc2d-ae0fb78638a2",
+            "cf-ray": "a646c7eddbe3d1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 2915,
+            "invocations": 16,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.017003000000386237
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.277Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 30.269143000000042,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-30c7-7917-8b19-0f5de46df4c6",
+            "cf-ray": "a646c7ee0c16d1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 2945,
+            "invocations": 17,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.012032999999973981
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.308Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 29.560260000000085,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-30e5-7b70-bcfa-2768700a53cd",
+            "cf-ray": "a646c7ee3c40d1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 2974,
+            "invocations": 18,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.011495000000195432
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.337Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 23.789413999999965,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-30ff-7202-aa0c-a833e5eb69b4",
+            "cf-ray": "a646c7ee6c8dd1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 2998,
+            "invocations": 19,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.011545999999725609
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.361Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 23.77411900000004,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-3117-7efb-a124-6ca4b9557783",
+            "cf-ray": "a646c7ee8cbbd1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 3022,
+            "invocations": 20,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.012205999999878259
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.385Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 22.094371000000024,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-312f-7caa-bef6-425789c88325",
+            "cf-ray": "a646c7eeacddd1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 3044,
+            "invocations": 21,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.011445000000094296
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.407Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 38.15284299999996,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-3149-7138-af76-1c459e56fa48",
+            "cf-ray": "a646c7eedd1ad1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 3082,
+            "invocations": 22,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.012373000000025058
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.445Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 28.4235920000001,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-316b-7cac-8acf-3bf03eef7740",
+            "cf-ray": "a646c7ef0d63d1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 3110,
+            "invocations": 23,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.011465000000043801
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.474Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 29.25044700000001,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-318b-72f5-8340-4db258da1034",
+            "cf-ray": "a646c7ef3d97d1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 3140,
+            "invocations": 24,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.01206899999988309
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.503Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 28.687298000000055,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-31a5-78d5-baef-0048a362dcb2",
+            "cf-ray": "a646c7ef6dcdd1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 3170,
+            "invocations": 25,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.012560000000121363
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.532Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 25.652138000000036,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-31c3-74b2-ba22-04de950282a3",
+            "cf-ray": "a646c7ef9e04d1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 3194,
+            "invocations": 26,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.012040999999953783
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.557Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 28.881623999999988,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-31dd-7b0e-b5bc-cbc94b885ea1",
+            "cf-ray": "a646c7efce23d1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 3224,
+            "invocations": 27,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.012138000000049942
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.586Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 30.64748600000007,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-31fb-7f76-82d3-2519c424d3a4",
+            "cf-ray": "a646c7efee5ad1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 3253,
+            "invocations": 28,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.011453000000074098
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.617Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 21.748005000000035,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-3217-763e-bb42-0ba15e0b0004",
+            "cf-ray": "a646c7f02e8dd1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 3277,
+            "invocations": 29,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.011151000000154454
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.639Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 21.454965000000016,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-322d-7f8d-abfa-4e73b289e83e",
+            "cf-ray": "a646c7f04eb8d1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 3299,
+            "invocations": 30,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.011696000000029017
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.660Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 200,
+          "client_ms": 32.17872599999998,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-3242-714d-bd41-75bb8a91e959",
+            "cf-ray": "a646c7f06edcd1ce-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-hello",
+            "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+            "isolate_age_ms": 3321,
+            "invocations": 31,
+            "region": "ap-northeast-2",
+            "handler_ms": 0.017823000000134925
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:09.693Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 0,
+          "client_ms": 0.417116999999962,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e822e3d7461aa15eb1b32373f34. Retry after 59121ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:09.693Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 0,
+          "client_ms": 0.19249700000000303,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e822e3d7461aa15eb1b32373f34. Retry after 59121ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:09.693Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 0,
+          "client_ms": 0.14287899999999354,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e822e3d7461aa15eb1b32373f34. Retry after 59121ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:09.693Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 0,
+          "client_ms": 0.12384599999995771,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e822e3d7461aa15eb1b32373f34. Retry after 59121ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:09.694Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 0,
+          "client_ms": 0.11710000000005039,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e822e3d7461aa15eb1b32373f34. Retry after 59120ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:09.694Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 0,
+          "client_ms": 0.11136099999998805,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e822e3d7461aa15eb1b32373f34. Retry after 59120ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:09.694Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 0,
+          "client_ms": 0.11924899999996796,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e822e3d7461aa15eb1b32373f34. Retry after 59120ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:09.694Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 0,
+          "client_ms": 0.11663499999997384,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e822e3d7461aa15eb1b32373f34. Retry after 59120ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:09.694Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 0,
+          "client_ms": 0.10777599999994436,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e822e3d7461aa15eb1b32373f34. Retry after 59120ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:09.694Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 0,
+          "client_ms": 0.11401499999999487,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e822e3d7461aa15eb1b32373f34. Retry after 59120ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:09.694Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 0,
+          "client_ms": 0.11029500000006465,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e822e3d7461aa15eb1b32373f34. Retry after 59120ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:09.694Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 0,
+          "client_ms": 0.10636200000010376,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e822e3d7461aa15eb1b32373f34. Retry after 59120ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:09.694Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 0,
+          "client_ms": 0.1061970000000656,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e822e3d7461aa15eb1b32373f34. Retry after 59119ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:09.695Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 0,
+          "client_ms": 0.1041810000000396,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e822e3d7461aa15eb1b32373f34. Retry after 59119ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:09.695Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 0,
+          "client_ms": 0.10449400000004516,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e822e3d7461aa15eb1b32373f34. Retry after 59119ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:09.695Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 0,
+          "client_ms": 0.1013829999999416,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e822e3d7461aa15eb1b32373f34. Retry after 59119ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:09.695Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 0,
+          "client_ms": 0.3230740000000196,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e822e3d7461aa15eb1b32373f34. Retry after 59119ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:09.695Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 0,
+          "client_ms": 0.22298000000000684,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e822e3d7461aa15eb1b32373f34. Retry after 59119ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:09.695Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 0,
+          "client_ms": 0.1378260000000182,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e822e3d7461aa15eb1b32373f34. Retry after 59118ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:09.696Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 0,
+          "client_ms": 0.13005500000008396,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e822e3d7461aa15eb1b32373f34. Retry after 59118ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:09.696Z",
+          "path": "/functions/v1/exp4b-hello",
+          "status": 0,
+          "client_ms": 0.15340500000002066,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e822e3d7461aa15eb1b32373f34. Retry after 59118ms."
+        }
+      ],
+      "_outer": {
+        "http": 200,
+        "ms": 1166.7,
+        "ts": "2026-12-04T00:44:09.799112+00:00",
+        "edge_region": "ap-northeast-2",
+        "request_id": "01a23e82-2e3d-7461-aa15-eb1b32373f34"
+      }
+    },
+    "exp4b-db": {
+      "sb_region": "ap-northeast-2",
+      "samples": [
+        {
+          "ts": "2026-12-04T00:44:10.393Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 285.66969400000016,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-353d-77e3-a4a0-36bf10d27b4c",
+            "cf-ray": "a646c7f4fe2b8127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "a2a91541-0228-457e-8d85-8444d25270b9",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "a478106c-ed5b-47fb-b14f-575599f334d6",
+            "isolate_age_ms": 71,
+            "invocations": 1,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 61.981182000000004,
+            "handler_ms": 62.025729999999996
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:10.679Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 73.06860200000028,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-363f-75da-b5e6-6290ded11506",
+            "cf-ray": "a646c7f6ca298127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "a2a91541-0228-457e-8d85-8444d25270b9",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "a478106c-ed5b-47fb-b14f-575599f334d6",
+            "isolate_age_ms": 145,
+            "invocations": 2,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 40.555244000000016,
+            "handler_ms": 40.577698
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:10.752Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 58.70266900000024,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-3687-711e-b866-554ee29879a7",
+            "cf-ray": "a646c7f73b238127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "815d4bf0-6f17-40ee-8963-1fd85f3d01f7",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "ae9beedd-53e7-4904-b695-e9a0049217e2",
+            "isolate_age_ms": 2599,
+            "invocations": 3,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 33.87959000000001,
+            "handler_ms": 33.90074699999968
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:10.811Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 50.00081300000056,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-36c1-7ab9-a1c4-03935df8ab27",
+            "cf-ray": "a646c7f79bf18127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "815d4bf0-6f17-40ee-8963-1fd85f3d01f7",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "ae9beedd-53e7-4904-b695-e9a0049217e2",
+            "isolate_age_ms": 2649,
+            "invocations": 4,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 25.66931799999975,
+            "handler_ms": 25.690012999999908
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:10.861Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 70.75320100000044,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-36f9-71d7-8860-9098f6ab6dc5",
+            "cf-ray": "a646c7f7ec9a8127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "a2a91541-0228-457e-8d85-8444d25270b9",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "a478106c-ed5b-47fb-b14f-575599f334d6",
+            "isolate_age_ms": 326,
+            "invocations": 3,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 36.30554699999999,
+            "handler_ms": 36.327174000000014
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:10.932Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 52.19066500000008,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-373c-74ba-bf7e-5b846612ac07",
+            "cf-ray": "a646c7f85d9b8127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "a2a91541-0228-457e-8d85-8444d25270b9",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "a478106c-ed5b-47fb-b14f-575599f334d6",
+            "isolate_age_ms": 378,
+            "invocations": 4,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 22.593260999999984,
+            "handler_ms": 22.619969999999967
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:10.984Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 60.987490999999864,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-3771-7384-ab81-b66750ff6855",
+            "cf-ray": "a646c7f8ae5b8127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "815d4bf0-6f17-40ee-8963-1fd85f3d01f7",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "ae9beedd-53e7-4904-b695-e9a0049217e2",
+            "isolate_age_ms": 2833,
+            "invocations": 5,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 29.43039299999964,
+            "handler_ms": 29.449515999999676
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:11.045Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 69.546378,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-37ac-7c1c-b779-df197ae2f4ca",
+            "cf-ray": "a646c7f90f6f8127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "a2a91541-0228-457e-8d85-8444d25270b9",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "a478106c-ed5b-47fb-b14f-575599f334d6",
+            "isolate_age_ms": 508,
+            "invocations": 5,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 27.991075000000023,
+            "handler_ms": 28.01106900000002
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:11.115Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 60.282616999999846,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-37f3-78d6-8760-86195d53bc44",
+            "cf-ray": "a646c7f9786c8127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "815d4bf0-6f17-40ee-8963-1fd85f3d01f7",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "ae9beedd-53e7-4904-b695-e9a0049217e2",
+            "isolate_age_ms": 2964,
+            "invocations": 6,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 33.39047900000014,
+            "handler_ms": 33.41368000000011
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:11.175Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 67.22582299999976,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-3831-7530-bc35-a64790524834",
+            "cf-ray": "a646c7f9d9578127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "a2a91541-0228-457e-8d85-8444d25270b9",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "a478106c-ed5b-47fb-b14f-575599f334d6",
+            "isolate_age_ms": 637,
+            "invocations": 6,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 37.13546199999996,
+            "handler_ms": 37.161877000000004
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:11.243Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 52.55725699999948,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-3873-762e-b432-785e65b34904",
+            "cf-ray": "a646c7fa4a598127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "a2a91541-0228-457e-8d85-8444d25270b9",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "a478106c-ed5b-47fb-b14f-575599f334d6",
+            "isolate_age_ms": 689,
+            "invocations": 7,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 20.95213100000001,
+            "handler_ms": 20.975425000000087
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:11.295Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 59.59642000000076,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-38a5-761d-8225-365c90ec5e93",
+            "cf-ray": "a646c7fa9b158127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "a2a91541-0228-457e-8d85-8444d25270b9",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "a478106c-ed5b-47fb-b14f-575599f334d6",
+            "isolate_age_ms": 748,
+            "invocations": 8,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 37.78300300000001,
+            "handler_ms": 37.804006999999956
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:11.355Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 62.33166400000027,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-38e1-751d-bcb3-15abbd7eb99d",
+            "cf-ray": "a646c7fafbf58127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "a2a91541-0228-457e-8d85-8444d25270b9",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "a478106c-ed5b-47fb-b14f-575599f334d6",
+            "isolate_age_ms": 811,
+            "invocations": 9,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 37.93644500000005,
+            "handler_ms": 37.95648500000004
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:11.417Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 41.21520799999962,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-391f-7b6c-ae31-2f53c1c43858",
+            "cf-ray": "a646c7fb6cc18127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "a2a91541-0228-457e-8d85-8444d25270b9",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "a478106c-ed5b-47fb-b14f-575599f334d6",
+            "isolate_age_ms": 853,
+            "invocations": 10,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 18.555383000000006,
+            "handler_ms": 18.580401999999935
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:11.458Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 58.517219999999725,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-3949-76a1-8cb8-041d3dd91f12",
+            "cf-ray": "a646c7fbad6d8127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "a2a91541-0228-457e-8d85-8444d25270b9",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "a478106c-ed5b-47fb-b14f-575599f334d6",
+            "isolate_age_ms": 909,
+            "invocations": 11,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 28.723277000000053,
+            "handler_ms": 28.74213599999996
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:11.517Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 44.12956300000042,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-3983-7af1-b4ac-be1efd561857",
+            "cf-ray": "a646c7fbfe578127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "a2a91541-0228-457e-8d85-8444d25270b9",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "a478106c-ed5b-47fb-b14f-575599f334d6",
+            "isolate_age_ms": 953,
+            "invocations": 12,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 18.875609999999938,
+            "handler_ms": 18.89020800000003
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:11.561Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 49.793345000000045,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-39b0-7867-af3f-230e38433d37",
+            "cf-ray": "a646c7fc4ef98127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "a2a91541-0228-457e-8d85-8444d25270b9",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "a478106c-ed5b-47fb-b14f-575599f334d6",
+            "isolate_age_ms": 1004,
+            "invocations": 13,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 24.101171999999906,
+            "handler_ms": 24.11632499999996
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:11.611Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 60.08408200000031,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-39e1-710d-9225-b133aabb8d8d",
+            "cf-ray": "a646c7fc9f998127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "a2a91541-0228-457e-8d85-8444d25270b9",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "a478106c-ed5b-47fb-b14f-575599f334d6",
+            "isolate_age_ms": 1065,
+            "invocations": 14,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 36.148757999999816,
+            "handler_ms": 36.16459799999984
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:11.671Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 50.656042999999954,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-3a1e-7816-8365-d33aaf2186d6",
+            "cf-ray": "a646c7fcf87c8127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "815d4bf0-6f17-40ee-8963-1fd85f3d01f7",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "ae9beedd-53e7-4904-b695-e9a0049217e2",
+            "isolate_age_ms": 3510,
+            "invocations": 7,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 25.353249000000233,
+            "handler_ms": 25.376430000000255
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:11.722Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 52.82193999999981,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-3a50-71b9-be17-24745faf7b6e",
+            "cf-ray": "a646c7fd49258127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "a2a91541-0228-457e-8d85-8444d25270b9",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "a478106c-ed5b-47fb-b14f-575599f334d6",
+            "isolate_age_ms": 1169,
+            "invocations": 15,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 17.292179999999917,
+            "handler_ms": 17.3062010000001
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:11.775Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 50.20471699999962,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-3a85-7e71-8848-ff1eb79fe1d3",
+            "cf-ray": "a646c7fd99ec8127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "a2a91541-0228-457e-8d85-8444d25270b9",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "a478106c-ed5b-47fb-b14f-575599f334d6",
+            "isolate_age_ms": 1218,
+            "invocations": 16,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 20.86587099999997,
+            "handler_ms": 20.880460000000085
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:11.825Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 45.527712000000065,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-3ab7-73a7-92a1-aa427ed72c31",
+            "cf-ray": "a646c7fdeaa28127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "815d4bf0-6f17-40ee-8963-1fd85f3d01f7",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "ae9beedd-53e7-4904-b695-e9a0049217e2",
+            "isolate_age_ms": 3659,
+            "invocations": 8,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 21.30304999999953,
+            "handler_ms": 21.323653999999806
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:11.870Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 58.37233500000002,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-3ae5-73de-92aa-914e839130df",
+            "cf-ray": "a646c7fe3b498127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "a2a91541-0228-457e-8d85-8444d25270b9",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "a478106c-ed5b-47fb-b14f-575599f334d6",
+            "isolate_age_ms": 1314,
+            "invocations": 17,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 25.7203320000001,
+            "handler_ms": 25.734495000000152
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:11.929Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 89.03317699999934,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-3b20-737c-9be0-b0ce01eaf5b6",
+            "cf-ray": "a646c7fe9c318127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "a2a91541-0228-457e-8d85-8444d25270b9",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "a478106c-ed5b-47fb-b14f-575599f334d6",
+            "isolate_age_ms": 1412,
+            "invocations": 18,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 62.102178000000094,
+            "handler_ms": 62.116205000000036
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:12.018Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 67.2788359999995,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-3b96-7adb-9ccd-0d82962ad174",
+            "cf-ray": "a646c7ff2dac8127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "a2a91541-0228-457e-8d85-8444d25270b9",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "a478106c-ed5b-47fb-b14f-575599f334d6",
+            "isolate_age_ms": 1479,
+            "invocations": 19,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 14.715509000000111,
+            "handler_ms": 14.72993600000018
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:12.085Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 42.516617000000224,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-3bbc-7435-8fc1-b50887281c36",
+            "cf-ray": "a646c7ff8ebe8127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "815d4bf0-6f17-40ee-8963-1fd85f3d01f7",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "ae9beedd-53e7-4904-b695-e9a0049217e2",
+            "isolate_age_ms": 3915,
+            "invocations": 9,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 16.345503000000008,
+            "handler_ms": 16.366709999999784
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:12.128Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 64.47756000000027,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-3be6-73bf-b80b-ab7c6bb2188a",
+            "cf-ray": "a646c7ffdf5c8127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "a2a91541-0228-457e-8d85-8444d25270b9",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "a478106c-ed5b-47fb-b14f-575599f334d6",
+            "isolate_age_ms": 1586,
+            "invocations": 20,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 41.58654200000001,
+            "handler_ms": 41.60144700000001
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:12.192Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 51.07492900000034,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-3c26-7742-b56e-ac66b66b9c95",
+            "cf-ray": "a646c800385f8127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "815d4bf0-6f17-40ee-8963-1fd85f3d01f7",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "ae9beedd-53e7-4904-b695-e9a0049217e2",
+            "isolate_age_ms": 4031,
+            "invocations": 10,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 15.343470999999226,
+            "handler_ms": 15.367128999999295
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:12.243Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 200,
+          "client_ms": 49.62500600000021,
+          "headers": {
+            "x-sb-edge-region": "ap-northeast-2",
+            "sb-request-id": "01a23e82-3c59-7506-a948-b142499bdce7",
+            "cf-ray": "a646c80089058127-ICN",
+            "x-served-by": "supabase-edge-runtime",
+            "x-deno-execution-id": "815d4bf0-6f17-40ee-8963-1fd85f3d01f7",
+            "server": "cloudflare"
+          },
+          "body": {
+            "fn": "exp4b-db",
+            "isolate_id": "ae9beedd-53e7-4904-b695-e9a0049217e2",
+            "isolate_age_ms": 4082,
+            "invocations": 11,
+            "region": "ap-northeast-2",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 27.14889099999982,
+            "handler_ms": 27.167529000000286
+          }
+        },
+        {
+          "ts": "2026-12-04T00:44:12.293Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 0,
+          "client_ms": 0.31531900000027235,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e8232d372b385bc825ff1d2be92. Retry after 58073ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:12.293Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 0,
+          "client_ms": 0.1680739999992511,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e8232d372b385bc825ff1d2be92. Retry after 58073ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:12.294Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 0,
+          "client_ms": 0.138571000000411,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e8232d372b385bc825ff1d2be92. Retry after 58072ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:12.294Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 0,
+          "client_ms": 0.12499899999966146,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e8232d372b385bc825ff1d2be92. Retry after 58072ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:12.294Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 0,
+          "client_ms": 0.13919299999997747,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e8232d372b385bc825ff1d2be92. Retry after 58072ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:12.294Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 0,
+          "client_ms": 0.12898599999971339,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e8232d372b385bc825ff1d2be92. Retry after 58072ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:12.294Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 0,
+          "client_ms": 0.11725999999998749,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e8232d372b385bc825ff1d2be92. Retry after 58072ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:12.294Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 0,
+          "client_ms": 0.11781399999927089,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e8232d372b385bc825ff1d2be92. Retry after 58072ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:12.294Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 0,
+          "client_ms": 0.12206199999945966,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e8232d372b385bc825ff1d2be92. Retry after 58072ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:12.295Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 0,
+          "client_ms": 0.1158240000004298,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e8232d372b385bc825ff1d2be92. Retry after 58071ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:12.295Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 0,
+          "client_ms": 0.10635300000012649,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e8232d372b385bc825ff1d2be92. Retry after 58071ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:12.295Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 0,
+          "client_ms": 0.11393200000020443,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e8232d372b385bc825ff1d2be92. Retry after 58071ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:12.295Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 0,
+          "client_ms": 0.11127299999952811,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e8232d372b385bc825ff1d2be92. Retry after 58071ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:12.295Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 0,
+          "client_ms": 0.11159299999962968,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e8232d372b385bc825ff1d2be92. Retry after 58071ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:12.295Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 0,
+          "client_ms": 0.11223700000027748,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e8232d372b385bc825ff1d2be92. Retry after 58071ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:12.295Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 0,
+          "client_ms": 0.11293799999930343,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e8232d372b385bc825ff1d2be92. Retry after 58071ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:12.295Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 0,
+          "client_ms": 0.1078799999995681,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e8232d372b385bc825ff1d2be92. Retry after 58071ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:12.295Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 0,
+          "client_ms": 0.1058839999996053,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e8232d372b385bc825ff1d2be92. Retry after 58071ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:12.296Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 0,
+          "client_ms": 0.1075010000004113,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e8232d372b385bc825ff1d2be92. Retry after 58070ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:12.296Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 0,
+          "client_ms": 0.10927900000024238,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e8232d372b385bc825ff1d2be92. Retry after 58070ms."
+        },
+        {
+          "ts": "2026-12-04T00:44:12.296Z",
+          "path": "/functions/v1/exp4b-db",
+          "status": 0,
+          "client_ms": 0.12275700000009238,
+          "error": "RateLimitError: Rate limit exceeded for trace 01a23e8232d372b385bc825ff1d2be92. Retry after 58070ms."
+        }
+      ],
+      "_outer": {
+        "http": 200,
+        "ms": 2663.1,
+        "ts": "2026-12-04T00:44:12.462386+00:00",
+        "edge_region": "ap-northeast-2",
+        "request_id": "01a23e82-32d3-72b3-85bc-825ff1d2be92"
+      }
+    }
+  },
+  "points": [
+    {
+      "sb_region": "ap-northeast-2",
+      "gateway": {
+        "ts": "2026-12-04T00:44:22.635Z",
+        "path": "/functions/v1/exp4b-nonexistent",
+        "status": 404,
+        "client_ms": 25.709242000000813,
+        "headers": {
+          "x-sb-edge-region": "ap-northeast-2",
+          "sb-request-id": "01a23e82-64f2-7bf0-a716-5ed9e6a1fe72",
+          "cf-ray": "a646c84179a2d1ce-ICN",
+          "x-served-by": "supabase-edge-runtime",
+          "server": "cloudflare"
+        },
+        "body": {
+          "code": "NOT_FOUND",
+          "message": "Requested function was not found"
+        }
+      },
+      "points": [
+        {
+          "fn": "exp4b-hello",
+          "first": {
+            "ts": "2026-12-04T00:44:22.661Z",
+            "path": "/functions/v1/exp4b-hello",
+            "status": 200,
+            "client_ms": 36.086427000000185,
+            "headers": {
+              "x-sb-edge-region": "ap-northeast-2",
+              "sb-request-id": "01a23e82-650e-7f54-bd58-dff8a79d9564",
+              "cf-ray": "a646c841a9dad1ce-ICN",
+              "x-served-by": "supabase-edge-runtime",
+              "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+              "server": "cloudflare"
+            },
+            "body": {
+              "fn": "exp4b-hello",
+              "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+              "isolate_age_ms": 16334,
+              "invocations": 32,
+              "region": "ap-northeast-2",
+              "handler_ms": 0.011080000000220025
+            }
+          },
+          "follow": {
+            "ts": "2026-12-04T00:44:22.697Z",
+            "path": "/functions/v1/exp4b-hello",
+            "status": 200,
+            "client_ms": 25.377559999998994,
+            "headers": {
+              "x-sb-edge-region": "ap-northeast-2",
+              "sb-request-id": "01a23e82-652f-7d48-9363-97f34a51b46d",
+              "cf-ray": "a646c841ea20d1ce-ICN",
+              "x-served-by": "supabase-edge-runtime",
+              "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+              "server": "cloudflare"
+            },
+            "body": {
+              "fn": "exp4b-hello",
+              "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+              "isolate_age_ms": 16358,
+              "invocations": 33,
+              "region": "ap-northeast-2",
+              "handler_ms": 0.010071000000607455
+            }
+          }
+        },
+        {
+          "fn": "exp4b-db",
+          "first": {
+            "ts": "2026-12-04T00:44:22.723Z",
+            "path": "/functions/v1/exp4b-db",
+            "status": 200,
+            "client_ms": 154.6842149999993,
+            "headers": {
+              "x-sb-edge-region": "ap-northeast-2",
+              "sb-request-id": "01a23e82-654a-7116-b061-79fe91b7a5d9",
+              "cf-ray": "a646c8420a54d1ce-ICN",
+              "x-served-by": "supabase-edge-runtime",
+              "x-deno-execution-id": "a2a91541-0228-457e-8d85-8444d25270b9",
+              "server": "cloudflare"
+            },
+            "body": {
+              "fn": "exp4b-db",
+              "isolate_id": "a478106c-ed5b-47fb-b14f-575599f334d6",
+              "isolate_age_ms": 12271,
+              "invocations": 21,
+              "region": "ap-northeast-2",
+              "query_ok": true,
+              "query_error": null,
+              "query_ms": 38.69329300000027,
+              "handler_ms": 38.70808700000089
+            }
+          },
+          "follow": {
+            "ts": "2026-12-04T00:44:22.877Z",
+            "path": "/functions/v1/exp4b-db",
+            "status": 200,
+            "client_ms": 49.08894599999985,
+            "headers": {
+              "x-sb-edge-region": "ap-northeast-2",
+              "sb-request-id": "01a23e82-65e4-7958-a076-4a858a38a1ac",
+              "cf-ray": "a646c8430b7bd1ce-ICN",
+              "x-served-by": "supabase-edge-runtime",
+              "x-deno-execution-id": "a2a91541-0228-457e-8d85-8444d25270b9",
+              "server": "cloudflare"
+            },
+            "body": {
+              "fn": "exp4b-db",
+              "isolate_id": "a478106c-ed5b-47fb-b14f-575599f334d6",
+              "isolate_age_ms": 12320,
+              "invocations": 22,
+              "region": "ap-northeast-2",
+              "query_ok": true,
+              "query_error": null,
+              "query_ms": 23.14084399999956,
+              "handler_ms": 23.154085999998642
+            }
+          }
+        }
+      ],
+      "_outer": {
+        "http": 200,
+        "ms": 574.0,
+        "ts": "2026-12-04T00:44:23.038231+00:00",
+        "edge_region": "ap-northeast-2",
+        "request_id": "01a23e82-6451-7ff0-9799-ca16e268956b"
+      },
+      "round": 0,
+      "gap_s": 10
+    },
+    {
+      "sb_region": "ap-northeast-2",
+      "gateway": {
+        "ts": "2026-12-04T00:44:43.221Z",
+        "path": "/functions/v1/exp4b-nonexistent",
+        "status": 404,
+        "client_ms": 49.042424999999994,
+        "headers": {
+          "x-sb-edge-region": "ap-northeast-2",
+          "sb-request-id": "01a23e82-b56e-7c07-a8d3-8eb00941906c",
+          "cf-ray": "a646c8c24f8c8e02-ICN",
+          "x-served-by": "supabase-edge-runtime",
+          "server": "cloudflare"
+        },
+        "body": {
+          "code": "NOT_FOUND",
+          "message": "Requested function was not found"
+        }
+      },
+      "points": [
+        {
+          "fn": "exp4b-db",
+          "first": {
+            "ts": "2026-12-04T00:44:43.270Z",
+            "path": "/functions/v1/exp4b-db",
+            "status": 200,
+            "client_ms": 125.94743499999998,
+            "headers": {
+              "x-sb-edge-region": "ap-northeast-2",
+              "sb-request-id": "01a23e82-b590-74ad-aa06-71b97c7d440d",
+              "cf-ray": "a646c8c278368e02-ICN",
+              "x-served-by": "supabase-edge-runtime",
+              "x-deno-execution-id": "a2a91541-0228-457e-8d85-8444d25270b9",
+              "server": "cloudflare"
+            },
+            "body": {
+              "fn": "exp4b-db",
+              "isolate_id": "a478106c-ed5b-47fb-b14f-575599f334d6",
+              "isolate_age_ms": 32790,
+              "invocations": 23,
+              "region": "ap-northeast-2",
+              "query_ok": true,
+              "query_error": null,
+              "query_ms": 24.83969100000104,
+              "handler_ms": 24.854432000000088
+            }
+          },
+          "follow": {
+            "ts": "2026-12-04T00:44:43.396Z",
+            "path": "/functions/v1/exp4b-db",
+            "status": 200,
+            "client_ms": 141.104977,
+            "headers": {
+              "x-sb-edge-region": "ap-northeast-2",
+              "sb-request-id": "01a23e82-b60c-7767-b972-9dad3a423b90",
+              "cf-ray": "a646c8c33b1a8e02-ICN",
+              "x-served-by": "supabase-edge-runtime",
+              "x-deno-execution-id": "815d4bf0-6f17-40ee-8963-1fd85f3d01f7",
+              "server": "cloudflare"
+            },
+            "body": {
+              "fn": "exp4b-db",
+              "isolate_id": "ae9beedd-53e7-4904-b695-e9a0049217e2",
+              "isolate_age_ms": 35326,
+              "invocations": 12,
+              "region": "ap-northeast-2",
+              "query_ok": true,
+              "query_error": null,
+              "query_ms": 34.76797799999622,
+              "handler_ms": 34.78292599999986
+            }
+          }
+        },
+        {
+          "fn": "exp4b-hello",
+          "first": {
+            "ts": "2026-12-04T00:44:43.537Z",
+            "path": "/functions/v1/exp4b-hello",
+            "status": 200,
+            "client_ms": 67.42341800000003,
+            "headers": {
+              "x-sb-edge-region": "ap-northeast-2",
+              "sb-request-id": "01a23e82-b698-749c-ba56-5ba5c09438b6",
+              "cf-ray": "a646c8c42ea68e02-ICN",
+              "x-served-by": "supabase-edge-runtime",
+              "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+              "server": "cloudflare"
+            },
+            "body": {
+              "fn": "exp4b-hello",
+              "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+              "isolate_age_ms": 37240,
+              "invocations": 34,
+              "region": "ap-northeast-2",
+              "handler_ms": 0.01065799999923911
+            }
+          },
+          "follow": {
+            "ts": "2026-12-04T00:44:43.605Z",
+            "path": "/functions/v1/exp4b-hello",
+            "status": 200,
+            "client_ms": 33.54139799999996,
+            "headers": {
+              "x-sb-edge-region": "ap-northeast-2",
+              "sb-request-id": "01a23e82-b6de-7d37-aeb7-2160456f5d23",
+              "cf-ray": "a646c8c488508e02-ICN",
+              "x-served-by": "supabase-edge-runtime",
+              "x-deno-execution-id": "d95bdfc9-3e71-4ebb-8dff-26d0f110c265",
+              "server": "cloudflare"
+            },
+            "body": {
+              "fn": "exp4b-hello",
+              "isolate_id": "13f248a3-ee5b-4b47-86b8-8fbaacb344ba",
+              "isolate_age_ms": 37275,
+              "invocations": 35,
+              "region": "ap-northeast-2",
+              "handler_ms": 0.010299000001396053
+            }
+          }
+        }
+      ],
+      "_outer": {
+        "http": 200,
+        "ms": 705.7,
+        "ts": "2026-12-04T00:44:43.745803+00:00",
+        "edge_region": "ap-northeast-2",
+        "request_id": "01a23e82-b4ab-7f99-8ab1-459f11668472"
+      },
+      "round": 0,
+      "gap_s": 20
+    }
+  ],
+  "activity": [
+    {
+      "ts": "2026-12-04T00:44:02.544372+00:00",
+      "client_backends": [
+        {
+          "app": "PostgREST 17.1",
+          "state": "idle",
+          "n": 2
+        },
+        {
+          "app": "(none)",
+          "state": "idle",
+          "n": 2
+        },
+        {
+          "app": "mgmt-api",
+          "state": "active",
+          "n": 1
+        },
+        {
+          "app": "Supabase Storage API 1.100.1",
+          "state": "idle",
+          "n": 1
+        },
+        {
+          "app": "postgres_exporter",
+          "state": "idle",
+          "n": 1
+        }
+      ],
+      "exp2_tables": 2
+    }
+  ]
+}
