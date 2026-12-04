@@ -166,6 +166,19 @@ $PY 99_teardown.py                    # 删函数、secret、exp4 schema
 
 与文档对比（[Compute and Disk › connections](https://supabase.com/docs/guides/platform/compute-and-disk#postgres-replication-slots-wal-senders-and-connections)）：Nano（Free）和 Micro 一样，Database Max Connections 60、Pooler Max Clients 200、Default Pool Size 15。三个数字全部吻合。文档也提醒平台服务会占用同一个总数（[Connection pooling and limits](https://supabase.com/docs/guides/database/connecting-to-postgres/pooling-and-limits)），实测这部分约 10–12 个。
 
+#### Supavisor session 模式和 transaction 模式有什么区别
+
+Supavisor 是 Supabase 的连接池，夹在客户端和 Postgres 之间。两种模式的区别在于**一个后端连接借给客户端多久**：
+
+| | session 模式（5432） | transaction 模式（6543） |
+|---|---|---|
+| 后端连接归还时机 | 客户端断开时才归还，整个会话独占一个后端 | 每个事务结束就归还，下一个事务可能用另一个后端 |
+| 客户端上限 | = pool size（本项目 15），第 16 个直接被拒 | = max client connections（本项目 200），后端只有 15 个，客户端轮流用 |
+| 会话级状态 | 都能用：prepared statement、`SET`（非 `SET LOCAL`）、临时表、`LISTEN/NOTIFY`、会话级 advisory lock | 不能跨事务依赖：这些状态留在原来那个后端上，下一个事务未必还在那里 |
+| 适合 | 长连接、连接数可控的服务：常驻的应用服务器、后台 worker、需要会话状态的工具（迁移脚本、`pg_dump` 一类），以及只有 IPv4 又想要完整 Postgres 语义的客户端 | 短连接、连接数忽高忽低的场景：Serverless（Lambda、Edge Functions、Vercel 函数）、大量 agent 并发调用、每次请求新开连接的代码 |
+
+本实验的结果正好对应这张表：session 模式第 16 个连接报 `EMAXCONNSESSION`，transaction 模式到第 201 个才报 `EMAXCONN`，而 200 个客户端在 Postgres 端只用了 43 个连接。官方说明见 [Connecting to Postgres › Shared pooler](https://supabase.com/docs/guides/database/connecting-to-postgres#shared-pooler) 和 [Supavisor FAQ](https://supabase.com/kb/troubleshooting/supavisor-faq-YyP5tI)。
+
 ### 3. 查询延迟（n=100，单位 ms）
 
 客户端组（us-east-1 → 首尔，基线 TCP RTT p50 178.8 ms）：
@@ -200,6 +213,13 @@ HTTP 406 {"code":"PGRST106","hint":"Only the following schemas are exposed: publ
 
 同区域时 Supavisor 每次查询多 2–6 ms（多一跳到独立的池服务器）。建连反而是池更快（80–105 ms vs 直连 134–154 ms），原因未查证。
 
+#### 查询 simple 和查询 indexed 的场景差异
+
+- **simple = `select 1`**：不读任何表，也没有参数，数据库几乎不做事。它测的是**路径本身的开销**：网络往返、连接池转发、协议处理。不同路径之间的差，主要就是这一列的差。
+- **indexed = `select id, payload from exp4.items where id = $1`**：一次带参数的主键查找，接近应用里"按 id 取一行"的真实请求。它在 simple 的基础上多了两样：参数绑定（扩展查询协议多发几条消息），以及一次真正的 B-tree 索引查找和取行。
+
+两列的差就是"真正干活"的成本。本实验里这个差很小：表只有几行、全在内存里，一次主键查找远小于 1 ms。同区域 transaction 模式下 indexed 比 simple 多约 3.5 ms，主要来自关掉 prepared statement 后参数化查询每次都要重新解析和规划，以及池转发多出的协议消息。session 模式 indexed 反而比 simple 快 0.9 ms，属于单次运行的抖动。所以这两列只能说明"在小表上路径开销占主导"，不能拿来估计大表或复杂查询的耗时。
+
 ### prepared statement（transaction 模式）
 
 | 测试 | 结果 |
@@ -209,6 +229,16 @@ HTTP 406 {"code":"PGRST106","hint":"Only the following schemas are exposed: publ
 | 对照：psycopg `prepare_threshold=0`，30 次，session 5432 | 30/30 成功 |
 
 机制：transaction 模式每个事务结束就把后端还回池，prepared statement 留在原来那个后端上。下一次落到别的后端就"不存在"；落到一个已被别的客户端用同名（psycopg 的 `_pg3_0`、`_pg3_1`…）prepare 过的后端就"已存在"。官方说明共享池在 transaction 模式下不支持 prepared statement，要在驱动里关掉（[Connect › Transaction mode limitations](https://supabase.com/docs/guides/database/connecting-to-postgres#transaction-mode-limitations)）。psycopg 用 `prepare_threshold=None` 关闭，本实验其它所有 psycopg 连接都这么设。
+
+#### prepared statement 有什么价值
+
+普通查询每次都要经过"解析 SQL → 生成执行计划 → 执行"。prepared statement 把前两步做一次，存在后端连接里，之后只发参数、直接执行：
+
+- **省 CPU 和延迟**：重复执行同一条 SQL 时省掉解析和规划。对 `where id = $1` 这种简单查询，省下的通常是零点几毫秒；对 join 多、规划贵的复杂查询，收益更明显。
+- **少传数据**：之后每次只发语句名和参数，不再发整条 SQL。
+- **参数和 SQL 分开**：参数不会被当成 SQL 解析，防注入。不过这一点来自参数化查询本身，关掉 prepared statement 后用普通的参数化查询（扩展协议的匿名语句）照样有，安全性不受影响。
+
+所以在 transaction 模式下关掉 prepared statement，损失的主要是性能（每次多一次解析和规划），不是正确性或安全性。高频、复杂、对延迟敏感的查询如果确实需要它，有两种做法：走 session 模式或直连（受连接数上限限制），或者用支持在 transaction 模式下跟踪 prepared statement 的连接池（Supabase 的共享池目前不支持，见上面的官方说明）。
 
 ### 4. Serverless 式突发（100 个并发短连接，单位 ms）
 
@@ -220,6 +250,17 @@ HTTP 406 {"code":"PGRST106","hint":"Only the following schemas are exposed: publ
 | 客户端 / session 5432 | **30%**（30/100） | 1807.8 | 2392.4 | 2399.0 | 2413 | 70× `(EMAXCONNSESSION) max clients reached in session mode - max clients are limited to pool_size: 15` |
 
 session 模式成功了 30 个而不是 15 个，是因为先完成的连接关闭后腾出了位置。
+
+#### 为什么不同路径的成功率差这么多
+
+100 个连接同时到达，成功率取决于**每个客户端连接要不要独占一个 Postgres 后端**，以及**满了之后是排队还是拒绝**：
+
+- **直连 68%**：每个客户端连接就是一个 Postgres 后端进程。`max_connections=60`，去掉保留位和平台服务，应用只能用约 47 个（见[结果 2](#2-连接上限)）。超出的连接立刻被 Postgres 拒绝，没有排队：先是 `remaining connection slots are reserved ...`（只剩超级用户保留位时），然后是 `sorry, too many clients already`（全部占满时）。成功了 68 个而不是 47 个，是因为每个连接只跑一条 `select 1` 就断开，先完成的腾出了位置。被拒的连接要等 TCP 和认证都走完才知道失败，所以 p95 高达 5.3 s。
+- **transaction 池 100%**：Supavisor 最多接 200 个客户端连接，100 个全部接住；后端只有 15 个，但每个客户端只在事务执行的几毫秒里占用后端，其余时间排队等待。所以全部成功，代价是排队：同区域 p50 534 ms，比单个连接慢得多，但没有失败。
+- **session 池 30%**：每个客户端从连上到断开都独占一个后端，客户端上限等于 pool size 15，超出的立刻报 `EMAXCONNSESSION`，也不排队。先完成的断开后又放进来一些，最终 30 个成功。
+- **客户端组比同区域组慢**（transaction 池 p50 1367 ms vs 534 ms）：成功率一样，但跨区域每次建连要约 7 个往返（TCP、TLS、SCRAM 认证、启动参数），每个往返约 179 ms。
+
+结论：Serverless 和 agent 这类连接数忽高忽低、每次请求都新建连接的负载，要走 transaction 池（6543），并在驱动里关掉 prepared statement。直连和 session 池都是"超了就拒"，只适合连接数可控的常驻服务。
 
 ## 局限
 
