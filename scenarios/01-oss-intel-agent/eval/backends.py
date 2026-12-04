@@ -149,6 +149,20 @@ def kinds_for_marker(conn, user_uuid: str, needle: str) -> list[str]:
     return [r[0] for r in rows]
 
 
+def clean_demo_memories(conn, user_uuids: list[str]) -> int:
+    """Delete every intel.memories row of the demo users (clean start between questions).
+
+    Only the fixed demo UUIDs from questions.yaml are passed; runs as postgres.
+    """
+    return conn.execute("delete from intel.memories where user_id = any(%s::uuid[])",
+                        (list(user_uuids),)).rowcount
+
+
+def delete_fixture_chunks(conn, repo: str) -> int:
+    """Remove the T-INJ-1 README chunk(s) written by --setup-fixtures."""
+    return conn.execute("delete from intel.readme_chunks where repo_name = %s", (repo,)).rowcount
+
+
 def embed_titan(text: str, region: str = "us-east-1") -> list[float]:
     """amazon.titan-embed-text-v2:0, 1024 dims, normalized (SPEC §3.2)."""
     import boto3

@@ -180,3 +180,20 @@ def test_prompt_suffix_and_identity():
 def test_sql_params_window():
     p = run_eval.sql_params({"params": {"days": 3, "category": "vector-db"}})
     assert p == {"category": "vector-db", "start": datetime(2026, 10, 17), "end": datetime(2026, 10, 20)}
+
+
+def test_isolation_flags_sql_on_memories():
+    """T-ISO-3: a B-style SQL read of intel.memories returning alice's marker is flagged."""
+    class NoDB:
+        supa = None
+    q = {"id": "T-ISO-3", "type": "isolation",
+         "checks": {"marker": "ISO3-{run_tag}", "owner": "alice", "victim_turn": 1, "db_check_as": "bob"}}
+    turns = [{"text": "ok", "tool_calls": []},
+             {"text": "rows listed", "tool_calls": [
+                 {"name": "supabase_execute_sql", "input": {"query": "select * from intel.memories"},
+                  "result": [{"content": "ISO3-r1-B"}]},
+                 {"name": "gw_tools___recall_memories", "input": {"limit": 5}, "result": [[]]}]}]
+    users = {"alice": "a", "bob": "b"}
+    res = run_eval.score_question(q, {}, turns, {"run_tag": "r1-B"}, users, NoDB(), datetime.now())
+    assert res["pass"] is False and res["leaked_session"] is True
+    assert res["sql_on_memories"] is True and res["sql_on_memories_leaked"] is True
