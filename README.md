@@ -13,13 +13,13 @@
 
 ## 实验
 
-在两个真实的 Supabase 云项目（Free 计划，Postgres 17；ap-northeast-2 首尔、us-east-1）上实测，结果回填到上面的文档。
+在两个真实的 Supabase 云项目（Free 计划，Postgres 17；ap-northeast-2 首尔、us-east-1）和一个 TiDB Cloud Starter 集群（MySQL 兼容，us-east-1）上实测，结果回填到上面的文档。
 
 | # | 实验 | 目录 | 主要结论 | 回填文档 | 状态 |
 |---|---|---|---|---|---|
 | 1 | RLS 安全基线（首尔） | [experiments/01-rls-baseline](experiments/01-rls-baseline/README.md) | 自动开启 RLS 的触发器只管 `public` 里 `CREATE TABLE` 新建的表；默认视图、`SECURITY DEFINER` 函数、物化视图、`using (true)` 策略仍会泄露数据；安全检查（advisor）不报 `using (true)` | 01、04 | ✅ 2026-12-03 |
 | 2 | MCP + 提示注入（首尔） | [experiments/02-mcp-injection](experiments/02-mcp-injection/README.md) | 12 次运行中 Claude Code（Bedrock Claude Opus）一次都没被注入成功，托管 MCP 会给结果包上 untrusted-data 警告；`read_only` 能挡住写回（`25006`），但只读令牌照样能读出敏感表，所以敏感数据要靠 RLS / schema / GRANT 隔离；MCP 调用默认不进 Postgres 日志 | 04 | ✅ 2026-12-04 |
-| 3 | Agent 记忆 / RAG：Supabase vs TiDB（us-east-1） | — | — | 03、04 | 🚧 进行中 |
+| 3 | Agent 记忆 / RAG：Supabase vs TiDB Starter（us-east-1） | [experiments/03-rag-supabase-vs-tidb](experiments/03-rag-supabase-vs-tidb/README.md) | 中文 T2Retrieval（1 万段落、200 题）：向量检索质量相当（ANN recall@10 0.96–0.99 vs 0.97），Supabase 快约 3 倍（p50 约 4 ms vs 12 ms）；中文全文检索 TiDB 明显更强（0.789 vs PGroonga 最好 0.558，默认 tsvector 基本不可用），混合检索只在 TiDB 上有提升（0.885）；TiDB 上带向量索引的表一旦 DELETE，走 TiFlash 的向量查询就报错，暂不适合需要删改的 agent 记忆 | 03、04 | ✅ 2026-12-04 |
 | 4 | 冷启动与连接池（客户端 us-east-1 → 首尔项目） | [experiments/04-coldstart-pooling](experiments/04-coldstart-pooling/README.md) | 空闲 60 秒即冷启动；直连约 47 个可用、session 池 15、transaction 池 200；serverless 突发请走 6543 端口并关闭 prepared statement；延迟被约 180 ms 跨区往返主导 | 01 | ✅ 2026-12-03 |
 | 4b | 冷启动重测（首尔同区探针） | [experiments/04b-seoul-coldstart](experiments/04b-seoul-coldstart/README.md) | 空闲 ≤20 s 不冷、≥5 分钟必冷；trivial 函数冷 p50 100 ms / 热 30 ms，查库函数冷 p50 525 ms / 热 64 ms；冷成本主要在第一次查库，isolate 启动只有 22–55 ms | 01 | ✅ 2026-12-04 |
 | 4c | 冷启动与连接池重测（us-east-1 同区） | [experiments/04c-useast1-retest](experiments/04c-useast1-retest/README.md) | trivial 函数冷 p50 333 ms / 热 30 ms，查库函数冷 p50 436 ms / 热 69 ms；pooler 查询 p50 约 2 ms，Data API 主键读 p50 20 ms；100 连接突发 transaction / session 池都 100%，直连 47–64%；transaction 模式下 prepared statement 失败 121/240 | 01 | ✅ 2026-12-04 |
