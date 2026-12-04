@@ -1,0 +1,1218 @@
+{
+ "window": [
+  "2026-10-13 00:00:00",
+  "2026-10-20 00:00:00"
+ ],
+ "files_requested": 168,
+ "hours_loaded_this_run": 167,
+ "hours_done_total": 168,
+ "wall_secs": 67.3,
+ "rows_inserted_this_run": 467312,
+ "rows_per_sec": 6945.2,
+ "workers": 4,
+ "cap": 30000000,
+ "table_rows": 469271,
+ "rows_outside_window": 0,
+ "window_rows_in_catalog": 3501,
+ "by_type": {
+  "ForkEvent": 10786,
+  "IssuesEvent": 126151,
+  "PullRequestEvent": 277401,
+  "WatchEvent": 54933
+ },
+ "by_day": {
+  "2026-10-13": 41628,
+  "2026-10-14": 66687,
+  "2026-10-15": 67313,
+  "2026-10-16": 72359,
+  "2026-10-17": 68354,
+  "2026-10-18": 95802,
+  "2026-10-19": 57128
+ },
+ "min_created_at": "2026-10-13 00:00:04",
+ "max_created_at": "2026-10-19 23:59:58",
+ "tidb_data_length_bytes": 10163667,
+ "tidb_index_length_bytes": 6822774,
+ "progress": {
+  "done": {
+   "https://data.gharchive.org/2026-10-19-23.json.gz": {
+    "seen": 43906,
+    "kept": 1959,
+    "inserted": 1959,
+    "secs": 0.7,
+    "at": "2026-12-04T03:01:54Z"
+   },
+   "https://data.gharchive.org/2026-10-13-0.json.gz": {
+    "seen": 82370,
+    "kept": 1605,
+    "inserted": 1605,
+    "secs": 2.4,
+    "at": "2026-12-04T03:20:03Z"
+   },
+   "https://data.gharchive.org/2026-10-13-1.json.gz": {
+    "seen": 83270,
+    "kept": 1626,
+    "inserted": 1626,
+    "secs": 2.6,
+    "at": "2026-12-04T03:20:04Z"
+   },
+   "https://data.gharchive.org/2026-10-13-3.json.gz": {
+    "seen": 80870,
+    "kept": 2837,
+    "inserted": 2837,
+    "secs": 3.2,
+    "at": "2026-12-04T03:20:04Z"
+   },
+   "https://data.gharchive.org/2026-10-13-2.json.gz": {
+    "seen": 81307,
+    "kept": 2678,
+    "inserted": 2678,
+    "secs": 3.1,
+    "at": "2026-12-04T03:20:04Z"
+   },
+   "https://data.gharchive.org/2026-10-13-4.json.gz": {
+    "seen": 81515,
+    "kept": 2673,
+    "inserted": 2673,
+    "secs": 2.9,
+    "at": "2026-12-04T03:20:06Z"
+   },
+   "https://data.gharchive.org/2026-10-13-5.json.gz": {
+    "seen": 83223,
+    "kept": 2779,
+    "inserted": 2779,
+    "secs": 2.9,
+    "at": "2026-12-04T03:20:07Z"
+   },
+   "https://data.gharchive.org/2026-10-13-7.json.gz": {
+    "seen": 84474,
+    "kept": 1620,
+    "inserted": 1620,
+    "secs": 2.4,
+    "at": "2026-12-04T03:20:07Z"
+   },
+   "https://data.gharchive.org/2026-10-13-6.json.gz": {
+    "seen": 87821,
+    "kept": 1991,
+    "inserted": 1990,
+    "secs": 2.6,
+    "at": "2026-12-04T03:20:07Z"
+   },
+   "https://data.gharchive.org/2026-10-13-8.json.gz": {
+    "seen": 81567,
+    "kept": 1570,
+    "inserted": 1566,
+    "secs": 2.4,
+    "at": "2026-12-04T03:20:09Z"
+   },
+   "https://data.gharchive.org/2026-10-13-9.json.gz": {
+    "seen": 81388,
+    "kept": 1471,
+    "inserted": 1471,
+    "secs": 2.3,
+    "at": "2026-12-04T03:20:09Z"
+   },
+   "https://data.gharchive.org/2026-10-13-10.json.gz": {
+    "seen": 83856,
+    "kept": 1081,
+    "inserted": 1081,
+    "secs": 2.1,
+    "at": "2026-12-04T03:20:09Z"
+   },
+   "https://data.gharchive.org/2026-10-13-11.json.gz": {
+    "seen": 91127,
+    "kept": 1096,
+    "inserted": 1096,
+    "secs": 2.1,
+    "at": "2026-12-04T03:20:09Z"
+   },
+   "https://data.gharchive.org/2026-10-13-12.json.gz": {
+    "seen": 90725,
+    "kept": 1445,
+    "inserted": 1445,
+    "secs": 2.7,
+    "at": "2026-12-04T03:20:11Z"
+   },
+   "https://data.gharchive.org/2026-10-13-15.json.gz": {
+    "seen": 80662,
+    "kept": 1458,
+    "inserted": 1458,
+    "secs": 2.5,
+    "at": "2026-12-04T03:20:11Z"
+   },
+   "https://data.gharchive.org/2026-10-13-14.json.gz": {
+    "seen": 87410,
+    "kept": 1385,
+    "inserted": 1385,
+    "secs": 2.6,
+    "at": "2026-12-04T03:20:12Z"
+   },
+   "https://data.gharchive.org/2026-10-13-13.json.gz": {
+    "seen": 91031,
+    "kept": 1465,
+    "inserted": 1465,
+    "secs": 2.7,
+    "at": "2026-12-04T03:20:12Z"
+   },
+   "https://data.gharchive.org/2026-10-13-17.json.gz": {
+    "seen": 78299,
+    "kept": 1577,
+    "inserted": 1577,
+    "secs": 2.4,
+    "at": "2026-12-04T03:20:14Z"
+   },
+   "https://data.gharchive.org/2026-10-13-16.json.gz": {
+    "seen": 79515,
+    "kept": 1532,
+    "inserted": 1532,
+    "secs": 2.6,
+    "at": "2026-12-04T03:20:14Z"
+   },
+   "https://data.gharchive.org/2026-10-13-18.json.gz": {
+    "seen": 82797,
+    "kept": 1695,
+    "inserted": 1695,
+    "secs": 2.6,
+    "at": "2026-12-04T03:20:14Z"
+   },
+   "https://data.gharchive.org/2026-10-13-19.json.gz": {
+    "seen": 84003,
+    "kept": 1834,
+    "inserted": 1834,
+    "secs": 2.7,
+    "at": "2026-12-04T03:20:14Z"
+   },
+   "https://data.gharchive.org/2026-10-13-20.json.gz": {
+    "seen": 85686,
+    "kept": 1673,
+    "inserted": 1673,
+    "secs": 2.1,
+    "at": "2026-12-04T03:20:16Z"
+   },
+   "https://data.gharchive.org/2026-10-13-21.json.gz": {
+    "seen": 84890,
+    "kept": 1656,
+    "inserted": 1656,
+    "secs": 2.5,
+    "at": "2026-12-04T03:20:17Z"
+   },
+   "https://data.gharchive.org/2026-10-13-23.json.gz": {
+    "seen": 89914,
+    "kept": 1397,
+    "inserted": 1397,
+    "secs": 2.6,
+    "at": "2026-12-04T03:20:17Z"
+   },
+   "https://data.gharchive.org/2026-10-13-22.json.gz": {
+    "seen": 92094,
+    "kept": 1489,
+    "inserted": 1489,
+    "secs": 2.7,
+    "at": "2026-12-04T03:20:17Z"
+   },
+   "https://data.gharchive.org/2026-10-14-0.json.gz": {
+    "seen": 90334,
+    "kept": 1329,
+    "inserted": 1329,
+    "secs": 2.4,
+    "at": "2026-12-04T03:20:18Z"
+   },
+   "https://data.gharchive.org/2026-10-14-1.json.gz": {
+    "seen": 86628,
+    "kept": 2567,
+    "inserted": 2567,
+    "secs": 2.8,
+    "at": "2026-12-04T03:20:19Z"
+   },
+   "https://data.gharchive.org/2026-10-14-2.json.gz": {
+    "seen": 84066,
+    "kept": 3503,
+    "inserted": 3503,
+    "secs": 3.1,
+    "at": "2026-12-04T03:20:20Z"
+   },
+   "https://data.gharchive.org/2026-10-14-3.json.gz": {
+    "seen": 86867,
+    "kept": 3249,
+    "inserted": 3249,
+    "secs": 3.1,
+    "at": "2026-12-04T03:20:20Z"
+   },
+   "https://data.gharchive.org/2026-10-14-4.json.gz": {
+    "seen": 86415,
+    "kept": 3070,
+    "inserted": 3070,
+    "secs": 3.0,
+    "at": "2026-12-04T03:20:21Z"
+   },
+   "https://data.gharchive.org/2026-10-14-5.json.gz": {
+    "seen": 86616,
+    "kept": 2653,
+    "inserted": 2653,
+    "secs": 2.8,
+    "at": "2026-12-04T03:20:22Z"
+   },
+   "https://data.gharchive.org/2026-10-14-7.json.gz": {
+    "seen": 87836,
+    "kept": 1662,
+    "inserted": 1662,
+    "secs": 2.6,
+    "at": "2026-12-04T03:20:22Z"
+   },
+   "https://data.gharchive.org/2026-10-14-6.json.gz": {
+    "seen": 86590,
+    "kept": 2241,
+    "inserted": 2241,
+    "secs": 2.7,
+    "at": "2026-12-04T03:20:22Z"
+   },
+   "https://data.gharchive.org/2026-10-14-8.json.gz": {
+    "seen": 87461,
+    "kept": 1397,
+    "inserted": 1397,
+    "secs": 2.5,
+    "at": "2026-12-04T03:20:24Z"
+   },
+   "https://data.gharchive.org/2026-10-14-9.json.gz": {
+    "seen": 88758,
+    "kept": 1367,
+    "inserted": 1367,
+    "secs": 2.6,
+    "at": "2026-12-04T03:20:25Z"
+   },
+   "https://data.gharchive.org/2026-10-14-10.json.gz": {
+    "seen": 89727,
+    "kept": 1328,
+    "inserted": 1328,
+    "secs": 2.6,
+    "at": "2026-12-04T03:20:25Z"
+   },
+   "https://data.gharchive.org/2026-10-14-11.json.gz": {
+    "seen": 91389,
+    "kept": 1384,
+    "inserted": 1384,
+    "secs": 2.7,
+    "at": "2026-12-04T03:20:25Z"
+   },
+   "https://data.gharchive.org/2026-10-14-12.json.gz": {
+    "seen": 94517,
+    "kept": 1208,
+    "inserted": 1208,
+    "secs": 2.5,
+    "at": "2026-12-04T03:20:26Z"
+   },
+   "https://data.gharchive.org/2026-10-14-15.json.gz": {
+    "seen": 55989,
+    "kept": 2482,
+    "inserted": 2482,
+    "secs": 2.1,
+    "at": "2026-12-04T03:20:27Z"
+   },
+   "https://data.gharchive.org/2026-10-14-13.json.gz": {
+    "seen": 91223,
+    "kept": 1637,
+    "inserted": 1637,
+    "secs": 2.4,
+    "at": "2026-12-04T03:20:27Z"
+   },
+   "https://data.gharchive.org/2026-10-14-16.json.gz": {
+    "seen": 37362,
+    "kept": 2613,
+    "inserted": 2613,
+    "secs": 1.6,
+    "at": "2026-12-04T03:20:28Z"
+   },
+   "https://data.gharchive.org/2026-10-14-19.json.gz": {
+    "seen": 7915,
+    "kept": 3253,
+    "inserted": 3253,
+    "secs": 1.0,
+    "at": "2026-12-04T03:20:29Z"
+   },
+   "https://data.gharchive.org/2026-10-14-17.json.gz": {
+    "seen": 38496,
+    "kept": 3212,
+    "inserted": 3212,
+    "secs": 1.7,
+    "at": "2026-12-04T03:20:29Z"
+   },
+   "https://data.gharchive.org/2026-10-14-18.json.gz": {
+    "seen": 25758,
+    "kept": 4380,
+    "inserted": 4380,
+    "secs": 2.0,
+    "at": "2026-12-04T03:20:29Z"
+   },
+   "https://data.gharchive.org/2026-10-14-14.json.gz": {
+    "seen": 80838,
+    "kept": 9509,
+    "inserted": 9509,
+    "secs": 4.5,
+    "at": "2026-12-04T03:20:30Z"
+   },
+   "https://data.gharchive.org/2026-10-14-20.json.gz": {
+    "seen": 4866,
+    "kept": 3046,
+    "inserted": 3046,
+    "secs": 1.0,
+    "at": "2026-12-04T03:20:30Z"
+   },
+   "https://data.gharchive.org/2026-10-14-21.json.gz": {
+    "seen": 5329,
+    "kept": 3289,
+    "inserted": 3289,
+    "secs": 1.1,
+    "at": "2026-12-04T03:20:30Z"
+   },
+   "https://data.gharchive.org/2026-10-14-22.json.gz": {
+    "seen": 5350,
+    "kept": 3263,
+    "inserted": 3263,
+    "secs": 0.9,
+    "at": "2026-12-04T03:20:30Z"
+   },
+   "https://data.gharchive.org/2026-10-14-23.json.gz": {
+    "seen": 5346,
+    "kept": 3045,
+    "inserted": 3045,
+    "secs": 1.2,
+    "at": "2026-12-04T03:20:31Z"
+   },
+   "https://data.gharchive.org/2026-10-15-0.json.gz": {
+    "seen": 4995,
+    "kept": 2906,
+    "inserted": 2906,
+    "secs": 1.1,
+    "at": "2026-12-04T03:20:31Z"
+   },
+   "https://data.gharchive.org/2026-10-15-1.json.gz": {
+    "seen": 5043,
+    "kept": 2949,
+    "inserted": 2949,
+    "secs": 1.2,
+    "at": "2026-12-04T03:20:31Z"
+   },
+   "https://data.gharchive.org/2026-10-15-2.json.gz": {
+    "seen": 4840,
+    "kept": 2954,
+    "inserted": 2954,
+    "secs": 1.2,
+    "at": "2026-12-04T03:20:31Z"
+   },
+   "https://data.gharchive.org/2026-10-15-3.json.gz": {
+    "seen": 4912,
+    "kept": 3082,
+    "inserted": 3082,
+    "secs": 1.3,
+    "at": "2026-12-04T03:20:32Z"
+   },
+   "https://data.gharchive.org/2026-10-15-4.json.gz": {
+    "seen": 5277,
+    "kept": 3275,
+    "inserted": 3275,
+    "secs": 1.2,
+    "at": "2026-12-04T03:20:32Z"
+   },
+   "https://data.gharchive.org/2026-10-15-5.json.gz": {
+    "seen": 5098,
+    "kept": 3144,
+    "inserted": 3144,
+    "secs": 1.1,
+    "at": "2026-12-04T03:20:32Z"
+   },
+   "https://data.gharchive.org/2026-10-15-6.json.gz": {
+    "seen": 4617,
+    "kept": 2709,
+    "inserted": 2709,
+    "secs": 1.1,
+    "at": "2026-12-04T03:20:33Z"
+   },
+   "https://data.gharchive.org/2026-10-15-7.json.gz": {
+    "seen": 4373,
+    "kept": 2315,
+    "inserted": 2314,
+    "secs": 0.9,
+    "at": "2026-12-04T03:20:33Z"
+   },
+   "https://data.gharchive.org/2026-10-15-8.json.gz": {
+    "seen": 4227,
+    "kept": 2347,
+    "inserted": 2347,
+    "secs": 0.9,
+    "at": "2026-12-04T03:20:33Z"
+   },
+   "https://data.gharchive.org/2026-10-15-10.json.gz": {
+    "seen": 3350,
+    "kept": 1870,
+    "inserted": 1870,
+    "secs": 0.7,
+    "at": "2026-12-04T03:20:33Z"
+   },
+   "https://data.gharchive.org/2026-10-15-9.json.gz": {
+    "seen": 3835,
+    "kept": 2045,
+    "inserted": 2045,
+    "secs": 0.8,
+    "at": "2026-12-04T03:20:33Z"
+   },
+   "https://data.gharchive.org/2026-10-15-11.json.gz": {
+    "seen": 2986,
+    "kept": 1758,
+    "inserted": 1758,
+    "secs": 0.7,
+    "at": "2026-12-04T03:20:34Z"
+   },
+   "https://data.gharchive.org/2026-10-15-12.json.gz": {
+    "seen": 3192,
+    "kept": 1928,
+    "inserted": 1928,
+    "secs": 0.7,
+    "at": "2026-12-04T03:20:34Z"
+   },
+   "https://data.gharchive.org/2026-10-15-13.json.gz": {
+    "seen": 3102,
+    "kept": 1915,
+    "inserted": 1915,
+    "secs": 0.6,
+    "at": "2026-12-04T03:20:34Z"
+   },
+   "https://data.gharchive.org/2026-10-15-14.json.gz": {
+    "seen": 3292,
+    "kept": 2041,
+    "inserted": 2041,
+    "secs": 0.6,
+    "at": "2026-12-04T03:20:34Z"
+   },
+   "https://data.gharchive.org/2026-10-15-15.json.gz": {
+    "seen": 3582,
+    "kept": 2359,
+    "inserted": 2359,
+    "secs": 0.6,
+    "at": "2026-12-04T03:20:34Z"
+   },
+   "https://data.gharchive.org/2026-10-15-16.json.gz": {
+    "seen": 4679,
+    "kept": 2970,
+    "inserted": 2970,
+    "secs": 1.0,
+    "at": "2026-12-04T03:20:35Z"
+   },
+   "https://data.gharchive.org/2026-10-15-17.json.gz": {
+    "seen": 5125,
+    "kept": 3237,
+    "inserted": 3237,
+    "secs": 1.0,
+    "at": "2026-12-04T03:20:35Z"
+   },
+   "https://data.gharchive.org/2026-10-15-18.json.gz": {
+    "seen": 5771,
+    "kept": 3581,
+    "inserted": 3581,
+    "secs": 0.9,
+    "at": "2026-12-04T03:20:35Z"
+   },
+   "https://data.gharchive.org/2026-10-15-19.json.gz": {
+    "seen": 6031,
+    "kept": 3705,
+    "inserted": 3705,
+    "secs": 1.1,
+    "at": "2026-12-04T03:20:35Z"
+   },
+   "https://data.gharchive.org/2026-10-15-20.json.gz": {
+    "seen": 5429,
+    "kept": 3303,
+    "inserted": 3303,
+    "secs": 0.9,
+    "at": "2026-12-04T03:20:36Z"
+   },
+   "https://data.gharchive.org/2026-10-15-21.json.gz": {
+    "seen": 5418,
+    "kept": 3403,
+    "inserted": 3403,
+    "secs": 1.0,
+    "at": "2026-12-04T03:20:36Z"
+   },
+   "https://data.gharchive.org/2026-10-15-22.json.gz": {
+    "seen": 6211,
+    "kept": 3896,
+    "inserted": 3896,
+    "secs": 1.2,
+    "at": "2026-12-04T03:20:36Z"
+   },
+   "https://data.gharchive.org/2026-10-15-23.json.gz": {
+    "seen": 5827,
+    "kept": 3622,
+    "inserted": 3622,
+    "secs": 0.8,
+    "at": "2026-12-04T03:20:36Z"
+   },
+   "https://data.gharchive.org/2026-10-16-0.json.gz": {
+    "seen": 5164,
+    "kept": 3303,
+    "inserted": 3303,
+    "secs": 1.0,
+    "at": "2026-12-04T03:20:37Z"
+   },
+   "https://data.gharchive.org/2026-10-16-1.json.gz": {
+    "seen": 6959,
+    "kept": 4131,
+    "inserted": 4131,
+    "secs": 1.4,
+    "at": "2026-12-04T03:20:37Z"
+   },
+   "https://data.gharchive.org/2026-10-16-3.json.gz": {
+    "seen": 6543,
+    "kept": 3879,
+    "inserted": 3879,
+    "secs": 1.4,
+    "at": "2026-12-04T03:20:38Z"
+   },
+   "https://data.gharchive.org/2026-10-16-2.json.gz": {
+    "seen": 7004,
+    "kept": 4095,
+    "inserted": 4095,
+    "secs": 1.5,
+    "at": "2026-12-04T03:20:38Z"
+   },
+   "https://data.gharchive.org/2026-10-16-4.json.gz": {
+    "seen": 6196,
+    "kept": 3556,
+    "inserted": 3556,
+    "secs": 1.3,
+    "at": "2026-12-04T03:20:38Z"
+   },
+   "https://data.gharchive.org/2026-10-16-5.json.gz": {
+    "seen": 5604,
+    "kept": 3311,
+    "inserted": 3311,
+    "secs": 1.1,
+    "at": "2026-12-04T03:20:38Z"
+   },
+   "https://data.gharchive.org/2026-10-16-6.json.gz": {
+    "seen": 4943,
+    "kept": 2772,
+    "inserted": 2772,
+    "secs": 1.0,
+    "at": "2026-12-04T03:20:39Z"
+   },
+   "https://data.gharchive.org/2026-10-16-7.json.gz": {
+    "seen": 5101,
+    "kept": 2790,
+    "inserted": 2790,
+    "secs": 1.2,
+    "at": "2026-12-04T03:20:39Z"
+   },
+   "https://data.gharchive.org/2026-10-16-8.json.gz": {
+    "seen": 5228,
+    "kept": 2854,
+    "inserted": 2854,
+    "secs": 1.2,
+    "at": "2026-12-04T03:20:39Z"
+   },
+   "https://data.gharchive.org/2026-10-16-9.json.gz": {
+    "seen": 5005,
+    "kept": 2695,
+    "inserted": 2695,
+    "secs": 1.0,
+    "at": "2026-12-04T03:20:39Z"
+   },
+   "https://data.gharchive.org/2026-10-16-10.json.gz": {
+    "seen": 5585,
+    "kept": 3118,
+    "inserted": 3118,
+    "secs": 1.2,
+    "at": "2026-12-04T03:20:40Z"
+   },
+   "https://data.gharchive.org/2026-10-16-11.json.gz": {
+    "seen": 5891,
+    "kept": 3316,
+    "inserted": 3316,
+    "secs": 1.2,
+    "at": "2026-12-04T03:20:40Z"
+   },
+   "https://data.gharchive.org/2026-10-16-12.json.gz": {
+    "seen": 6171,
+    "kept": 3506,
+    "inserted": 3506,
+    "secs": 1.4,
+    "at": "2026-12-04T03:20:41Z"
+   },
+   "https://data.gharchive.org/2026-10-16-13.json.gz": {
+    "seen": 5768,
+    "kept": 3312,
+    "inserted": 3312,
+    "secs": 1.3,
+    "at": "2026-12-04T03:20:41Z"
+   },
+   "https://data.gharchive.org/2026-10-16-15.json.gz": {
+    "seen": 4367,
+    "kept": 2871,
+    "inserted": 2871,
+    "secs": 1.0,
+    "at": "2026-12-04T03:20:41Z"
+   },
+   "https://data.gharchive.org/2026-10-16-14.json.gz": {
+    "seen": 5624,
+    "kept": 3339,
+    "inserted": 3338,
+    "secs": 1.2,
+    "at": "2026-12-04T03:20:41Z"
+   },
+   "https://data.gharchive.org/2026-10-16-16.json.gz": {
+    "seen": 3995,
+    "kept": 2445,
+    "inserted": 2445,
+    "secs": 0.8,
+    "at": "2026-12-04T03:20:41Z"
+   },
+   "https://data.gharchive.org/2026-10-16-17.json.gz": {
+    "seen": 3999,
+    "kept": 2489,
+    "inserted": 2489,
+    "secs": 0.7,
+    "at": "2026-12-04T03:20:41Z"
+   },
+   "https://data.gharchive.org/2026-10-16-19.json.gz": {
+    "seen": 3094,
+    "kept": 1967,
+    "inserted": 1967,
+    "secs": 0.6,
+    "at": "2026-12-04T03:20:42Z"
+   },
+   "https://data.gharchive.org/2026-10-16-18.json.gz": {
+    "seen": 3747,
+    "kept": 2335,
+    "inserted": 2335,
+    "secs": 0.7,
+    "at": "2026-12-04T03:20:42Z"
+   },
+   "https://data.gharchive.org/2026-10-16-20.json.gz": {
+    "seen": 4566,
+    "kept": 3050,
+    "inserted": 3050,
+    "secs": 0.8,
+    "at": "2026-12-04T03:20:42Z"
+   },
+   "https://data.gharchive.org/2026-10-16-21.json.gz": {
+    "seen": 4154,
+    "kept": 2755,
+    "inserted": 2750,
+    "secs": 0.7,
+    "at": "2026-12-04T03:20:42Z"
+   },
+   "https://data.gharchive.org/2026-10-16-23.json.gz": {
+    "seen": 3367,
+    "kept": 2214,
+    "inserted": 2214,
+    "secs": 0.7,
+    "at": "2026-12-04T03:20:42Z"
+   },
+   "https://data.gharchive.org/2026-10-16-22.json.gz": {
+    "seen": 3326,
+    "kept": 2262,
+    "inserted": 2262,
+    "secs": 0.7,
+    "at": "2026-12-04T03:20:42Z"
+   },
+   "https://data.gharchive.org/2026-10-17-0.json.gz": {
+    "seen": 3029,
+    "kept": 1929,
+    "inserted": 1929,
+    "secs": 0.7,
+    "at": "2026-12-04T03:20:43Z"
+   },
+   "https://data.gharchive.org/2026-10-17-1.json.gz": {
+    "seen": 4599,
+    "kept": 2757,
+    "inserted": 2757,
+    "secs": 1.0,
+    "at": "2026-12-04T03:20:43Z"
+   },
+   "https://data.gharchive.org/2026-10-17-2.json.gz": {
+    "seen": 3876,
+    "kept": 2410,
+    "inserted": 2410,
+    "secs": 0.8,
+    "at": "2026-12-04T03:20:43Z"
+   },
+   "https://data.gharchive.org/2026-10-17-3.json.gz": {
+    "seen": 4859,
+    "kept": 2873,
+    "inserted": 2873,
+    "secs": 1.0,
+    "at": "2026-12-04T03:20:43Z"
+   },
+   "https://data.gharchive.org/2026-10-17-4.json.gz": {
+    "seen": 6044,
+    "kept": 3650,
+    "inserted": 3650,
+    "secs": 1.3,
+    "at": "2026-12-04T03:20:44Z"
+   },
+   "https://data.gharchive.org/2026-10-17-5.json.gz": {
+    "seen": 4991,
+    "kept": 2972,
+    "inserted": 2972,
+    "secs": 1.2,
+    "at": "2026-12-04T03:20:44Z"
+   },
+   "https://data.gharchive.org/2026-10-17-6.json.gz": {
+    "seen": 4940,
+    "kept": 2945,
+    "inserted": 2945,
+    "secs": 1.2,
+    "at": "2026-12-04T03:20:44Z"
+   },
+   "https://data.gharchive.org/2026-10-17-7.json.gz": {
+    "seen": 5157,
+    "kept": 3015,
+    "inserted": 3015,
+    "secs": 1.1,
+    "at": "2026-12-04T03:20:44Z"
+   },
+   "https://data.gharchive.org/2026-10-17-8.json.gz": {
+    "seen": 5575,
+    "kept": 3401,
+    "inserted": 3401,
+    "secs": 1.2,
+    "at": "2026-12-04T03:20:45Z"
+   },
+   "https://data.gharchive.org/2026-10-17-11.json.gz": {
+    "seen": 4892,
+    "kept": 2881,
+    "inserted": 2881,
+    "secs": 1.2,
+    "at": "2026-12-04T03:20:46Z"
+   },
+   "https://data.gharchive.org/2026-10-17-9.json.gz": {
+    "seen": 5711,
+    "kept": 3205,
+    "inserted": 3205,
+    "secs": 1.4,
+    "at": "2026-12-04T03:20:46Z"
+   },
+   "https://data.gharchive.org/2026-10-17-10.json.gz": {
+    "seen": 5844,
+    "kept": 3405,
+    "inserted": 3405,
+    "secs": 1.4,
+    "at": "2026-12-04T03:20:46Z"
+   },
+   "https://data.gharchive.org/2026-10-17-12.json.gz": {
+    "seen": 4886,
+    "kept": 2934,
+    "inserted": 2934,
+    "secs": 1.1,
+    "at": "2026-12-04T03:20:46Z"
+   },
+   "https://data.gharchive.org/2026-10-17-13.json.gz": {
+    "seen": 4671,
+    "kept": 2860,
+    "inserted": 2860,
+    "secs": 1.4,
+    "at": "2026-12-04T03:20:47Z"
+   },
+   "https://data.gharchive.org/2026-10-17-15.json.gz": {
+    "seen": 4564,
+    "kept": 2782,
+    "inserted": 2782,
+    "secs": 1.4,
+    "at": "2026-12-04T03:20:47Z"
+   },
+   "https://data.gharchive.org/2026-10-17-14.json.gz": {
+    "seen": 5235,
+    "kept": 3209,
+    "inserted": 3209,
+    "secs": 1.5,
+    "at": "2026-12-04T03:20:47Z"
+   },
+   "https://data.gharchive.org/2026-10-17-16.json.gz": {
+    "seen": 4468,
+    "kept": 2746,
+    "inserted": 2746,
+    "secs": 1.1,
+    "at": "2026-12-04T03:20:48Z"
+   },
+   "https://data.gharchive.org/2026-10-17-17.json.gz": {
+    "seen": 4495,
+    "kept": 2718,
+    "inserted": 2718,
+    "secs": 1.0,
+    "at": "2026-12-04T03:20:48Z"
+   },
+   "https://data.gharchive.org/2026-10-17-18.json.gz": {
+    "seen": 4258,
+    "kept": 2548,
+    "inserted": 2548,
+    "secs": 1.0,
+    "at": "2026-12-04T03:20:48Z"
+   },
+   "https://data.gharchive.org/2026-10-17-19.json.gz": {
+    "seen": 4471,
+    "kept": 2642,
+    "inserted": 2642,
+    "secs": 1.0,
+    "at": "2026-12-04T03:20:48Z"
+   },
+   "https://data.gharchive.org/2026-10-17-20.json.gz": {
+    "seen": 4957,
+    "kept": 2921,
+    "inserted": 2921,
+    "secs": 1.0,
+    "at": "2026-12-04T03:20:49Z"
+   },
+   "https://data.gharchive.org/2026-10-17-21.json.gz": {
+    "seen": 4521,
+    "kept": 2500,
+    "inserted": 2500,
+    "secs": 0.9,
+    "at": "2026-12-04T03:20:49Z"
+   },
+   "https://data.gharchive.org/2026-10-17-22.json.gz": {
+    "seen": 4343,
+    "kept": 2501,
+    "inserted": 2501,
+    "secs": 1.0,
+    "at": "2026-12-04T03:20:49Z"
+   },
+   "https://data.gharchive.org/2026-10-17-23.json.gz": {
+    "seen": 4418,
+    "kept": 2558,
+    "inserted": 2550,
+    "secs": 1.0,
+    "at": "2026-12-04T03:20:49Z"
+   },
+   "https://data.gharchive.org/2026-10-18-0.json.gz": {
+    "seen": 4730,
+    "kept": 2897,
+    "inserted": 2897,
+    "secs": 1.0,
+    "at": "2026-12-04T03:20:50Z"
+   },
+   "https://data.gharchive.org/2026-10-18-1.json.gz": {
+    "seen": 4856,
+    "kept": 2878,
+    "inserted": 2878,
+    "secs": 1.0,
+    "at": "2026-12-04T03:20:50Z"
+   },
+   "https://data.gharchive.org/2026-10-18-2.json.gz": {
+    "seen": 6990,
+    "kept": 4121,
+    "inserted": 4121,
+    "secs": 1.5,
+    "at": "2026-12-04T03:20:51Z"
+   },
+   "https://data.gharchive.org/2026-10-18-3.json.gz": {
+    "seen": 8734,
+    "kept": 5227,
+    "inserted": 5227,
+    "secs": 1.8,
+    "at": "2026-12-04T03:20:51Z"
+   },
+   "https://data.gharchive.org/2026-10-18-4.json.gz": {
+    "seen": 9842,
+    "kept": 5781,
+    "inserted": 5781,
+    "secs": 2.1,
+    "at": "2026-12-04T03:20:52Z"
+   },
+   "https://data.gharchive.org/2026-10-18-5.json.gz": {
+    "seen": 9828,
+    "kept": 5489,
+    "inserted": 5489,
+    "secs": 2.2,
+    "at": "2026-12-04T03:20:52Z"
+   },
+   "https://data.gharchive.org/2026-10-18-6.json.gz": {
+    "seen": 11345,
+    "kept": 6354,
+    "inserted": 6354,
+    "secs": 2.2,
+    "at": "2026-12-04T03:20:53Z"
+   },
+   "https://data.gharchive.org/2026-10-18-7.json.gz": {
+    "seen": 10925,
+    "kept": 5976,
+    "inserted": 5976,
+    "secs": 2.3,
+    "at": "2026-12-04T03:20:53Z"
+   },
+   "https://data.gharchive.org/2026-10-18-8.json.gz": {
+    "seen": 11087,
+    "kept": 6359,
+    "inserted": 6357,
+    "secs": 2.4,
+    "at": "2026-12-04T03:20:54Z"
+   },
+   "https://data.gharchive.org/2026-10-18-9.json.gz": {
+    "seen": 10237,
+    "kept": 5962,
+    "inserted": 5962,
+    "secs": 2.2,
+    "at": "2026-12-04T03:20:54Z"
+   },
+   "https://data.gharchive.org/2026-10-18-10.json.gz": {
+    "seen": 20316,
+    "kept": 6132,
+    "inserted": 6132,
+    "secs": 2.3,
+    "at": "2026-12-04T03:20:55Z"
+   },
+   "https://data.gharchive.org/2026-10-18-11.json.gz": {
+    "seen": 19708,
+    "kept": 5691,
+    "inserted": 5691,
+    "secs": 2.1,
+    "at": "2026-12-04T03:20:55Z"
+   },
+   "https://data.gharchive.org/2026-10-18-12.json.gz": {
+    "seen": 19155,
+    "kept": 4701,
+    "inserted": 4701,
+    "secs": 1.7,
+    "at": "2026-12-04T03:20:56Z"
+   },
+   "https://data.gharchive.org/2026-10-18-13.json.gz": {
+    "seen": 18227,
+    "kept": 3861,
+    "inserted": 3861,
+    "secs": 1.4,
+    "at": "2026-12-04T03:20:56Z"
+   },
+   "https://data.gharchive.org/2026-10-18-14.json.gz": {
+    "seen": 17888,
+    "kept": 3717,
+    "inserted": 3717,
+    "secs": 1.6,
+    "at": "2026-12-04T03:20:57Z"
+   },
+   "https://data.gharchive.org/2026-10-18-15.json.gz": {
+    "seen": 19226,
+    "kept": 3848,
+    "inserted": 3848,
+    "secs": 1.4,
+    "at": "2026-12-04T03:20:57Z"
+   },
+   "https://data.gharchive.org/2026-10-18-17.json.gz": {
+    "seen": 16247,
+    "kept": 2261,
+    "inserted": 2261,
+    "secs": 1.2,
+    "at": "2026-12-04T03:20:57Z"
+   },
+   "https://data.gharchive.org/2026-10-18-16.json.gz": {
+    "seen": 17413,
+    "kept": 3583,
+    "inserted": 3583,
+    "secs": 1.4,
+    "at": "2026-12-04T03:20:57Z"
+   },
+   "https://data.gharchive.org/2026-10-18-18.json.gz": {
+    "seen": 24725,
+    "kept": 1970,
+    "inserted": 1970,
+    "secs": 1.2,
+    "at": "2026-12-04T03:20:58Z"
+   },
+   "https://data.gharchive.org/2026-10-18-19.json.gz": {
+    "seen": 25088,
+    "kept": 2005,
+    "inserted": 2005,
+    "secs": 1.3,
+    "at": "2026-12-04T03:20:58Z"
+   },
+   "https://data.gharchive.org/2026-10-18-20.json.gz": {
+    "seen": 23558,
+    "kept": 1880,
+    "inserted": 1880,
+    "secs": 1.3,
+    "at": "2026-12-04T03:20:58Z"
+   },
+   "https://data.gharchive.org/2026-10-18-21.json.gz": {
+    "seen": 20345,
+    "kept": 1681,
+    "inserted": 1681,
+    "secs": 1.1,
+    "at": "2026-12-04T03:20:58Z"
+   },
+   "https://data.gharchive.org/2026-10-18-22.json.gz": {
+    "seen": 20943,
+    "kept": 1699,
+    "inserted": 1699,
+    "secs": 0.8,
+    "at": "2026-12-04T03:20:59Z"
+   },
+   "https://data.gharchive.org/2026-10-18-23.json.gz": {
+    "seen": 25786,
+    "kept": 1731,
+    "inserted": 1731,
+    "secs": 1.2,
+    "at": "2026-12-04T03:20:59Z"
+   },
+   "https://data.gharchive.org/2026-10-19-0.json.gz": {
+    "seen": 29872,
+    "kept": 1697,
+    "inserted": 1697,
+    "secs": 1.4,
+    "at": "2026-12-04T03:21:00Z"
+   },
+   "https://data.gharchive.org/2026-10-19-1.json.gz": {
+    "seen": 31247,
+    "kept": 1882,
+    "inserted": 1882,
+    "secs": 1.4,
+    "at": "2026-12-04T03:21:00Z"
+   },
+   "https://data.gharchive.org/2026-10-19-2.json.gz": {
+    "seen": 38640,
+    "kept": 2398,
+    "inserted": 2398,
+    "secs": 1.5,
+    "at": "2026-12-04T03:21:00Z"
+   },
+   "https://data.gharchive.org/2026-10-19-3.json.gz": {
+    "seen": 38689,
+    "kept": 2389,
+    "inserted": 2389,
+    "secs": 1.8,
+    "at": "2026-12-04T03:21:01Z"
+   },
+   "https://data.gharchive.org/2026-10-19-4.json.gz": {
+    "seen": 37864,
+    "kept": 2306,
+    "inserted": 2306,
+    "secs": 1.9,
+    "at": "2026-12-04T03:21:01Z"
+   },
+   "https://data.gharchive.org/2026-10-19-5.json.gz": {
+    "seen": 39836,
+    "kept": 2622,
+    "inserted": 2622,
+    "secs": 2.0,
+    "at": "2026-12-04T03:21:02Z"
+   },
+   "https://data.gharchive.org/2026-10-19-6.json.gz": {
+    "seen": 37774,
+    "kept": 2515,
+    "inserted": 2515,
+    "secs": 1.7,
+    "at": "2026-12-04T03:21:02Z"
+   },
+   "https://data.gharchive.org/2026-10-19-7.json.gz": {
+    "seen": 39549,
+    "kept": 2547,
+    "inserted": 2546,
+    "secs": 1.6,
+    "at": "2026-12-04T03:21:03Z"
+   },
+   "https://data.gharchive.org/2026-10-19-9.json.gz": {
+    "seen": 44067,
+    "kept": 3028,
+    "inserted": 3028,
+    "secs": 1.6,
+    "at": "2026-12-04T03:21:03Z"
+   },
+   "https://data.gharchive.org/2026-10-19-10.json.gz": {
+    "seen": 43778,
+    "kept": 2728,
+    "inserted": 2728,
+    "secs": 1.4,
+    "at": "2026-12-04T03:21:03Z"
+   },
+   "https://data.gharchive.org/2026-10-19-8.json.gz": {
+    "seen": 43530,
+    "kept": 3066,
+    "inserted": 3065,
+    "secs": 2.0,
+    "at": "2026-12-04T03:21:03Z"
+   },
+   "https://data.gharchive.org/2026-10-19-11.json.gz": {
+    "seen": 43509,
+    "kept": 2481,
+    "inserted": 2481,
+    "secs": 1.8,
+    "at": "2026-12-04T03:21:05Z"
+   },
+   "https://data.gharchive.org/2026-10-19-12.json.gz": {
+    "seen": 46849,
+    "kept": 2460,
+    "inserted": 2460,
+    "secs": 1.6,
+    "at": "2026-12-04T03:21:05Z"
+   },
+   "https://data.gharchive.org/2026-10-19-13.json.gz": {
+    "seen": 46905,
+    "kept": 2646,
+    "inserted": 2646,
+    "secs": 1.7,
+    "at": "2026-12-04T03:21:05Z"
+   },
+   "https://data.gharchive.org/2026-10-19-14.json.gz": {
+    "seen": 47874,
+    "kept": 2788,
+    "inserted": 2788,
+    "secs": 1.8,
+    "at": "2026-12-04T03:21:05Z"
+   },
+   "https://data.gharchive.org/2026-10-19-15.json.gz": {
+    "seen": 45153,
+    "kept": 2243,
+    "inserted": 2243,
+    "secs": 1.6,
+    "at": "2026-12-04T03:21:06Z"
+   },
+   "https://data.gharchive.org/2026-10-19-16.json.gz": {
+    "seen": 47380,
+    "kept": 2354,
+    "inserted": 2354,
+    "secs": 1.7,
+    "at": "2026-12-04T03:21:06Z"
+   },
+   "https://data.gharchive.org/2026-10-19-17.json.gz": {
+    "seen": 51184,
+    "kept": 2294,
+    "inserted": 2294,
+    "secs": 1.6,
+    "at": "2026-12-04T03:21:07Z"
+   },
+   "https://data.gharchive.org/2026-10-19-18.json.gz": {
+    "seen": 51059,
+    "kept": 2228,
+    "inserted": 2228,
+    "secs": 1.6,
+    "at": "2026-12-04T03:21:07Z"
+   },
+   "https://data.gharchive.org/2026-10-19-19.json.gz": {
+    "seen": 49683,
+    "kept": 2303,
+    "inserted": 2303,
+    "secs": 1.7,
+    "at": "2026-12-04T03:21:08Z"
+   },
+   "https://data.gharchive.org/2026-10-19-20.json.gz": {
+    "seen": 50205,
+    "kept": 2086,
+    "inserted": 2086,
+    "secs": 1.7,
+    "at": "2026-12-04T03:21:08Z"
+   },
+   "https://data.gharchive.org/2026-10-19-21.json.gz": {
+    "seen": 47284,
+    "kept": 2134,
+    "inserted": 2134,
+    "secs": 1.6,
+    "at": "2026-12-04T03:21:08Z"
+   },
+   "https://data.gharchive.org/2026-10-19-22.json.gz": {
+    "seen": 46856,
+    "kept": 1976,
+    "inserted": 1976,
+    "secs": 1.5,
+    "at": "2026-12-04T03:21:08Z"
+   }
+  },
+  "inserted_total": 469271
+ },
+ "finished_at": "2026-12-04T03:21:09Z"
+}

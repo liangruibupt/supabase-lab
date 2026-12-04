@@ -1,0 +1,2140 @@
+{
+ "model": "amazon.titan-embed-text-v2:0",
+ "repos_requested": 236,
+ "repos_loaded": 236,
+ "chunks_written": 2089,
+ "bedrock_calls": 2089,
+ "input_tokens": 666904,
+ "est_cost_usd": 0.013338,
+ "usd_per_1k_tokens": 2e-05,
+ "wall_secs": 118.8,
+ "table_chunks": 2089,
+ "table_repos": 236,
+ "finished_at": "2026-12-04T03:23:33Z",
+ "per_repo": [
+  {
+   "repo_name": "pingcap/tidb",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/pingcap/tidb/HEAD/README.md",
+   "readme_chars": 10820,
+   "chunks": 9,
+   "tokens": 2803,
+   "secs": 0.79
+  },
+  {
+   "repo_name": "pgvector/pgvector",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/pgvector/pgvector/HEAD/README.md",
+   "readme_chars": 42221,
+   "chunks": 14,
+   "tokens": 5207,
+   "secs": 0.68
+  },
+  {
+   "repo_name": "activeloopai/deeplake",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/activeloopai/deeplake/HEAD/README.md",
+   "readme_chars": 18258,
+   "chunks": 17,
+   "tokens": 4481,
+   "secs": 0.89
+  },
+  {
+   "repo_name": "abetlen/llama-cpp-python",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/abetlen/llama-cpp-python/HEAD/README.md",
+   "readme_chars": 33426,
+   "chunks": 15,
+   "tokens": 5422,
+   "secs": 0.84
+  },
+  {
+   "repo_name": "2fastlabs/agent-squad",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/2fastlabs/agent-squad/HEAD/README.md",
+   "readme_chars": 16301,
+   "chunks": 12,
+   "tokens": 4117,
+   "secs": 0.91
+  },
+  {
+   "repo_name": "apache/couchdb",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/apache/couchdb/HEAD/README.rst",
+   "readme_chars": 5606,
+   "chunks": 4,
+   "tokens": 1331,
+   "secs": 0.35
+  },
+  {
+   "repo_name": "airbytehq/airbyte",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/airbytehq/airbyte/HEAD/README.md",
+   "readme_chars": 8902,
+   "chunks": 7,
+   "tokens": 2202,
+   "secs": 0.35
+  },
+  {
+   "repo_name": "aider-ai/aider",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/aider-ai/aider/HEAD/README.md",
+   "readme_chars": 12324,
+   "chunks": 10,
+   "tokens": 3564,
+   "secs": 0.72
+  },
+  {
+   "repo_name": "chroma-core/chroma",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/chroma-core/chroma/HEAD/README.md",
+   "readme_chars": 3265,
+   "chunks": 3,
+   "tokens": 888,
+   "secs": 0.2
+  },
+  {
+   "repo_name": "bentoml/openllm",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/bentoml/openllm/HEAD/README.md",
+   "readme_chars": 9613,
+   "chunks": 8,
+   "tokens": 3010,
+   "secs": 0.39
+  },
+  {
+   "repo_name": "567-labs/instructor",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/567-labs/instructor/HEAD/README.md",
+   "readme_chars": 8782,
+   "chunks": 7,
+   "tokens": 2192,
+   "secs": 0.37
+  },
+  {
+   "repo_name": "apache/doris",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/apache/doris/HEAD/README.md",
+   "readme_chars": 22106,
+   "chunks": 17,
+   "tokens": 4466,
+   "secs": 0.77
+  },
+  {
+   "repo_name": "apache/airflow",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/apache/airflow/HEAD/README.md",
+   "readme_chars": 39605,
+   "chunks": 17,
+   "tokens": 4211,
+   "secs": 0.97
+  },
+  {
+   "repo_name": "anomalyco/opencode",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/anomalyco/opencode/HEAD/README.md",
+   "readme_chars": 4541,
+   "chunks": 4,
+   "tokens": 1320,
+   "secs": 0.37
+  },
+  {
+   "repo_name": "epsilla-cloud/vectordb",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/epsilla-cloud/vectordb/HEAD/README.md",
+   "readme_chars": 4930,
+   "chunks": 4,
+   "tokens": 1378,
+   "secs": 0.3
+  },
+  {
+   "repo_name": "berriai/litellm",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/berriai/litellm/HEAD/README.md",
+   "readme_chars": 41068,
+   "chunks": 15,
+   "tokens": 6278,
+   "secs": 0.93
+  },
+  {
+   "repo_name": "agno-agi/agno",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/agno-agi/agno/HEAD/README.md",
+   "readme_chars": 6167,
+   "chunks": 5,
+   "tokens": 1524,
+   "secs": 0.34
+  },
+  {
+   "repo_name": "apache/druid",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/apache/druid/HEAD/README.md",
+   "readme_chars": 10089,
+   "chunks": 8,
+   "tokens": 2606,
+   "secs": 0.89
+  },
+  {
+   "repo_name": "apache/arrow",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/apache/arrow/HEAD/README.md",
+   "readme_chars": 5837,
+   "chunks": 5,
+   "tokens": 1359,
+   "secs": 0.33
+  },
+  {
+   "repo_name": "anthropics/claude-code",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/anthropics/claude-code/HEAD/README.md",
+   "readme_chars": 2867,
+   "chunks": 2,
+   "tokens": 676,
+   "secs": 0.2
+  },
+  {
+   "repo_name": "erikbern/ann-benchmarks",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/erikbern/ann-benchmarks/HEAD/README.md",
+   "readme_chars": 17496,
+   "chunks": 14,
+   "tokens": 4969,
+   "secs": 1.58
+  },
+  {
+   "repo_name": "dao-ailab/flash-attention",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/dao-ailab/flash-attention/HEAD/README.md",
+   "readme_chars": 25265,
+   "chunks": 17,
+   "tokens": 5492,
+   "secs": 0.79
+  },
+  {
+   "repo_name": "aws/bedrock-agentcore-sdk-python",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/aws/bedrock-agentcore-sdk-python/HEAD/README.md",
+   "readme_chars": 11172,
+   "chunks": 9,
+   "tokens": 2822,
+   "secs": 0.42
+  },
+  {
+   "repo_name": "apache/hbase",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/apache/hbase/HEAD/README.md",
+   "readme_chars": 3023,
+   "chunks": 3,
+   "tokens": 675,
+   "secs": 0.23
+  },
+  {
+   "repo_name": "apache/beam",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/apache/beam/HEAD/README.md",
+   "readme_chars": 9370,
+   "chunks": 8,
+   "tokens": 2362,
+   "secs": 0.4
+  },
+  {
+   "repo_name": "astral-sh/ruff",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/astral-sh/ruff/HEAD/README.md",
+   "readme_chars": 19599,
+   "chunks": 15,
+   "tokens": 5557,
+   "secs": 0.69
+  },
+  {
+   "repo_name": "facebookresearch/faiss",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/facebookresearch/faiss/HEAD/README.md",
+   "readme_chars": 6364,
+   "chunks": 6,
+   "tokens": 1509,
+   "secs": 0.34
+  },
+  {
+   "repo_name": "deepseek-ai/deepseek-v3",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/deepseek-ai/deepseek-v3/HEAD/README.md",
+   "readme_chars": 20837,
+   "chunks": 18,
+   "tokens": 6457,
+   "secs": 0.85
+  },
+  {
+   "repo_name": "browser-use/browser-use",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/browser-use/browser-use/HEAD/README.md",
+   "readme_chars": 25458,
+   "chunks": 16,
+   "tokens": 5127,
+   "secs": 0.72
+  },
+  {
+   "repo_name": "apache/pinot",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/apache/pinot/HEAD/README.md",
+   "readme_chars": 16602,
+   "chunks": 13,
+   "tokens": 3978,
+   "secs": 0.56
+  },
+  {
+   "repo_name": "apache/datafusion",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/apache/datafusion/HEAD/README.md",
+   "readme_chars": 8346,
+   "chunks": 7,
+   "tokens": 2004,
+   "secs": 0.71
+  },
+  {
+   "repo_name": "astral-sh/uv",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/astral-sh/uv/HEAD/README.md",
+   "readme_chars": 9853,
+   "chunks": 7,
+   "tokens": 2748,
+   "secs": 0.37
+  },
+  {
+   "repo_name": "infiniflow/infinity",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/infiniflow/infinity/HEAD/README.md",
+   "readme_chars": 5594,
+   "chunks": 5,
+   "tokens": 1561,
+   "secs": 0.37
+  },
+  {
+   "repo_name": "deepspeedai/deepspeed",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/deepspeedai/deepspeed/HEAD/README.md",
+   "readme_chars": 34189,
+   "chunks": 17,
+   "tokens": 5338,
+   "secs": 1.12
+  },
+  {
+   "repo_name": "camel-ai/camel",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/camel-ai/camel/HEAD/README.md",
+   "readme_chars": 34600,
+   "chunks": 17,
+   "tokens": 4925,
+   "secs": 0.71
+  },
+  {
+   "repo_name": "arangodb/arangodb",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/arangodb/arangodb/HEAD/README.md",
+   "readme_chars": 5310,
+   "chunks": 5,
+   "tokens": 1228,
+   "secs": 0.28
+  },
+  {
+   "repo_name": "apache/dolphinscheduler",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/apache/dolphinscheduler/HEAD/README.md",
+   "readme_chars": 5040,
+   "chunks": 5,
+   "tokens": 1144,
+   "secs": 0.36
+  },
+  {
+   "repo_name": "biomejs/biome",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/biomejs/biome/HEAD/README.md",
+   "readme_chars": 35,
+   "chunks": 1,
+   "tokens": 13,
+   "secs": 0.21
+  },
+  {
+   "repo_name": "lance-format/lance",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/lance-format/lance/HEAD/README.md",
+   "readme_chars": 11247,
+   "chunks": 8,
+   "tokens": 2655,
+   "secs": 0.47
+  },
+  {
+   "repo_name": "exo-explore/exo",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/exo-explore/exo/HEAD/README.md",
+   "readme_chars": 29056,
+   "chunks": 16,
+   "tokens": 5160,
+   "secs": 0.7
+  },
+  {
+   "repo_name": "crewaiinc/crewai",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/crewaiinc/crewai/HEAD/README.md",
+   "readme_chars": 32431,
+   "chunks": 17,
+   "tokens": 4919,
+   "secs": 0.78
+  },
+  {
+   "repo_name": "citusdata/citus",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/citusdata/citus/HEAD/README.md",
+   "readme_chars": 31512,
+   "chunks": 15,
+   "tokens": 4746,
+   "secs": 0.66
+  },
+  {
+   "repo_name": "apache/flink",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/apache/flink/HEAD/README.md",
+   "readme_chars": 7769,
+   "chunks": 6,
+   "tokens": 1814,
+   "secs": 0.35
+  },
+  {
+   "repo_name": "burntsushi/ripgrep",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/burntsushi/ripgrep/HEAD/README.md",
+   "readme_chars": 21517,
+   "chunks": 16,
+   "tokens": 5663,
+   "secs": 0.75
+  },
+  {
+   "repo_name": "lancedb/lancedb",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/lancedb/lancedb/HEAD/README.md",
+   "readme_chars": 5796,
+   "chunks": 4,
+   "tokens": 1626,
+   "secs": 0.22
+  },
+  {
+   "repo_name": "ggml-org/llama.cpp",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/HEAD/README.md",
+   "readme_chars": 6240,
+   "chunks": 5,
+   "tokens": 2048,
+   "secs": 0.34
+  },
+  {
+   "repo_name": "deepset-ai/haystack",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/deepset-ai/haystack/HEAD/README.md",
+   "readme_chars": 13783,
+   "chunks": 12,
+   "tokens": 2833,
+   "secs": 0.61
+  },
+  {
+   "repo_name": "clickhouse/clickhouse",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/clickhouse/clickhouse/HEAD/README.md",
+   "readme_chars": 7082,
+   "chunks": 6,
+   "tokens": 2175,
+   "secs": 0.36
+  },
+  {
+   "repo_name": "apache/hudi",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/apache/hudi/HEAD/README.md",
+   "readme_chars": 12919,
+   "chunks": 11,
+   "tokens": 3341,
+   "secs": 0.5
+  },
+  {
+   "repo_name": "cli/cli",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/cli/cli/HEAD/README.md",
+   "readme_chars": 6282,
+   "chunks": 5,
+   "tokens": 1548,
+   "secs": 0.27
+  },
+  {
+   "repo_name": "marqo-ai/marqo",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/marqo-ai/marqo/HEAD/README.md",
+   "readme_chars": 1427,
+   "chunks": 1,
+   "tokens": 375,
+   "secs": 0.22
+  },
+  {
+   "repo_name": "ggml-org/whisper.cpp",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/ggml-org/whisper.cpp/HEAD/README.md",
+   "readme_chars": 41029,
+   "chunks": 15,
+   "tokens": 5527,
+   "secs": 0.65
+  },
+  {
+   "repo_name": "flowiseai/flowise",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/flowiseai/flowise/HEAD/README.md",
+   "readme_chars": 7741,
+   "chunks": 6,
+   "tokens": 2232,
+   "secs": 0.36
+  },
+  {
+   "repo_name": "cockroachdb/cockroach",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/cockroachdb/cockroach/HEAD/README.md",
+   "readme_chars": 7549,
+   "chunks": 6,
+   "tokens": 1873,
+   "secs": 0.35
+  },
+  {
+   "repo_name": "apache/iceberg",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/apache/iceberg/HEAD/README.md",
+   "readme_chars": 5332,
+   "chunks": 4,
+   "tokens": 1237,
+   "secs": 0.24
+  },
+  {
+   "repo_name": "cline/cline",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/cline/cline/HEAD/README.md",
+   "readme_chars": 9243,
+   "chunks": 7,
+   "tokens": 2231,
+   "secs": 0.37
+  },
+  {
+   "repo_name": "milvus-io/milvus",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/milvus-io/milvus/HEAD/README.md",
+   "readme_chars": 70756,
+   "chunks": 16,
+   "tokens": 5462,
+   "secs": 0.7
+  },
+  {
+   "repo_name": "hiyouga/llamafactory",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/hiyouga/llamafactory/HEAD/README.md",
+   "readme_chars": 72841,
+   "chunks": 16,
+   "tokens": 6328,
+   "secs": 0.72
+  },
+  {
+   "repo_name": "foundationagents/metagpt",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/foundationagents/metagpt/HEAD/README.md",
+   "readme_chars": 8144,
+   "chunks": 6,
+   "tokens": 2353,
+   "secs": 0.42
+  },
+  {
+   "repo_name": "dgraph-io/dgraph",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/dgraph-io/dgraph/HEAD/README.md",
+   "readme_chars": 7691,
+   "chunks": 7,
+   "tokens": 1615,
+   "secs": 0.36
+  },
+  {
+   "repo_name": "apache/kafka",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/apache/kafka/HEAD/README.md",
+   "readme_chars": 14713,
+   "chunks": 11,
+   "tokens": 3538,
+   "secs": 0.52
+  },
+  {
+   "repo_name": "continuedev/continue",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/continuedev/continue/HEAD/README.md",
+   "readme_chars": 2790,
+   "chunks": 3,
+   "tokens": 752,
+   "secs": 0.2
+  },
+  {
+   "repo_name": "milvus-io/pymilvus",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/milvus-io/pymilvus/HEAD/README.md",
+   "readme_chars": 5065,
+   "chunks": 4,
+   "tokens": 1532,
+   "secs": 0.22
+  },
+  {
+   "repo_name": "huggingface/candle",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/huggingface/candle/HEAD/README.md",
+   "readme_chars": 23391,
+   "chunks": 15,
+   "tokens": 5606,
+   "secs": 0.74
+  },
+  {
+   "repo_name": "google/adk-python",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/google/adk-python/HEAD/README.md",
+   "readme_chars": 9424,
+   "chunks": 7,
+   "tokens": 2354,
+   "secs": 0.37
+  },
+  {
+   "repo_name": "dragonflydb/dragonfly",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/dragonflydb/dragonfly/HEAD/README.md",
+   "readme_chars": 16760,
+   "chunks": 14,
+   "tokens": 4142,
+   "secs": 0.58
+  },
+  {
+   "repo_name": "apache/nifi",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/apache/nifi/HEAD/README.md",
+   "readme_chars": 11456,
+   "chunks": 10,
+   "tokens": 2658,
+   "secs": 0.42
+  },
+  {
+   "repo_name": "denoland/deno",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/denoland/deno/HEAD/README.md",
+   "readme_chars": 3804,
+   "chunks": 3,
+   "tokens": 1073,
+   "secs": 0.22
+  },
+  {
+   "repo_name": "myscale/myscaledb",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/myscale/myscaledb/HEAD/README.md",
+   "readme_chars": 17495,
+   "chunks": 13,
+   "tokens": 5730,
+   "secs": 0.57
+  },
+  {
+   "repo_name": "huggingface/peft",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/huggingface/peft/HEAD/README.md",
+   "readme_chars": 12241,
+   "chunks": 10,
+   "tokens": 3215,
+   "secs": 0.49
+  },
+  {
+   "repo_name": "guidance-ai/guidance",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/guidance-ai/guidance/HEAD/README.md",
+   "readme_chars": 12617,
+   "chunks": 10,
+   "tokens": 3201,
+   "secs": 0.61
+  },
+  {
+   "repo_name": "duckdb/duckdb",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/duckdb/duckdb/HEAD/README.md",
+   "readme_chars": 5808,
+   "chunks": 5,
+   "tokens": 1375,
+   "secs": 0.29
+  },
+  {
+   "repo_name": "apache/paimon",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/apache/paimon/HEAD/README.md",
+   "readme_chars": 4444,
+   "chunks": 4,
+   "tokens": 1205,
+   "secs": 0.25
+  },
+  {
+   "repo_name": "docker/compose",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/docker/compose/HEAD/README.md",
+   "readme_chars": 3532,
+   "chunks": 3,
+   "tokens": 880,
+   "secs": 0.24
+  },
+  {
+   "repo_name": "nmslib/hnswlib",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/nmslib/hnswlib/HEAD/README.md",
+   "readme_chars": 17897,
+   "chunks": 15,
+   "tokens": 4553,
+   "secs": 0.74
+  },
+  {
+   "repo_name": "huggingface/text-embeddings-inference",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/huggingface/text-embeddings-inference/HEAD/README.md",
+   "readme_chars": 32041,
+   "chunks": 16,
+   "tokens": 4942,
+   "secs": 0.69
+  },
+  {
+   "repo_name": "huggingface/smolagents",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/huggingface/smolagents/HEAD/README.md",
+   "readme_chars": 14562,
+   "chunks": 12,
+   "tokens": 3724,
+   "secs": 0.53
+  },
+  {
+   "repo_name": "etcd-io/etcd",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/etcd-io/etcd/HEAD/README.md",
+   "readme_chars": 10197,
+   "chunks": 8,
+   "tokens": 2685,
+   "secs": 0.42
+  },
+  {
+   "repo_name": "apache/pulsar",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/apache/pulsar/HEAD/README.md",
+   "readme_chars": 15195,
+   "chunks": 12,
+   "tokens": 3684,
+   "secs": 0.53
+  },
+  {
+   "repo_name": "eslint/eslint",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/eslint/eslint/HEAD/README.md",
+   "readme_chars": 20271,
+   "chunks": 15,
+   "tokens": 5045,
+   "secs": 0.71
+  },
+  {
+   "repo_name": "qdrant/fastembed",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/qdrant/fastembed/HEAD/README.md",
+   "readme_chars": 9842,
+   "chunks": 7,
+   "tokens": 2769,
+   "secs": 0.36
+  },
+  {
+   "repo_name": "huggingface/text-generation-inference",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/huggingface/text-generation-inference/HEAD/README.md",
+   "readme_chars": 14691,
+   "chunks": 11,
+   "tokens": 3785,
+   "secs": 0.47
+  },
+  {
+   "repo_name": "infiniflow/ragflow",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/infiniflow/ragflow/HEAD/README.md",
+   "readme_chars": 17358,
+   "chunks": 14,
+   "tokens": 4572,
+   "secs": 0.65
+  },
+  {
+   "repo_name": "greptimeteam/greptimedb",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/greptimeteam/greptimedb/HEAD/README.md",
+   "readme_chars": 16631,
+   "chunks": 14,
+   "tokens": 4511,
+   "secs": 0.9
+  },
+  {
+   "repo_name": "apache/seatunnel",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/apache/seatunnel/HEAD/README.md",
+   "readme_chars": 5813,
+   "chunks": 5,
+   "tokens": 1322,
+   "secs": 0.32
+  },
+  {
+   "repo_name": "git/git",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/git/git/HEAD/README.md",
+   "readme_chars": 3808,
+   "chunks": 3,
+   "tokens": 874,
+   "secs": 0.47
+  },
+  {
+   "repo_name": "qdrant/qdrant",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/qdrant/qdrant/HEAD/README.md",
+   "readme_chars": 11530,
+   "chunks": 9,
+   "tokens": 2763,
+   "secs": 0.4
+  },
+  {
+   "repo_name": "huggingface/transformers",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/huggingface/transformers/HEAD/README.md",
+   "readme_chars": 12827,
+   "chunks": 11,
+   "tokens": 3351,
+   "secs": 0.46
+  },
+  {
+   "repo_name": "langchain-ai/langchain",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/langchain-ai/langchain/HEAD/README.md",
+   "readme_chars": 5891,
+   "chunks": 5,
+   "tokens": 1334,
+   "secs": 0.21
+  },
+  {
+   "repo_name": "influxdata/influxdb",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/influxdata/influxdb/HEAD/README.md",
+   "readme_chars": 4690,
+   "chunks": 4,
+   "tokens": 1220,
+   "secs": 0.22
+  },
+  {
+   "repo_name": "apache/spark",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/apache/spark/HEAD/README.md",
+   "readme_chars": 25519,
+   "chunks": 15,
+   "tokens": 4887,
+   "secs": 7.62
+  },
+  {
+   "repo_name": "golang/go",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/golang/go/HEAD/README.md",
+   "readme_chars": 1454,
+   "chunks": 1,
+   "tokens": 314,
+   "secs": 0.21
+  },
+  {
+   "repo_name": "spotify/annoy",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/spotify/annoy/HEAD/README.rst",
+   "readme_chars": 12483,
+   "chunks": 11,
+   "tokens": 3152,
+   "secs": 0.63
+  },
+  {
+   "repo_name": "internlm/lmdeploy",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/internlm/lmdeploy/HEAD/README.md",
+   "readme_chars": 16571,
+   "chunks": 14,
+   "tokens": 5454,
+   "secs": 0.59
+  },
+  {
+   "repo_name": "langchain-ai/langgraph",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/langchain-ai/langgraph/HEAD/README.md",
+   "readme_chars": 6351,
+   "chunks": 6,
+   "tokens": 1451,
+   "secs": 0.38
+  },
+  {
+   "repo_name": "kuzudb/kuzu",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/kuzudb/kuzu/HEAD/README.md",
+   "readme_chars": 3678,
+   "chunks": 3,
+   "tokens": 885,
+   "secs": 0.22
+  },
+  {
+   "repo_name": "apache/superset",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/apache/superset/HEAD/README.md",
+   "readme_chars": 23859,
+   "chunks": 15,
+   "tokens": 5500,
+   "secs": 0.62
+  },
+  {
+   "repo_name": "google-gemini/gemini-cli",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/google-gemini/gemini-cli/HEAD/README.md",
+   "readme_chars": 13448,
+   "chunks": 11,
+   "tokens": 3436,
+   "secs": 0.52
+  },
+  {
+   "repo_name": "supervc-stack/vectorchord",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/supervc-stack/vectorchord/HEAD/README.md",
+   "readme_chars": 13718,
+   "chunks": 12,
+   "tokens": 5117,
+   "secs": 0.54
+  },
+  {
+   "repo_name": "kvcache-ai/ktransformers",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/kvcache-ai/ktransformers/HEAD/README.md",
+   "readme_chars": 13397,
+   "chunks": 11,
+   "tokens": 4272,
+   "secs": 0.53
+  },
+  {
+   "repo_name": "langflow-ai/langflow",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/langflow-ai/langflow/HEAD/README.md",
+   "readme_chars": 5570,
+   "chunks": 5,
+   "tokens": 1342,
+   "secs": 0.24
+  },
+  {
+   "repo_name": "mariadb/server",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/mariadb/server/HEAD/README.md",
+   "readme_chars": 4323,
+   "chunks": 4,
+   "tokens": 991,
+   "secs": 0.23
+  },
+  {
+   "repo_name": "dagster-io/dagster",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/dagster-io/dagster/HEAD/README.md",
+   "readme_chars": 32,
+   "chunks": 1,
+   "tokens": 9,
+   "secs": 0.12
+  },
+  {
+   "repo_name": "grafana/grafana",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/grafana/grafana/HEAD/README.md",
+   "readme_chars": 3114,
+   "chunks": 3,
+   "tokens": 742,
+   "secs": 0.21
+  },
+  {
+   "repo_name": "tensorchord/pgvecto.rs",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/tensorchord/pgvecto.rs/HEAD/README.md",
+   "readme_chars": 14046,
+   "chunks": 10,
+   "tokens": 4255,
+   "secs": 0.44
+  },
+  {
+   "repo_name": "lm-sys/fastchat",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/lm-sys/fastchat/HEAD/README.md",
+   "readme_chars": 20100,
+   "chunks": 16,
+   "tokens": 5649,
+   "secs": 0.74
+  },
+  {
+   "repo_name": "langgenius/dify",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/langgenius/dify/HEAD/README.md",
+   "readme_chars": 12660,
+   "chunks": 11,
+   "tokens": 3638,
+   "secs": 0.51
+  },
+  {
+   "repo_name": "materializeinc/materialize",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/materializeinc/materialize/HEAD/README.md",
+   "readme_chars": 9330,
+   "chunks": 8,
+   "tokens": 2116,
+   "secs": 0.41
+  },
+  {
+   "repo_name": "datahub-project/datahub",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/datahub-project/datahub/HEAD/README.md",
+   "readme_chars": 14030,
+   "chunks": 13,
+   "tokens": 3585,
+   "secs": 5.09
+  },
+  {
+   "repo_name": "hashicorp/terraform",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/hashicorp/terraform/HEAD/README.md",
+   "readme_chars": 3935,
+   "chunks": 3,
+   "tokens": 829,
+   "secs": 0.21
+  },
+  {
+   "repo_name": "timescale/pgvectorscale",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/timescale/pgvectorscale/HEAD/README.md",
+   "readme_chars": 21514,
+   "chunks": 15,
+   "tokens": 4254,
+   "secs": 0.59
+  },
+  {
+   "repo_name": "ml-explore/mlx",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/ml-explore/mlx/HEAD/README.md",
+   "readme_chars": 4597,
+   "chunks": 4,
+   "tokens": 1147,
+   "secs": 0.26
+  },
+  {
+   "repo_name": "letta-ai/letta",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/letta-ai/letta/HEAD/README.md",
+   "readme_chars": 1477,
+   "chunks": 1,
+   "tokens": 374,
+   "secs": 0.2
+  },
+  {
+   "repo_name": "meilisearch/meilisearch",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/meilisearch/meilisearch/HEAD/README.md",
+   "readme_chars": 26954,
+   "chunks": 16,
+   "tokens": 5224,
+   "secs": 0.7
+  },
+  {
+   "repo_name": "dbt-labs/dbt",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/dbt-labs/dbt/HEAD/README.md",
+   "readme_chars": 4370,
+   "chunks": 4,
+   "tokens": 1100,
+   "secs": 0.34
+  },
+  {
+   "repo_name": "helix-editor/helix",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/helix-editor/helix/HEAD/README.md",
+   "readme_chars": 2697,
+   "chunks": 2,
+   "tokens": 676,
+   "secs": 0.23
+  },
+  {
+   "repo_name": "unum-cloud/usearch",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/unum-cloud/usearch/HEAD/README.md",
+   "readme_chars": 39206,
+   "chunks": 17,
+   "tokens": 5004,
+   "secs": 0.67
+  },
+  {
+   "repo_name": "ml-explore/mlx-examples",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/ml-explore/mlx-examples/HEAD/README.md",
+   "readme_chars": 2820,
+   "chunks": 2,
+   "tokens": 741,
+   "secs": 0.18
+  },
+  {
+   "repo_name": "mastra-ai/mastra",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/mastra-ai/mastra/HEAD/README.md",
+   "readme_chars": 7158,
+   "chunks": 6,
+   "tokens": 1687,
+   "secs": 0.53
+  },
+  {
+   "repo_name": "mongodb/mongo",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/mongodb/mongo/HEAD/README.md",
+   "readme_chars": 2258,
+   "chunks": 2,
+   "tokens": 509,
+   "secs": 0.2
+  },
+  {
+   "repo_name": "debezium/debezium",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/debezium/debezium/HEAD/README.md",
+   "readme_chars": 17208,
+   "chunks": 14,
+   "tokens": 3787,
+   "secs": 0.56
+  },
+  {
+   "repo_name": "jesseduffield/lazygit",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/jesseduffield/lazygit/HEAD/README.md",
+   "readme_chars": 38847,
+   "chunks": 15,
+   "tokens": 7123,
+   "secs": 0.58
+  },
+  {
+   "repo_name": "vearch/vearch",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/vearch/vearch/HEAD/README.md",
+   "readme_chars": 5536,
+   "chunks": 4,
+   "tokens": 1365,
+   "secs": 0.23
+  },
+  {
+   "repo_name": "mlc-ai/mlc-llm",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/mlc-ai/mlc-llm/HEAD/README.md",
+   "readme_chars": 5179,
+   "chunks": 5,
+   "tokens": 1551,
+   "secs": 0.28
+  },
+  {
+   "repo_name": "mem0ai/mem0",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/mem0ai/mem0/HEAD/README.md",
+   "readme_chars": 11876,
+   "chunks": 10,
+   "tokens": 3254,
+   "secs": 0.46
+  },
+  {
+   "repo_name": "mysql/mysql-server",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/mysql/mysql-server/HEAD/README",
+   "readme_chars": 666,
+   "chunks": 1,
+   "tokens": 137,
+   "secs": 0.29
+  },
+  {
+   "repo_name": "delta-io/delta",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/delta-io/delta/HEAD/README.md",
+   "readme_chars": 11346,
+   "chunks": 9,
+   "tokens": 2707,
+   "secs": 0.43
+  },
+  {
+   "repo_name": "jestjs/jest",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/jestjs/jest/HEAD/README.md",
+   "readme_chars": 12764,
+   "chunks": 10,
+   "tokens": 3419,
+   "secs": 0.39
+  },
+  {
+   "repo_name": "vespa-engine/vespa",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/vespa-engine/vespa/HEAD/README.md",
+   "readme_chars": 7136,
+   "chunks": 5,
+   "tokens": 1835,
+   "secs": 0.22
+  },
+  {
+   "repo_name": "modeltc/lightllm",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/modeltc/lightllm/HEAD/README.md",
+   "readme_chars": 7471,
+   "chunks": 7,
+   "tokens": 2257,
+   "secs": 0.29
+  },
+  {
+   "repo_name": "microsoft/autogen",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/microsoft/autogen/HEAD/README.md",
+   "readme_chars": 21508,
+   "chunks": 15,
+   "tokens": 3583,
+   "secs": 0.61
+  },
+  {
+   "repo_name": "neondatabase/neon",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/neondatabase/neon/HEAD/README.md",
+   "readme_chars": 13835,
+   "chunks": 10,
+   "tokens": 3600,
+   "secs": 0.45
+  },
+  {
+   "repo_name": "dlt-hub/dlt",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/dlt-hub/dlt/HEAD/README.md",
+   "readme_chars": 15140,
+   "chunks": 12,
+   "tokens": 3856,
+   "secs": 0.51
+  },
+  {
+   "repo_name": "junegunn/fzf",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/junegunn/fzf/HEAD/README.md",
+   "readme_chars": 42726,
+   "chunks": 18,
+   "tokens": 5433,
+   "secs": 0.99
+  },
+  {
+   "repo_name": "weaviate/verba",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/weaviate/verba/HEAD/README.md",
+   "readme_chars": 33302,
+   "chunks": 16,
+   "tokens": 3672,
+   "secs": 0.58
+  },
+  {
+   "repo_name": "mozilla-ai/llamafile",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/mozilla-ai/llamafile/HEAD/README.md",
+   "readme_chars": 5873,
+   "chunks": 5,
+   "tokens": 1603,
+   "secs": 0.33
+  },
+  {
+   "repo_name": "microsoft/graphrag",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/microsoft/graphrag/HEAD/README.md",
+   "readme_chars": 5082,
+   "chunks": 4,
+   "tokens": 1205,
+   "secs": 0.25
+  },
+  {
+   "repo_name": "oceanbase/oceanbase",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/oceanbase/oceanbase/HEAD/README.md",
+   "readme_chars": 6913,
+   "chunks": 5,
+   "tokens": 1818,
+   "secs": 0.28
+  },
+  {
+   "repo_name": "fivetran/great_expectations",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/fivetran/great_expectations/HEAD/README.md",
+   "readme_chars": 4706,
+   "chunks": 4,
+   "tokens": 1123,
+   "secs": 0.21
+  },
+  {
+   "repo_name": "kubernetes/kubernetes",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/kubernetes/kubernetes/HEAD/README.md",
+   "readme_chars": 4236,
+   "chunks": 4,
+   "tokens": 924,
+   "secs": 0.24
+  },
+  {
+   "repo_name": "weaviate/weaviate",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/weaviate/weaviate/HEAD/README.md",
+   "readme_chars": 19615,
+   "chunks": 15,
+   "tokens": 4083,
+   "secs": 0.68
+  },
+  {
+   "repo_name": "mudler/localai",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/mudler/localai/HEAD/README.md",
+   "readme_chars": 19446,
+   "chunks": 16,
+   "tokens": 5377,
+   "secs": 0.7
+  },
+  {
+   "repo_name": "microsoft/promptflow",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/microsoft/promptflow/HEAD/README.md",
+   "readme_chars": 11146,
+   "chunks": 9,
+   "tokens": 2517,
+   "secs": 0.38
+  },
+  {
+   "repo_name": "opensearch-project/opensearch",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/opensearch-project/opensearch/HEAD/README.md",
+   "readme_chars": 3044,
+   "chunks": 3,
+   "tokens": 752,
+   "secs": 0.25
+  },
+  {
+   "repo_name": "fluent/fluent-bit",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/fluent/fluent-bit/HEAD/README.md",
+   "readme_chars": 5403,
+   "chunks": 4,
+   "tokens": 1263,
+   "secs": 0.81
+  },
+  {
+   "repo_name": "microsoft/typescript",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/microsoft/typescript/HEAD/README.md",
+   "readme_chars": 2790,
+   "chunks": 2,
+   "tokens": 662,
+   "secs": 0.2
+  },
+  {
+   "repo_name": "zilliztech/gptcache",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/zilliztech/gptcache/HEAD/README.md",
+   "readme_chars": 23791,
+   "chunks": 17,
+   "tokens": 4748,
+   "secs": 0.72
+  },
+  {
+   "repo_name": "nomic-ai/gpt4all",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/nomic-ai/gpt4all/HEAD/README.md",
+   "readme_chars": 5925,
+   "chunks": 5,
+   "tokens": 1743,
+   "secs": 0.3
+  },
+  {
+   "repo_name": "microsoft/semantic-kernel",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/microsoft/semantic-kernel/HEAD/README.md",
+   "readme_chars": 14459,
+   "chunks": 11,
+   "tokens": 3157,
+   "secs": 0.46
+  },
+  {
+   "repo_name": "orioledb/orioledb",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/orioledb/orioledb/HEAD/README.md",
+   "readme_chars": 8887,
+   "chunks": 7,
+   "tokens": 2305,
+   "secs": 0.3
+  },
+  {
+   "repo_name": "ibis-project/ibis",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/ibis-project/ibis/HEAD/README.md",
+   "readme_chars": 9484,
+   "chunks": 8,
+   "tokens": 2994,
+   "secs": 0.37
+  },
+  {
+   "repo_name": "microsoft/vscode",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/microsoft/vscode/HEAD/README.md",
+   "readme_chars": 6726,
+   "chunks": 5,
+   "tokens": 1566,
+   "secs": 0.39
+  },
+  {
+   "repo_name": "zilliztech/vectordbbench",
+   "category": "vector-db",
+   "readme_url": "https://raw.githubusercontent.com/zilliztech/vectordbbench/HEAD/README.md",
+   "readme_chars": 79568,
+   "chunks": 16,
+   "tokens": 4846,
+   "secs": 0.63
+  },
+  {
+   "repo_name": "nvidia/tensorrt-llm",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/nvidia/tensorrt-llm/HEAD/README.md",
+   "readme_chars": 31875,
+   "chunks": 15,
+   "tokens": 6509,
+   "secs": 0.63
+  },
+  {
+   "repo_name": "modelcontextprotocol/python-sdk",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/HEAD/README.md",
+   "readme_chars": 4561,
+   "chunks": 4,
+   "tokens": 1167,
+   "secs": 0.23
+  },
+  {
+   "repo_name": "paradedb/paradedb",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/paradedb/paradedb/HEAD/README.md",
+   "readme_chars": 6376,
+   "chunks": 6,
+   "tokens": 1803,
+   "secs": 0.25
+  },
+  {
+   "repo_name": "kestra-io/kestra",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/kestra-io/kestra/HEAD/README.md",
+   "readme_chars": 22498,
+   "chunks": 18,
+   "tokens": 5065,
+   "secs": 0.73
+  },
+  {
+   "repo_name": "moby/moby",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/moby/moby/HEAD/README.md",
+   "readme_chars": 5487,
+   "chunks": 5,
+   "tokens": 1214,
+   "secs": 0.3
+  },
+  {
+   "repo_name": "ollama/ollama",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
+   "readme_chars": 19430,
+   "chunks": 17,
+   "tokens": 5731,
+   "secs": 0.64
+  },
+  {
+   "repo_name": "modelcontextprotocol/servers",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/modelcontextprotocol/servers/HEAD/README.md",
+   "readme_chars": 10811,
+   "chunks": 9,
+   "tokens": 2552,
+   "secs": 0.39
+  },
+  {
+   "repo_name": "pgbouncer/pgbouncer",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/pgbouncer/pgbouncer/HEAD/README.md",
+   "readme_chars": 6668,
+   "chunks": 5,
+   "tokens": 1673,
+   "secs": 0.24
+  },
+  {
+   "repo_name": "mage-ai/mage-ai",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/mage-ai/mage-ai/HEAD/README.md",
+   "readme_chars": 4398,
+   "chunks": 4,
+   "tokens": 1103,
+   "secs": 0.24
+  },
+  {
+   "repo_name": "neovim/neovim",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/neovim/neovim/HEAD/README.md",
+   "readme_chars": 5183,
+   "chunks": 5,
+   "tokens": 1440,
+   "secs": 0.32
+  },
+  {
+   "repo_name": "oobabooga/textgen",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/oobabooga/textgen/HEAD/README.md",
+   "readme_chars": 30539,
+   "chunks": 18,
+   "tokens": 4890,
+   "secs": 0.71
+  },
+  {
+   "repo_name": "modelcontextprotocol/typescript-sdk",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/HEAD/README.md",
+   "readme_chars": 8297,
+   "chunks": 7,
+   "tokens": 2003,
+   "secs": 0.32
+  },
+  {
+   "repo_name": "pocketbase/pocketbase",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/pocketbase/pocketbase/HEAD/README.md",
+   "readme_chars": 7075,
+   "chunks": 5,
+   "tokens": 1722,
+   "secs": 0.28
+  },
+  {
+   "repo_name": "meltano/meltano",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/meltano/meltano/HEAD/README.md",
+   "readme_chars": 6626,
+   "chunks": 6,
+   "tokens": 1904,
+   "secs": 0.38
+  },
+  {
+   "repo_name": "nodejs/node",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/nodejs/node/HEAD/README.md",
+   "readme_chars": 43266,
+   "chunks": 17,
+   "tokens": 6558,
+   "secs": 0.71
+  },
+  {
+   "repo_name": "open-webui/open-webui",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/open-webui/open-webui/HEAD/README.md",
+   "readme_chars": 7276,
+   "chunks": 6,
+   "tokens": 1793,
+   "secs": 0.33
+  },
+  {
+   "repo_name": "n8n-io/n8n",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/n8n-io/n8n/HEAD/README.md",
+   "readme_chars": 3971,
+   "chunks": 3,
+   "tokens": 1034,
+   "secs": 0.23
+  },
+  {
+   "repo_name": "postgres/postgres",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/postgres/postgres/HEAD/README.md",
+   "readme_chars": 989,
+   "chunks": 1,
+   "tokens": 189,
+   "secs": 0.21
+  },
+  {
+   "repo_name": "metabase/metabase",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/metabase/metabase/HEAD/README.md",
+   "readme_chars": 5921,
+   "chunks": 5,
+   "tokens": 1454,
+   "secs": 0.33
+  },
+  {
+   "repo_name": "openai/codex",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/openai/codex/HEAD/README.md",
+   "readme_chars": 3334,
+   "chunks": 3,
+   "tokens": 940,
+   "secs": 0.2
+  },
+  {
+   "repo_name": "openvinotoolkit/openvino",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/openvinotoolkit/openvino/HEAD/README.md",
+   "readme_chars": 12252,
+   "chunks": 10,
+   "tokens": 3173,
+   "secs": 0.43
+  },
+  {
+   "repo_name": "openai/openai-agents-python",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/openai/openai-agents-python/HEAD/README.md",
+   "readme_chars": 9009,
+   "chunks": 8,
+   "tokens": 2152,
+   "secs": 0.38
+  },
+  {
+   "repo_name": "postgrest/postgrest",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/postgrest/postgrest/HEAD/README.md",
+   "readme_chars": 6843,
+   "chunks": 5,
+   "tokens": 1695,
+   "secs": 0.3
+  },
+  {
+   "repo_name": "open-metadata/openmetadata",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/open-metadata/openmetadata/HEAD/README.md",
+   "readme_chars": 22543,
+   "chunks": 16,
+   "tokens": 4222,
+   "secs": 0.7
+  },
+  {
+   "repo_name": "opentofu/opentofu",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/opentofu/opentofu/HEAD/README.md",
+   "readme_chars": 4419,
+   "chunks": 4,
+   "tokens": 1199,
+   "secs": 0.26
+  },
+  {
+   "repo_name": "predibase/lorax",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/predibase/lorax/HEAD/README.md",
+   "readme_chars": 9472,
+   "chunks": 7,
+   "tokens": 2617,
+   "secs": 0.38
+  },
+  {
+   "repo_name": "openai/swarm",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/openai/swarm/HEAD/README.md",
+   "readme_chars": 16856,
+   "chunks": 14,
+   "tokens": 3453,
+   "secs": 0.59
+  },
+  {
+   "repo_name": "questdb/questdb",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/questdb/questdb/HEAD/README.md",
+   "readme_chars": 56496,
+   "chunks": 15,
+   "tokens": 5561,
+   "secs": 0.57
+  },
+  {
+   "repo_name": "pandas-dev/pandas",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/pandas-dev/pandas/HEAD/README.md",
+   "readme_chars": 9911,
+   "chunks": 9,
+   "tokens": 2487,
+   "secs": 0.42
+  },
+  {
+   "repo_name": "oven-sh/bun",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/oven-sh/bun/HEAD/README.md",
+   "readme_chars": 26256,
+   "chunks": 17,
+   "tokens": 5969,
+   "secs": 0.67
+  },
+  {
+   "repo_name": "ray-project/ray",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/ray-project/ray/HEAD/README.md",
+   "readme_chars": 5554,
+   "chunks": 5,
+   "tokens": 1768,
+   "secs": 0.29
+  },
+  {
+   "repo_name": "openbmb/chatdev",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/openbmb/chatdev/HEAD/README.md",
+   "readme_chars": 24156,
+   "chunks": 17,
+   "tokens": 5273,
+   "secs": 0.68
+  },
+  {
+   "repo_name": "redis/redis",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/redis/redis/HEAD/README.md",
+   "readme_chars": 31203,
+   "chunks": 16,
+   "tokens": 4678,
+   "secs": 0.7
+  },
+  {
+   "repo_name": "pingcap/tiflow",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/pingcap/tiflow/HEAD/README.md",
+   "readme_chars": 1720,
+   "chunks": 2,
+   "tokens": 472,
+   "secs": 0.26
+  },
+  {
+   "repo_name": "prettier/prettier",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/prettier/prettier/HEAD/README.md",
+   "readme_chars": 3383,
+   "chunks": 4,
+   "tokens": 1043,
+   "secs": 0.24
+  },
+  {
+   "repo_name": "sgl-project/sglang",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/sgl-project/sglang/HEAD/README.md",
+   "readme_chars": 9351,
+   "chunks": 9,
+   "tokens": 2516,
+   "secs": 0.42
+  },
+  {
+   "repo_name": "openhands/openhands",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/openhands/openhands/HEAD/README.md",
+   "readme_chars": 16307,
+   "chunks": 14,
+   "tokens": 3638,
+   "secs": 0.5
+  },
+  {
+   "repo_name": "rethinkdb/rethinkdb",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/rethinkdb/rethinkdb/HEAD/README.md",
+   "readme_chars": 6242,
+   "chunks": 5,
+   "tokens": 1698,
+   "secs": 0.23
+  },
+  {
+   "repo_name": "pola-rs/polars",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/pola-rs/polars/HEAD/README.md",
+   "readme_chars": 7202,
+   "chunks": 6,
+   "tokens": 1908,
+   "secs": 0.37
+  },
+  {
+   "repo_name": "prometheus/prometheus",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/prometheus/prometheus/HEAD/README.md",
+   "readme_chars": 9689,
+   "chunks": 8,
+   "tokens": 2300,
+   "secs": 0.42
+  },
+  {
+   "repo_name": "skypilot-org/skypilot",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/skypilot-org/skypilot/HEAD/README.md",
+   "readme_chars": 13359,
+   "chunks": 11,
+   "tokens": 3693,
+   "secs": 0.45
+  },
+  {
+   "repo_name": "pydantic/pydantic-ai",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/pydantic/pydantic-ai/HEAD/README.md",
+   "readme_chars": 26089,
+   "chunks": 17,
+   "tokens": 5287,
+   "secs": 0.7
+  },
+  {
+   "repo_name": "risingwavelabs/risingwave",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/risingwavelabs/risingwave/HEAD/README.md",
+   "readme_chars": 6552,
+   "chunks": 5,
+   "tokens": 1545,
+   "secs": 0.29
+  },
+  {
+   "repo_name": "prefecthq/prefect",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/prefecthq/prefect/HEAD/README.md",
+   "readme_chars": 8982,
+   "chunks": 7,
+   "tokens": 2338,
+   "secs": 0.4
+  },
+  {
+   "repo_name": "pytest-dev/pytest",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/pytest-dev/pytest/HEAD/README.rst",
+   "readme_chars": 5454,
+   "chunks": 4,
+   "tokens": 1299,
+   "secs": 0.39
+  },
+  {
+   "repo_name": "triton-inference-server/server",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/triton-inference-server/server/HEAD/README.md",
+   "readme_chars": 14714,
+   "chunks": 12,
+   "tokens": 3401,
+   "secs": 0.53
+  },
+  {
+   "repo_name": "run-llama/llama_index",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/run-llama/llama_index/HEAD/README.md",
+   "readme_chars": 11558,
+   "chunks": 9,
+   "tokens": 2831,
+   "secs": 0.39
+  },
+  {
+   "repo_name": "scylladb/scylladb",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/scylladb/scylladb/HEAD/README.md",
+   "readme_chars": 5101,
+   "chunks": 4,
+   "tokens": 1213,
+   "secs": 0.23
+  },
+  {
+   "repo_name": "prestodb/presto",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/prestodb/presto/HEAD/README.md",
+   "readme_chars": 9220,
+   "chunks": 8,
+   "tokens": 2237,
+   "secs": 0.4
+  },
+  {
+   "repo_name": "python/cpython",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/python/cpython/HEAD/README.rst",
+   "readme_chars": 8915,
+   "chunks": 7,
+   "tokens": 2032,
+   "secs": 0.58
+  },
+  {
+   "repo_name": "turboderp-org/exllamav2",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/turboderp-org/exllamav2/HEAD/README.md",
+   "readme_chars": 9282,
+   "chunks": 7,
+   "tokens": 2544,
+   "secs": 0.36
+  },
+  {
+   "repo_name": "significant-gravitas/autogpt",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/significant-gravitas/autogpt/HEAD/README.md",
+   "readme_chars": 9502,
+   "chunks": 7,
+   "tokens": 2593,
+   "secs": 0.29
+  },
+  {
+   "repo_name": "sqlite/sqlite",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/sqlite/sqlite/HEAD/README.md",
+   "readme_chars": 21275,
+   "chunks": 15,
+   "tokens": 4684,
+   "secs": 0.64
+  },
+  {
+   "repo_name": "redpanda-data/redpanda",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/redpanda-data/redpanda/HEAD/README.md",
+   "readme_chars": 702,
+   "chunks": 1,
+   "tokens": 158,
+   "secs": 0.13
+  },
+  {
+   "repo_name": "rust-lang/rust",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/rust-lang/rust/HEAD/README.md",
+   "readme_chars": 3304,
+   "chunks": 3,
+   "tokens": 775,
+   "secs": 0.21
+  },
+  {
+   "repo_name": "unslothai/unsloth",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/unslothai/unsloth/HEAD/README.md",
+   "readme_chars": 24541,
+   "chunks": 17,
+   "tokens": 6022,
+   "secs": 0.65
+  },
+  {
+   "repo_name": "stanfordnlp/dspy",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/stanfordnlp/dspy/HEAD/README.md",
+   "readme_chars": 5056,
+   "chunks": 5,
+   "tokens": 1381,
+   "secs": 0.23
+  },
+  {
+   "repo_name": "starrocks/starrocks",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/starrocks/starrocks/HEAD/README.md",
+   "readme_chars": 10737,
+   "chunks": 10,
+   "tokens": 3049,
+   "secs": 0.6
+  },
+  {
+   "repo_name": "sqlmesh/sqlmesh",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/sqlmesh/sqlmesh/HEAD/README.md",
+   "readme_chars": 7625,
+   "chunks": 6,
+   "tokens": 1975,
+   "secs": 0.31
+  },
+  {
+   "repo_name": "sharkdp/bat",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/sharkdp/bat/HEAD/README.md",
+   "readme_chars": 34374,
+   "chunks": 15,
+   "tokens": 5266,
+   "secs": 0.6
+  },
+  {
+   "repo_name": "vllm-project/vllm",
+   "category": "llm-inference",
+   "readme_url": "https://raw.githubusercontent.com/vllm-project/vllm/HEAD/README.md",
+   "readme_chars": 5789,
+   "chunks": 5,
+   "tokens": 1579,
+   "secs": 0.28
+  },
+  {
+   "repo_name": "strands-agents/harness-sdk",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/strands-agents/harness-sdk/HEAD/README.md",
+   "readme_chars": 14474,
+   "chunks": 13,
+   "tokens": 3696,
+   "secs": 0.62
+  },
+  {
+   "repo_name": "supabase/supabase",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/supabase/supabase/HEAD/README.md",
+   "readme_chars": 16585,
+   "chunks": 14,
+   "tokens": 5215,
+   "secs": 0.55
+  },
+  {
+   "repo_name": "tobymao/sqlglot",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/tobymao/sqlglot/HEAD/README.md",
+   "readme_chars": 24620,
+   "chunks": 14,
+   "tokens": 5579,
+   "secs": 0.57
+  },
+  {
+   "repo_name": "supabase/cli",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/supabase/cli/HEAD/README.md",
+   "readme_chars": 5442,
+   "chunks": 4,
+   "tokens": 1393,
+   "secs": 0.26
+  },
+  {
+   "repo_name": "swe-agent/swe-agent",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/swe-agent/swe-agent/HEAD/README.md",
+   "readme_chars": 8138,
+   "chunks": 7,
+   "tokens": 2373,
+   "secs": 0.35
+  },
+  {
+   "repo_name": "supabase/supavisor",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/supabase/supavisor/HEAD/README.md",
+   "readme_chars": 8491,
+   "chunks": 8,
+   "tokens": 2154,
+   "secs": 0.33
+  },
+  {
+   "repo_name": "trinodb/trino",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/trinodb/trino/HEAD/README.md",
+   "readme_chars": 6695,
+   "chunks": 6,
+   "tokens": 1632,
+   "secs": 0.34
+  },
+  {
+   "repo_name": "tmux/tmux",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/tmux/tmux/HEAD/README",
+   "readme_chars": 2231,
+   "chunks": 2,
+   "tokens": 548,
+   "secs": 0.38
+  },
+  {
+   "repo_name": "vercel/ai",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/vercel/ai/HEAD/README.md",
+   "readme_chars": 22,
+   "chunks": 1,
+   "tokens": 7,
+   "secs": 0.1
+  },
+  {
+   "repo_name": "surrealdb/surrealdb",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/surrealdb/surrealdb/HEAD/README.md",
+   "readme_chars": 28750,
+   "chunks": 16,
+   "tokens": 5362,
+   "secs": 0.62
+  },
+  {
+   "repo_name": "vectordotdev/vector",
+   "category": "data-engineering",
+   "readme_url": "https://raw.githubusercontent.com/vectordotdev/vector/HEAD/README.md",
+   "readme_chars": 12037,
+   "chunks": 9,
+   "tokens": 2833,
+   "secs": 0.47
+  },
+  {
+   "repo_name": "vitejs/vite",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/vitejs/vite/HEAD/README.md",
+   "readme_chars": 3392,
+   "chunks": 3,
+   "tokens": 868,
+   "secs": 0.23
+  },
+  {
+   "repo_name": "yoheinakajima/babyagi",
+   "category": "agent-framework",
+   "readme_url": "https://raw.githubusercontent.com/yoheinakajima/babyagi/HEAD/README.md",
+   "readme_chars": 10814,
+   "chunks": 8,
+   "tokens": 2254,
+   "secs": 0.39
+  },
+  {
+   "repo_name": "tikv/tikv",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/tikv/tikv/HEAD/README.md",
+   "readme_chars": 10045,
+   "chunks": 8,
+   "tokens": 2606,
+   "secs": 0.33
+  },
+  {
+   "repo_name": "vitest-dev/vitest",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/vitest-dev/vitest/HEAD/README.md",
+   "readme_chars": 4170,
+   "chunks": 3,
+   "tokens": 1190,
+   "secs": 0.24
+  },
+  {
+   "repo_name": "timescale/timescaledb",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/timescale/timescaledb/HEAD/README.md",
+   "readme_chars": 19699,
+   "chunks": 16,
+   "tokens": 4765,
+   "secs": 0.61
+  },
+  {
+   "repo_name": "zed-industries/zed",
+   "category": "devtools",
+   "readme_url": "https://raw.githubusercontent.com/zed-industries/zed/HEAD/README.md",
+   "readme_chars": 2852,
+   "chunks": 2,
+   "tokens": 689,
+   "secs": 0.21
+  },
+  {
+   "repo_name": "tursodatabase/libsql",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/tursodatabase/libsql/HEAD/README.md",
+   "readme_chars": 10283,
+   "chunks": 8,
+   "tokens": 4032,
+   "secs": 0.36
+  },
+  {
+   "repo_name": "typesense/typesense",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/typesense/typesense/HEAD/README.md",
+   "readme_chars": 23864,
+   "chunks": 16,
+   "tokens": 4771,
+   "secs": 0.65
+  },
+  {
+   "repo_name": "valkey-io/valkey",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/valkey-io/valkey/HEAD/README.md",
+   "readme_chars": 15148,
+   "chunks": 12,
+   "tokens": 3766,
+   "secs": 0.45
+  },
+  {
+   "repo_name": "vitessio/vitess",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/vitessio/vitess/HEAD/README.md",
+   "readme_chars": 3212,
+   "chunks": 3,
+   "tokens": 833,
+   "secs": 0.23
+  },
+  {
+   "repo_name": "yugabyte/yugabyte-db",
+   "category": "database",
+   "readme_url": "https://raw.githubusercontent.com/yugabyte/yugabyte-db/HEAD/README.md",
+   "readme_chars": 18626,
+   "chunks": 14,
+   "tokens": 4165,
+   "secs": 0.57
+  }
+ ]
+}
