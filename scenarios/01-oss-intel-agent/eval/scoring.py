@@ -10,8 +10,9 @@ import json
 import re
 from datetime import date, datetime, timedelta
 
-# SPEC §4: `days` counts back from the last dataset day, 2026-11-26 (inclusive).
-DATASET_LAST_DAY = date(2026, 11, 26)
+# SPEC §4: `days` counts back from the last dataset day, 2026-10-19 (inclusive);
+# the window's right edge is 2026-10-20 00:00 UTC, exclusive.
+DATASET_LAST_DAY = date(2026, 10, 19)
 
 REPO_RE = re.compile(r"\b([a-z0-9][a-z0-9_.-]*/[a-z0-9][a-z0-9_.-]*)\b", re.I)
 JSON_BLOCK_RE = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", re.S)
@@ -20,7 +21,7 @@ JSON_BLOCK_RE = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", re.S)
 def window(days: int) -> tuple[datetime, datetime]:
     """[start, end) for `days` days ending on DATASET_LAST_DAY inclusive.
 
-    days=7 -> 2026-11-20 00:00 .. 2026-11-27 00:00.
+    days=7 -> 2026-10-13 00:00 .. 2026-10-20 00:00.
     """
     if not 1 <= int(days) <= 7:
         raise ValueError("days must be 1..7")

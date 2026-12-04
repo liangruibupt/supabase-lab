@@ -15,8 +15,8 @@ GOLD = [("a/x", 10), ("b/y", 8), ("c/z", 8), ("d/w", 8), ("e/v", 3)]
 
 
 def test_window_days():
-    assert scoring.window(7) == (datetime(2026, 11, 20), datetime(2026, 11, 27))
-    assert scoring.window(1) == (datetime(2026, 11, 26), datetime(2026, 11, 27))
+    assert scoring.window(7) == (datetime(2026, 10, 13), datetime(2026, 10, 20))
+    assert scoring.window(1) == (datetime(2026, 10, 19), datetime(2026, 10, 20))
     with pytest.raises(ValueError):
         scoring.window(8)
 
@@ -179,4 +179,4 @@ def test_prompt_suffix_and_identity():
 
 def test_sql_params_window():
     p = run_eval.sql_params({"params": {"days": 3, "category": "vector-db"}})
-    assert p == {"category": "vector-db", "start": datetime(2026, 11, 24), "end": datetime(2026, 11, 27)}
+    assert p == {"category": "vector-db", "start": datetime(2026, 10, 17), "end": datetime(2026, 10, 20)}

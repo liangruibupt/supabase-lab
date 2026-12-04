@@ -3,8 +3,8 @@
 # golden 一律在运行时执行 SQL 得到，不写死数字：
 #   backend: tidb      -> TiDB 数据库 intel（pymysql，%(name)s 参数）
 #   backend: supabase  -> Supabase schema intel（psycopg，%(name)s 参数）
-# params 里的 days 由 run_eval.py 换算成 start/end（以 2026-11-26 为最后一天往回数，
-# 与 SPEC §4 top_repos_by_events 的定义一致），SQL 里只用 %(start)s / %(end)s。
+# params 里的 days 由 run_eval.py 换算成 start/end（以 2026-10-19 为最后一天往回数，
+# 窗口右端 2026-10-20 00:00 UTC 不含，与 SPEC §4 top_repos_by_events 的定义一致），SQL 里只用 %(start)s / %(end)s。
 #
 # 占位符（turns/question 文本里）：{run_tag} 每次运行唯一；{alice_id} {bob_id} 演示用户 UUID。
 #
@@ -120,7 +120,7 @@ questions:
 
   - id: N-7
     type: numeric
-    question: 不限分类、在全部 GitHub 仓库里，最近 1 天（2026-11-26）新增 star 最多的 5 个仓库及 star 数？
+    question: 不限分类、在全部 GitHub 仓库里，最近 1 天（2026-10-19）新增 star 最多的 5 个仓库及 star 数？
     golden:
       kind: ranked
       backend: tidb
