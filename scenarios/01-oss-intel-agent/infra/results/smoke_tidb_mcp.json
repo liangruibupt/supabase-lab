@@ -80,7 +80,7 @@
         "content": [
           {
             "type": "text",
-            "text": "Error executing tool db_query: (pymysql.err.OperationalError) (1142, \"SELECT command denied to user '49J751Srnikwkq4.intel_ro'@'%' for table 'user'\")\n[SQL: SELECT user FROM mysql.user LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/21/e3q8)"
+            "text": "Error executing tool db_query: (pymysql.err.OperationalError) (1142, \"SELECT command denied to user '<cluster-prefix>.intel_ro'@'%' for table 'user'\")\n[SQL: SELECT user FROM mysql.user LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/21/e3q8)"
           }
         ],
         "isError": true
