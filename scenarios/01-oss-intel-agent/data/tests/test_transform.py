@@ -6,11 +6,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from transform import chunk_text, hour_files, normalize_event  # noqa: E402
-from load_gharchive import pick_sample  # noqa: E402
+from load_gharchive import END, ROW_CAP, START, pick_sample  # noqa: E402
 
 
 def ev(**kw):
-    base = {"id": "123", "type": "WatchEvent", "created_at": "2026-11-20T01:02:03Z",
+    base = {"id": "123", "type": "WatchEvent", "created_at": "2026-10-13T01:02:03Z",
             "actor": {"login": "Octo"}, "repo": {"id": 9, "name": "PGVector/PGVector"},
             "payload": {"action": "started"}}
     base.update(kw)
@@ -19,7 +19,7 @@ def ev(**kw):
 
 def test_keeps_four_types_and_lowercases_repo():
     row = normalize_event(ev())
-    assert row == (123, "WatchEvent", None, datetime(2026, 11, 20, 1, 2, 3), 9,
+    assert row == (123, "WatchEvent", None, datetime(2026, 10, 13, 1, 2, 3), 9,
                    "pgvector/pgvector", "Octo")
 
 
@@ -38,20 +38,25 @@ def test_action_only_for_pr_and_issues():
 
 def test_malformed_events_dropped():
     assert normalize_event(ev(id="abc")) is None
-    assert normalize_event(ev(created_at="2026-11-20 01:02:03")) is None
+    assert normalize_event(ev(created_at="2026-10-13 01:02:03")) is None
     assert normalize_event(ev(repo={"id": 1, "name": "noslash"})) is None
     assert normalize_event(ev(actor={})) is None
     assert normalize_event({"type": "WatchEvent"}) is None
 
 
 def test_hour_files_spec_range():
-    files = hour_files(datetime(2026, 11, 20, 0), datetime(2026, 11, 26, 23))
+    files = hour_files(START, END)
     assert len(files) == 168
-    assert files[0] == "2026-11-20-0.json.gz" and files[-1] == "2026-11-26-23.json.gz"
+    assert files[0] == "2026-10-13-0.json.gz" and files[-1] == "2026-10-19-23.json.gz"
+
+
+def test_loader_defaults_match_spec():
+    assert (START, END) == (datetime(2026, 10, 13, 0), datetime(2026, 10, 19, 23))
+    assert ROW_CAP == 30_000_000
 
 
 def test_pick_sample_spreads_and_keeps_last():
-    files = hour_files(datetime(2026, 11, 20, 0), datetime(2026, 11, 26, 23))
+    files = hour_files(START, END)
     s = pick_sample(files, 6)
     assert len(s) == 6 and s[0] == files[0] and s[-1] == files[-1]
     assert len({f[:10] for f in s}) >= 5

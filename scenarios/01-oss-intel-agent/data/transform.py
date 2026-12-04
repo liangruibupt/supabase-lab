@@ -36,7 +36,7 @@ def normalize_event(ev: dict):
 
 
 def hour_files(start: datetime, end: datetime):
-    """GH Archive hourly file names from start to end inclusive, e.g. 2026-11-20-0.json.gz."""
+    """GH Archive hourly file names from start to end inclusive, e.g. 2026-10-13-0.json.gz."""
     start = start.replace(minute=0, second=0, microsecond=0, tzinfo=None)
     end = end.replace(minute=0, second=0, microsecond=0, tzinfo=None)
     out, t = [], start
