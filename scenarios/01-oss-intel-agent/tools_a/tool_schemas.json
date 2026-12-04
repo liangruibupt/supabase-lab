@@ -9,7 +9,7 @@
   },
   {
     "name": "top_repos_by_events",
-    "description": "Rank GitHub repos by event count in the dataset window ending 2026-11-26 (UTC, inclusive). WatchEvent = new stars. Returns [{repo_name, category, count}] sorted by count descending. With category, only repos in the curated catalog are counted; without it, all repos are ranked and category is null for repos outside the catalog.",
+    "description": "Rank GitHub repos by event count in the dataset window ending 2026-10-19 (UTC, inclusive). WatchEvent = new stars. Returns [{repo_name, category, count}] sorted by count descending. With category, only repos in the curated catalog are counted; without it, all repos are ranked and category is null for repos outside the catalog.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -23,7 +23,7 @@
         },
         "days": {
           "type": "integer",
-          "description": "Window length in days, 1-7, counted back from 2026-11-26. Default 7."
+          "description": "Window length in days, 1-7, counted back from 2026-10-19. Default 7."
         },
         "limit": {
           "type": "integer",
@@ -35,7 +35,7 @@
   },
   {
     "name": "repo_activity",
-    "description": "Daily activity of one GitHub repo in the dataset window ending 2026-11-26 (UTC). Returns {repo_name, by_day:[{day, stars, forks, prs_opened, issues_opened}]}, one entry per day; prs_opened and issues_opened count action=opened.",
+    "description": "Daily activity of one GitHub repo in the dataset window ending 2026-10-19 (UTC). Returns {repo_name, by_day:[{day, stars, forks, prs_opened, issues_opened}]}, one entry per day; prs_opened and issues_opened count action=opened.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -45,7 +45,7 @@
         },
         "days": {
           "type": "integer",
-          "description": "Window length in days, 1-7, counted back from 2026-11-26. Default 7."
+          "description": "Window length in days, 1-7, counted back from 2026-10-19. Default 7."
         }
       },
       "required": ["repo_name"]

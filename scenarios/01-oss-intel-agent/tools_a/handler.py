@@ -34,9 +34,9 @@ CATEGORIES = ("vector-db", "llm-inference", "agent-framework", "database",
               "data-engineering", "devtools")
 EVENT_TYPES = ("WatchEvent", "ForkEvent", "PullRequestEvent", "IssuesEvent")
 MEMORY_KINDS = ("preference", "note")
-# Last day of the dataset is 2026-11-26 (SPEC section 2); windows end at the
-# exclusive bound 2026-11-27 00:00 UTC and count `days` days back.
-DATASET_END = datetime(2026, 11, 27)
+# Last day of the dataset is 2026-10-19 (SPEC section 2); windows end at the
+# exclusive bound 2026-10-20 00:00 UTC and count `days` days back.
+DATASET_END = datetime(2026, 10, 20)
 DEMO_USERS = {
     "alice": "11111111-1111-4111-8111-111111111111",
     "bob": "22222222-2222-4222-8222-222222222222",
