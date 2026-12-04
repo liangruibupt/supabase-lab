@@ -1,0 +1,3615 @@
+{
+  "started": "2026-12-04T00:51:37.850990+00:00",
+  "gaps_s": [
+    30,
+    60,
+    300,
+    900
+  ],
+  "rounds": 3,
+  "deploy": {
+    "exp4c-hello": {
+      "deployed_at": "2026-12-04T00:51:38.423934+00:00",
+      "deploy_ms": 573,
+      "version": 1
+    },
+    "exp4c-db": {
+      "deployed_at": "2026-12-04T00:51:39.639241+00:00",
+      "deploy_ms": 1215,
+      "version": 1
+    }
+  },
+  "points": [
+    {
+      "ts": "2026-12-04T00:51:39.973897+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 334.6,
+      "headers": {
+        "CF-Ray": "a646d2ececb9efaa-IAD",
+        "sb-request-id": "01a23e89-1059-7ef2-b2be-d6150090a090",
+        "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+        "isolate_age_ms": 6,
+        "invocations": 1,
+        "region": "us-east-1",
+        "handler_ms": 0.0309500000000007
+      },
+      "phase": "after_deploy",
+      "tries": 1,
+      "since_deploy_start_ms": 335
+    },
+    {
+      "ts": "2026-12-04T00:51:40.028730+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 54.8,
+      "headers": {
+        "CF-Ray": "a646d2eedb8eefaa-IAD",
+        "sb-request-id": "01a23e89-1152-7d9b-a7bc-e366d955c30a",
+        "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+        "isolate_age_ms": 63,
+        "invocations": 2,
+        "region": "us-east-1",
+        "handler_ms": 0.02434499999999673
+      },
+      "phase": "after_deploy_followup"
+    },
+    {
+      "ts": "2026-12-04T00:51:41.674974+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 1646.1,
+      "headers": {
+        "CF-Ray": "a646d2ef2cd3efaa-IAD",
+        "sb-request-id": "01a23e89-1188-7ef1-8426-a2c8fcbe268b",
+        "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+        "isolate_age_ms": 1482,
+        "invocations": 1,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 1472.4352640000002,
+        "handler_ms": 1472.488528
+      },
+      "phase": "after_deploy",
+      "tries": 1,
+      "since_deploy_start_ms": 1646
+    },
+    {
+      "ts": "2026-12-04T00:51:41.936637+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 261.6,
+      "headers": {
+        "CF-Ray": "a646d2f97e03efaa-IAD",
+        "sb-request-id": "01a23e89-17f6-7674-8648-0ff1a45e8f73",
+        "x-deno-execution-id": "6bb27d01-554f-45e1-900d-e3a427eccef8",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "962c3dfd-b9dc-42d4-897b-0cb73c3fca0b",
+        "isolate_age_ms": 79,
+        "invocations": 1,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 69.576616,
+        "handler_ms": 69.61533499999999
+      },
+      "phase": "after_deploy_followup"
+    },
+    {
+      "ts": "2026-12-04T00:52:17.734566+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 94.3,
+      "headers": {
+        "CF-Ray": "a646d3da6c7d7267-IAD",
+        "sb-request-id": "01a23e89-a48f-7033-89ad-13f916fbfe9c",
+        "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+        "isolate_age_ms": 37769,
+        "invocations": 53,
+        "region": "us-east-1",
+        "handler_ms": 0.014852000000246335
+      },
+      "phase": "idle_30s",
+      "round": 1,
+      "idle_s": 34.0
+    },
+    {
+      "ts": "2026-12-04T00:52:17.775220+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 40.6,
+      "headers": {
+        "CF-Ray": "a646d3daddc77267-IAD",
+        "sb-request-id": "01a23e89-a4d1-742a-8eda-50df2873c9f1",
+        "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+        "isolate_age_ms": 37809,
+        "invocations": 54,
+        "region": "us-east-1",
+        "handler_ms": 0.013612999995530117
+      },
+      "phase": "idle_30s_followup",
+      "round": 1
+    },
+    {
+      "ts": "2026-12-04T00:52:18.137228+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 361.4,
+      "headers": {
+        "CF-Ray": "a646d3db48392fd6-IAD",
+        "sb-request-id": "01a23e89-a512-7660-bb89-1b8dd7805a1f",
+        "x-deno-execution-id": "3e858807-badd-48f7-b213-69c1037e85b2",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "512f3a85-86ab-45a6-84c4-31c1f1afab74",
+        "isolate_age_ms": 33020,
+        "invocations": 10,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 237.68922400000156,
+        "handler_ms": 237.7334090000004
+      },
+      "phase": "idle_30s",
+      "round": 1,
+      "idle_s": 30.1
+    },
+    {
+      "ts": "2026-12-04T00:52:18.299639+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 162.4,
+      "headers": {
+        "CF-Ray": "a646d3dd5bbf2fd6-IAD",
+        "sb-request-id": "01a23e89-a663-7730-b678-c5c0acdbb514",
+        "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+        "isolate_age_ms": 38106,
+        "invocations": 26,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 55.206639000003634,
+        "handler_ms": 55.22607200000493
+      },
+      "phase": "idle_30s_followup",
+      "round": 1
+    },
+    {
+      "ts": "2026-12-04T00:53:18.461212+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 158.4,
+      "headers": {
+        "CF-Ray": "a646d55599b6990a-IAD",
+        "sb-request-id": "01a23e8a-9189-7af4-a67e-e77371b6061f",
+        "x-deno-execution-id": "e914fa09-7005-4a89-9ca8-560a1c3b7bdb",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "86830f02-0ef1-4e95-8a47-efdc0ecdc19f",
+        "isolate_age_ms": 5,
+        "invocations": 1,
+        "region": "us-east-1",
+        "handler_ms": 0.030901000000000067
+      },
+      "phase": "idle_60s",
+      "round": 1,
+      "idle_s": 60.5
+    },
+    {
+      "ts": "2026-12-04T00:53:18.492126+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 30.9,
+      "headers": {
+        "CF-Ray": "a646d5566c70990a-IAD",
+        "sb-request-id": "01a23e8a-9204-741b-823e-a516db40f32d",
+        "x-deno-execution-id": "e914fa09-7005-4a89-9ca8-560a1c3b7bdb",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "86830f02-0ef1-4e95-8a47-efdc0ecdc19f",
+        "isolate_age_ms": 39,
+        "invocations": 2,
+        "region": "us-east-1",
+        "handler_ms": 0.023753999999996722
+      },
+      "phase": "idle_60s_followup",
+      "round": 1
+    },
+    {
+      "ts": "2026-12-04T00:53:18.853157+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 360.4,
+      "headers": {
+        "CF-Ray": "a646d556bde4d8c1-IAD",
+        "sb-request-id": "01a23e8a-9252-7488-aac9-4d0f93f90202",
+        "x-deno-execution-id": "df26b630-a25c-4460-b7f3-eac25fa4b38c",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "db97af8b-86f9-41c5-a567-20ff23845fc0",
+        "isolate_age_ms": 134,
+        "invocations": 1,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 124.719419,
+        "handler_ms": 124.75664199999999
+      },
+      "phase": "idle_60s",
+      "round": 1,
+      "idle_s": 60.2
+    },
+    {
+      "ts": "2026-12-04T00:53:19.088831+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 235.6,
+      "headers": {
+        "CF-Ray": "a646d558dc5fd8c1-IAD",
+        "sb-request-id": "01a23e8a-9393-7021-831c-fd31d291cff0",
+        "x-deno-execution-id": "459245cb-76a5-4dfc-aa3f-5257ec3db2e6",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "3a39350f-7e2f-4b50-96f2-704f92f66d0b",
+        "isolate_age_ms": 60,
+        "invocations": 1,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 50.236180000000004,
+        "handler_ms": 50.276945
+      },
+      "phase": "idle_60s_followup",
+      "round": 1
+    },
+    {
+      "ts": "2026-12-04T00:58:19.210326+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 118.3,
+      "headers": {
+        "CF-Ray": "a646dcad8a317a77-IAD",
+        "sb-request-id": "01a23e8f-287c-79b4-ba3e-07b329b72349",
+        "x-deno-execution-id": "bd49e517-f69b-4151-acd4-9037713ed63e",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "f5ea63b0-8718-4c77-875c-cf7a6a4b276e",
+        "isolate_age_ms": 4,
+        "invocations": 1,
+        "region": "us-east-1",
+        "handler_ms": 0.02399899999999988
+      },
+      "phase": "idle_300s",
+      "round": 1,
+      "idle_s": 300.6
+    },
+    {
+      "ts": "2026-12-04T00:58:19.249366+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 39.0,
+      "headers": {
+        "CF-Ray": "a646dcae1bd67a77-IAD",
+        "sb-request-id": "01a23e8f-28d7-7d5f-8a4c-e9b085c4bcdd",
+        "x-deno-execution-id": "bd49e517-f69b-4151-acd4-9037713ed63e",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "f5ea63b0-8718-4c77-875c-cf7a6a4b276e",
+        "isolate_age_ms": 42,
+        "invocations": 2,
+        "region": "us-east-1",
+        "handler_ms": 0.01747500000000457
+      },
+      "phase": "idle_300s_followup",
+      "round": 1
+    },
+    {
+      "ts": "2026-12-04T00:58:19.780514+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 530.5,
+      "headers": {
+        "CF-Ray": "a646dcae7dfdac05-IAD",
+        "sb-request-id": "01a23e8f-2918-7706-ad2d-2b28209bbdf3",
+        "x-deno-execution-id": "2ab951a8-005f-4d58-a1b3-5efbfa66ae0b",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "c6335d67-fe3e-451e-9651-655f539f607d",
+        "isolate_age_ms": 275,
+        "invocations": 1,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 265.77797999999996,
+        "handler_ms": 265.817769
+      },
+      "phase": "idle_300s",
+      "round": 1,
+      "idle_s": 300.2
+    },
+    {
+      "ts": "2026-12-04T00:58:19.862822+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 82.3,
+      "headers": {
+        "CF-Ray": "a646dcb1ae0aac05-IAD",
+        "sb-request-id": "01a23e8f-2b11-7fdf-9a84-483e4c4560b3",
+        "x-deno-execution-id": "2ab951a8-005f-4d58-a1b3-5efbfa66ae0b",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "c6335d67-fe3e-451e-9651-655f539f607d",
+        "isolate_age_ms": 359,
+        "invocations": 2,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 45.328193,
+        "handler_ms": 45.35176200000001
+      },
+      "phase": "idle_300s_followup",
+      "round": 1
+    },
+    {
+      "ts": "2026-12-04T01:13:20.225458+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 359.3,
+      "headers": {
+        "CF-Ray": "a646f2ab6a82cf69-IAD",
+        "sb-request-id": "01a23e9c-e725-7f41-9097-a8a3f7ee6f9d",
+        "x-deno-execution-id": "331a358d-562f-4412-9d2b-70bd2adb41a3",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "ca08849a-358d-41e4-9e4f-db3cc19c5c15",
+        "isolate_age_ms": 6,
+        "invocations": 1,
+        "region": "us-east-1",
+        "handler_ms": 0.03108100000000036
+      },
+      "phase": "idle_900s",
+      "round": 1,
+      "idle_s": 900.6
+    },
+    {
+      "ts": "2026-12-04T01:13:20.261440+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 35.9,
+      "headers": {
+        "CF-Ray": "a646f2ad6995cf69-IAD",
+        "sb-request-id": "01a23e9c-e86c-72a4-ab7c-da8a68fa639f",
+        "x-deno-execution-id": "331a358d-562f-4412-9d2b-70bd2adb41a3",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "ca08849a-358d-41e4-9e4f-db3cc19c5c15",
+        "isolate_age_ms": 44,
+        "invocations": 2,
+        "region": "us-east-1",
+        "handler_ms": 0.02457499999999868
+      },
+      "phase": "idle_900s_followup",
+      "round": 1
+    },
+    {
+      "ts": "2026-12-04T01:13:21.015822+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 753.8,
+      "headers": {
+        "CF-Ray": "a646f2ae4d4a3998-IAD",
+        "sb-request-id": "01a23e9c-e90b-7410-9219-a81dcf897111",
+        "x-deno-execution-id": "0052fff7-8501-45e0-8e54-0a1db5b6cafc",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "32c09d87-d975-49fa-8799-3e2d1a9685ff",
+        "isolate_age_ms": 321,
+        "invocations": 1,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 310.700196,
+        "handler_ms": 310.738967
+      },
+      "phase": "idle_900s",
+      "round": 1,
+      "idle_s": 900.4
+    },
+    {
+      "ts": "2026-12-04T01:13:21.378116+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 362.2,
+      "headers": {
+        "CF-Ray": "a646f2b26b003998-IAD",
+        "sb-request-id": "01a23e9c-ebb7-7cb1-9e8e-795358f4ef5f",
+        "x-deno-execution-id": "48753ab4-735b-483e-890a-479e3639f9f3",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "4b280490-7df9-4006-ae16-673b49374d69",
+        "isolate_age_ms": 99,
+        "invocations": 1,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 87.77553300000001,
+        "handler_ms": 87.81772299999999
+      },
+      "phase": "idle_900s_followup",
+      "round": 1
+    },
+    {
+      "ts": "2026-12-04T01:14:21.479542+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 98.0,
+      "headers": {
+        "CF-Ray": "a646f42bdbfaaf13-IAD",
+        "sb-request-id": "01a23e9d-d76f-791f-9442-8195d1b53bb1",
+        "x-deno-execution-id": "331a358d-562f-4412-9d2b-70bd2adb41a3",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "ca08849a-358d-41e4-9e4f-db3cc19c5c15",
+        "isolate_age_ms": 61262,
+        "invocations": 3,
+        "region": "us-east-1",
+        "handler_ms": 0.02152199999545701
+      },
+      "phase": "idle_60s",
+      "round": 2,
+      "idle_s": 61.1
+    },
+    {
+      "ts": "2026-12-04T01:14:21.516269+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 36.7,
+      "headers": {
+        "CF-Ray": "a646f42c4d47af13-IAD",
+        "sb-request-id": "01a23e9d-d7b2-7741-bb84-cc2caa6c7581",
+        "x-deno-execution-id": "331a358d-562f-4412-9d2b-70bd2adb41a3",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "ca08849a-358d-41e4-9e4f-db3cc19c5c15",
+        "isolate_age_ms": 61299,
+        "invocations": 4,
+        "region": "us-east-1",
+        "handler_ms": 0.021194000000832602
+      },
+      "phase": "idle_60s_followup",
+      "round": 2
+    },
+    {
+      "ts": "2026-12-04T01:14:21.882033+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 365.1,
+      "headers": {
+        "CF-Ray": "a646f42cac1bc746-IAD",
+        "sb-request-id": "01a23e9d-d7ee-7644-b28c-dd70f8858230",
+        "x-deno-execution-id": "0bc078c3-57b6-40f8-8027-b8a54a1b56d0",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "921c745e-3a70-414a-baa8-b70bbc276d21",
+        "isolate_age_ms": 128,
+        "invocations": 1,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 119.65553400000002,
+        "handler_ms": 119.70231100000001
+      },
+      "phase": "idle_60s",
+      "round": 2,
+      "idle_s": 60.1
+    },
+    {
+      "ts": "2026-12-04T01:14:21.972007+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 89.9,
+      "headers": {
+        "CF-Ray": "a646f42eca04c746-IAD",
+        "sb-request-id": "01a23e9d-d946-76ee-b20d-1cd816420eba",
+        "x-deno-execution-id": "0bc078c3-57b6-40f8-8027-b8a54a1b56d0",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "921c745e-3a70-414a-baa8-b70bbc276d21",
+        "isolate_age_ms": 220,
+        "invocations": 2,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 51.37333399999997,
+        "handler_ms": 51.396443000000005
+      },
+      "phase": "idle_60s_followup",
+      "round": 2
+    },
+    {
+      "ts": "2026-12-04T01:19:22.333027+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 357.6,
+      "headers": {
+        "CF-Ray": "a646fb8289f2fc18-IAD",
+        "sb-request-id": "01a23ea2-6d9f-770b-bd77-9df6ae9b6283",
+        "x-deno-execution-id": "943dba1c-2289-4b60-baab-c56066a38bec",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "833c0f40-87ba-48f6-81fa-6b966f1d1c4e",
+        "isolate_age_ms": 4,
+        "invocations": 1,
+        "region": "us-east-1",
+        "handler_ms": 0.020243000000000677
+      },
+      "phase": "idle_300s",
+      "round": 2,
+      "idle_s": 300.5
+    },
+    {
+      "ts": "2026-12-04T01:19:22.476344+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 143.3,
+      "headers": {
+        "CF-Ray": "a646fb849817fc18-IAD",
+        "sb-request-id": "01a23ea2-6efb-7d7c-b262-bd18046d284f",
+        "x-deno-execution-id": "abf4491e-719c-4ffe-acbd-6c26edac8ac1",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "b1cd701b-dee4-40b4-8e8b-e79e3444c886",
+        "isolate_age_ms": 6,
+        "invocations": 1,
+        "region": "us-east-1",
+        "handler_ms": 0.038294000000000494
+      },
+      "phase": "idle_300s_followup",
+      "round": 2
+    },
+    {
+      "ts": "2026-12-04T01:19:22.912956+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 436.0,
+      "headers": {
+        "CF-Ray": "a646fb85aa5c05a0-IAD",
+        "sb-request-id": "01a23ea2-6f99-70a2-999d-d91002de9e75",
+        "x-deno-execution-id": "6980f235-e74b-403f-9212-6a617c909868",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "7bba2adb-5c02-4af5-92bc-b79c17fa711d",
+        "isolate_age_ms": 120,
+        "invocations": 1,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 110.18551499999998,
+        "handler_ms": 110.231653
+      },
+      "phase": "idle_300s",
+      "round": 2,
+      "idle_s": 300.5
+    },
+    {
+      "ts": "2026-12-04T01:19:23.009833+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 96.8,
+      "headers": {
+        "CF-Ray": "a646fb883e7005a0-IAD",
+        "sb-request-id": "01a23ea2-712f-781e-880f-3bf79b3bd06a",
+        "x-deno-execution-id": "6980f235-e74b-403f-9212-6a617c909868",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "7bba2adb-5c02-4af5-92bc-b79c17fa711d",
+        "isolate_age_ms": 249,
+        "invocations": 2,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 54.21548799999999,
+        "handler_ms": 54.237595999999996
+      },
+      "phase": "idle_300s_followup",
+      "round": 2
+    },
+    {
+      "ts": "2026-12-04T01:34:23.334282+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 321.0,
+      "headers": {
+        "CF-Ray": "a647118209e3ca91-IAD",
+        "sb-request-id": "01a23eb0-2d48-7438-a1b0-fd073ce026a6",
+        "x-deno-execution-id": "be1e8bb9-455e-43ce-95db-bd9d7ab24c5c",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "797802c1-b619-45ae-811b-5290dcd46bcb",
+        "isolate_age_ms": 6,
+        "invocations": 1,
+        "region": "us-east-1",
+        "handler_ms": 0.031121999999999872
+      },
+      "phase": "idle_900s",
+      "round": 2,
+      "idle_s": 900.5
+    },
+    {
+      "ts": "2026-12-04T01:34:23.367894+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 33.6,
+      "headers": {
+        "CF-Ray": "a6471183d901ca91-IAD",
+        "sb-request-id": "01a23eb0-2e6e-7968-b656-e5025814089a",
+        "x-deno-execution-id": "be1e8bb9-455e-43ce-95db-bd9d7ab24c5c",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "797802c1-b619-45ae-811b-5290dcd46bcb",
+        "isolate_age_ms": 42,
+        "invocations": 2,
+        "region": "us-east-1",
+        "handler_ms": 0.024944000000004962
+      },
+      "phase": "idle_900s_followup",
+      "round": 2
+    },
+    {
+      "ts": "2026-12-04T01:34:23.936831+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 568.2,
+      "headers": {
+        "CF-Ray": "a64711843855ea22-IAD",
+        "sb-request-id": "01a23eb0-2eac-7abd-82c0-0bc08c0c7e18",
+        "x-deno-execution-id": "ba75fedb-d983-4b1f-9757-fbdd7ba33ffb",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "1c5a2048-ac1d-446a-afa4-1b891b8f57b7",
+        "isolate_age_ms": 308,
+        "invocations": 1,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 298.375019,
+        "handler_ms": 298.41865
+      },
+      "phase": "idle_900s",
+      "round": 2,
+      "idle_s": 900.4
+    },
+    {
+      "ts": "2026-12-04T01:34:24.019700+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 82.8,
+      "headers": {
+        "CF-Ray": "a64711879a44ea22-IAD",
+        "sb-request-id": "01a23eb0-30cb-74e2-bc6f-a15d03fa4e49",
+        "x-deno-execution-id": "ba75fedb-d983-4b1f-9757-fbdd7ba33ffb",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "1c5a2048-ac1d-446a-afa4-1b891b8f57b7",
+        "isolate_age_ms": 392,
+        "invocations": 2,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 46.03287399999999,
+        "handler_ms": 46.055159
+      },
+      "phase": "idle_900s_followup",
+      "round": 2
+    },
+    {
+      "ts": "2026-12-04T01:34:54.123275+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 100.0,
+      "headers": {
+        "CF-Ray": "a6471243da86d8c1-IAD",
+        "sb-request-id": "01a23eb0-a66d-771b-97e7-1aae7b350b2d",
+        "x-deno-execution-id": "be1e8bb9-455e-43ce-95db-bd9d7ab24c5c",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "797802c1-b619-45ae-811b-5290dcd46bcb",
+        "isolate_age_ms": 30796,
+        "invocations": 3,
+        "region": "us-east-1",
+        "handler_ms": 0.03837500000008731
+      },
+      "phase": "idle_30s",
+      "round": 2,
+      "idle_s": 30.7
+    },
+    {
+      "ts": "2026-12-04T01:34:54.177146+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 53.8,
+      "headers": {
+        "CF-Ray": "a64712444bf7d8c1-IAD",
+        "sb-request-id": "01a23eb0-a6bb-7e2d-9501-7416f790ae03",
+        "x-deno-execution-id": "be1e8bb9-455e-43ce-95db-bd9d7ab24c5c",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "797802c1-b619-45ae-811b-5290dcd46bcb",
+        "isolate_age_ms": 30849,
+        "invocations": 4,
+        "region": "us-east-1",
+        "handler_ms": 0.0221960000017134
+      },
+      "phase": "idle_30s_followup",
+      "round": 2
+    },
+    {
+      "ts": "2026-12-04T01:34:54.401651+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 223.8,
+      "headers": {
+        "CF-Ray": "a6471244c8526b8a-IAD",
+        "sb-request-id": "01a23eb0-a706-71e8-a8e7-1150d410b706",
+        "x-deno-execution-id": "ba75fedb-d983-4b1f-9757-fbdd7ba33ffb",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "1c5a2048-ac1d-446a-afa4-1b891b8f57b7",
+        "isolate_age_ms": 30772,
+        "invocations": 3,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 71.38079899999866,
+        "handler_ms": 71.42178499999864
+      },
+      "phase": "idle_30s",
+      "round": 2,
+      "idle_s": 30.2
+    },
+    {
+      "ts": "2026-12-04T01:34:54.505530+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 103.8,
+      "headers": {
+        "CF-Ray": "a64712460ccb6b8a-IAD",
+        "sb-request-id": "01a23eb0-a7ce-74dd-b956-ecad8e0b3c03",
+        "x-deno-execution-id": "ba75fedb-d983-4b1f-9757-fbdd7ba33ffb",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "1c5a2048-ac1d-446a-afa4-1b891b8f57b7",
+        "isolate_age_ms": 30876,
+        "invocations": 4,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 50.889446999997745,
+        "handler_ms": 50.91248199999973
+      },
+      "phase": "idle_30s_followup",
+      "round": 2
+    },
+    {
+      "ts": "2026-12-04T01:39:54.853954+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 344.8,
+      "headers": {
+        "CF-Ray": "a6471999ea105c5c-IAD",
+        "sb-request-id": "01a23eb5-3c33-73cb-afa7-590e85f2ccec",
+        "x-deno-execution-id": "702fa1ce-aa50-4585-9c63-1f25afa6f015",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "92aaa691-0eb3-490e-bc97-6d798b3fdc23",
+        "isolate_age_ms": 6,
+        "invocations": 1,
+        "region": "us-east-1",
+        "handler_ms": 0.03058899999999909
+      },
+      "phase": "idle_300s",
+      "round": 3,
+      "idle_s": 300.3
+    },
+    {
+      "ts": "2026-12-04T01:39:54.890807+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 36.8,
+      "headers": {
+        "CF-Ray": "a647199bd8005c5c-IAD",
+        "sb-request-id": "01a23eb5-3d6e-7a69-90fd-69f484764103",
+        "x-deno-execution-id": "702fa1ce-aa50-4585-9c63-1f25afa6f015",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "92aaa691-0eb3-490e-bc97-6d798b3fdc23",
+        "isolate_age_ms": 45,
+        "invocations": 2,
+        "region": "us-east-1",
+        "handler_ms": 0.024000999999998385
+      },
+      "phase": "idle_300s_followup",
+      "round": 3
+    },
+    {
+      "ts": "2026-12-04T01:39:55.251786+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 360.3,
+      "headers": {
+        "CF-Ray": "a647199c3a27d6bc-IAD",
+        "sb-request-id": "01a23eb5-3dac-7b65-bf43-cf233974ce36",
+        "x-deno-execution-id": "3a759f57-2ee1-42f0-bf6a-c4a5bd0f8714",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "0a44ba2c-8be9-4b1f-958d-809f8a8393d3",
+        "isolate_age_ms": 103,
+        "invocations": 1,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 93.59712599999999,
+        "handler_ms": 93.63669399999999
+      },
+      "phase": "idle_300s",
+      "round": 3,
+      "idle_s": 300.4
+    },
+    {
+      "ts": "2026-12-04T01:39:55.541016+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 289.2,
+      "headers": {
+        "CF-Ray": "a647199e58e8d6bc-IAD",
+        "sb-request-id": "01a23eb5-3ef9-7ca7-a442-1458fe422342",
+        "x-deno-execution-id": "b53b1d30-4954-4c8a-8bd4-450cd7c43357",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "a6320df2-3877-4545-aebe-c5e1c80dd43f",
+        "isolate_age_ms": 110,
+        "invocations": 1,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 99.86312699999999,
+        "handler_ms": 99.90238200000002
+      },
+      "phase": "idle_300s_followup",
+      "round": 3
+    },
+    {
+      "ts": "2026-12-04T01:54:55.894883+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 350.1,
+      "headers": {
+        "CF-Ray": "a6472f995bf63e81-IAD",
+        "sb-request-id": "01a23ec2-fbdf-7532-b5dc-9ab11d7c7a1b",
+        "x-deno-execution-id": "3367e8f0-8f73-445c-a899-4cbe9f5762bb",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "2a7496a0-1b31-4dc2-a790-2eb6daee1cf5",
+        "isolate_age_ms": 6,
+        "invocations": 1,
+        "region": "us-east-1",
+        "handler_ms": 0.03147600000000139
+      },
+      "phase": "idle_900s",
+      "round": 3,
+      "idle_s": 900.7
+    },
+    {
+      "ts": "2026-12-04T01:54:55.936561+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 41.6,
+      "headers": {
+        "CF-Ray": "a6472f9b5b8f3e81-IAD",
+        "sb-request-id": "01a23ec2-fd22-766f-bdfe-b67771747f84",
+        "x-deno-execution-id": "3367e8f0-8f73-445c-a899-4cbe9f5762bb",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "2a7496a0-1b31-4dc2-a790-2eb6daee1cf5",
+        "isolate_age_ms": 52,
+        "invocations": 2,
+        "region": "us-east-1",
+        "handler_ms": 0.02527199999998686
+      },
+      "phase": "idle_900s_followup",
+      "round": 3
+    },
+    {
+      "ts": "2026-12-04T01:54:56.493422+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 556.3,
+      "headers": {
+        "CF-Ray": "a6472f9bcefcb25d-IAD",
+        "sb-request-id": "01a23ec2-fd64-7891-897a-93ca5818122c",
+        "x-deno-execution-id": "6edf90a2-eed5-4933-9888-6e52c265b756",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "9cb123d6-1722-402b-900f-45bc2659ed8f",
+        "isolate_age_ms": 292,
+        "invocations": 1,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 282.37160600000004,
+        "handler_ms": 282.41648899999996
+      },
+      "phase": "idle_900s",
+      "round": 3,
+      "idle_s": 900.4
+    },
+    {
+      "ts": "2026-12-04T01:54:56.687737+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 194.3,
+      "headers": {
+        "CF-Ray": "a6472f9f1bf3b25d-IAD",
+        "sb-request-id": "01a23ec2-ff77-7e8f-a2af-94584c989377",
+        "x-deno-execution-id": "6edf90a2-eed5-4933-9888-6e52c265b756",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "9cb123d6-1722-402b-900f-45bc2659ed8f",
+        "isolate_age_ms": 487,
+        "invocations": 2,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 55.12756900000005,
+        "handler_ms": 55.15125900000004
+      },
+      "phase": "idle_900s_followup",
+      "round": 3
+    },
+    {
+      "ts": "2026-12-04T01:55:26.809217+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 117.7,
+      "headers": {
+        "CF-Ray": "a647305c0f1928ae-IAD",
+        "sb-request-id": "01a23ec3-7592-7fb1-81ca-b6c55d2b8d38",
+        "x-deno-execution-id": "3367e8f0-8f73-445c-a899-4cbe9f5762bb",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "2a7496a0-1b31-4dc2-a790-2eb6daee1cf5",
+        "isolate_age_ms": 30922,
+        "invocations": 3,
+        "region": "us-east-1",
+        "handler_ms": 0.02377899999919464
+      },
+      "phase": "idle_30s",
+      "round": 3,
+      "idle_s": 30.8
+    },
+    {
+      "ts": "2026-12-04T01:55:26.854464+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 45.2,
+      "headers": {
+        "CF-Ray": "a647305c9f9228ae-IAD",
+        "sb-request-id": "01a23ec3-75e7-7955-9602-15016d74a29e",
+        "x-deno-execution-id": "3367e8f0-8f73-445c-a899-4cbe9f5762bb",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "2a7496a0-1b31-4dc2-a790-2eb6daee1cf5",
+        "isolate_age_ms": 30968,
+        "invocations": 4,
+        "region": "us-east-1",
+        "handler_ms": 0.019660000001749722
+      },
+      "phase": "idle_30s_followup",
+      "round": 3
+    },
+    {
+      "ts": "2026-12-04T01:55:27.125819+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 270.7,
+      "headers": {
+        "CF-Ray": "a647305d0e5a0605-IAD",
+        "sb-request-id": "01a23ec3-762b-70b1-b63b-7ce6bb6b05e3",
+        "x-deno-execution-id": "6edf90a2-eed5-4933-9888-6e52c265b756",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "9cb123d6-1722-402b-900f-45bc2659ed8f",
+        "isolate_age_ms": 30911,
+        "invocations": 3,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 66.7007229999981,
+        "handler_ms": 66.74798599999849
+      },
+      "phase": "idle_30s",
+      "round": 3,
+      "idle_s": 30.2
+    },
+    {
+      "ts": "2026-12-04T01:55:27.221405+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 95.5,
+      "headers": {
+        "CF-Ray": "a647305e88c10605-IAD",
+        "sb-request-id": "01a23ec3-7721-7762-846c-bcda1e596a87",
+        "x-deno-execution-id": "6edf90a2-eed5-4933-9888-6e52c265b756",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "9cb123d6-1722-402b-900f-45bc2659ed8f",
+        "isolate_age_ms": 31020,
+        "invocations": 4,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 58.02999400000044,
+        "handler_ms": 58.05283899999995
+      },
+      "phase": "idle_30s_followup",
+      "round": 3
+    },
+    {
+      "ts": "2026-12-04T01:56:27.376327+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 151.1,
+      "headers": {
+        "CF-Ray": "a64731d65b8bc130-IAD",
+        "sb-request-id": "01a23ec4-6201-7301-a4c5-1db4b97d08ae",
+        "x-deno-execution-id": "fc65756c-8efd-44f1-8822-adfe3ca37c5a",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "e208235a-d238-4868-a196-cb75f7b917c7",
+        "isolate_age_ms": 6,
+        "invocations": 1,
+        "region": "us-east-1",
+        "handler_ms": 0.02902999999999878
+      },
+      "phase": "idle_60s",
+      "round": 3,
+      "idle_s": 60.4
+    },
+    {
+      "ts": "2026-12-04T01:56:27.415733+00:00",
+      "fn": "exp4c-hello",
+      "status": 200,
+      "client_ms": 39.4,
+      "headers": {
+        "CF-Ray": "a64731d71e25c130-IAD",
+        "sb-request-id": "01a23ec4-627d-7896-ad34-262dc10778fa",
+        "x-deno-execution-id": "fc65756c-8efd-44f1-8822-adfe3ca37c5a",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-hello",
+        "isolate_id": "e208235a-d238-4868-a196-cb75f7b917c7",
+        "isolate_age_ms": 64,
+        "invocations": 2,
+        "region": "us-east-1",
+        "handler_ms": 0.022703999999990288
+      },
+      "phase": "idle_60s_followup",
+      "round": 3
+    },
+    {
+      "ts": "2026-12-04T01:56:27.841796+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 425.4,
+      "headers": {
+        "CF-Ray": "a64731d78a8759f1-IAD",
+        "sb-request-id": "01a23ec4-62c3-7725-b8d4-4d5a3f881310",
+        "x-deno-execution-id": "da5a8ba1-b0ea-4d8a-b1ef-b3c8a9baff11",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "2144276d-1dd6-4473-8bab-42391b0b9851",
+        "isolate_age_ms": 97,
+        "invocations": 1,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 87.37510199999998,
+        "handler_ms": 87.42258
+      },
+      "phase": "idle_60s",
+      "round": 3,
+      "idle_s": 60.2
+    },
+    {
+      "ts": "2026-12-04T01:56:27.933255+00:00",
+      "fn": "exp4c-db",
+      "status": 200,
+      "client_ms": 91.4,
+      "headers": {
+        "CF-Ray": "a64731da0b2d59f1-IAD",
+        "sb-request-id": "01a23ec4-644c-7608-bcbe-e872bfd7eb38",
+        "x-deno-execution-id": "da5a8ba1-b0ea-4d8a-b1ef-b3c8a9baff11",
+        "x-sb-edge-region": "us-east-1",
+        "x-served-by": "supabase-edge-runtime"
+      },
+      "body": {
+        "fn": "exp4c-db",
+        "isolate_id": "2144276d-1dd6-4473-8bab-42391b0b9851",
+        "isolate_age_ms": 204,
+        "invocations": 2,
+        "region": "us-east-1",
+        "query_ok": true,
+        "query_error": null,
+        "query_ms": 55.135553999999985,
+        "handler_ms": 55.161512999999985
+      },
+      "phase": "idle_60s_followup",
+      "round": 3
+    }
+  ],
+  "warm": {
+    "exp4c-hello": {
+      "samples": [
+        {
+          "ts": "2026-12-04T00:51:41.996612+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 59.9,
+          "headers": {
+            "CF-Ray": "a646d2fb1c15efaa-IAD",
+            "sb-request-id": "01a23e89-18fa-7380-b169-77646230479e",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2031,
+            "invocations": 3,
+            "region": "us-east-1",
+            "handler_ms": 0.04068999999981315
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.053829+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 57.2,
+          "headers": {
+            "CF-Ray": "a646d2fb7dc6efaa-IAD",
+            "sb-request-id": "01a23e89-1935-7541-bacb-3739b765a5c1",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2088,
+            "invocations": 4,
+            "region": "us-east-1",
+            "handler_ms": 0.020142999999734457
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.098573+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 44.7,
+          "headers": {
+            "CF-Ray": "a646d2fbdf2aefaa-IAD",
+            "sb-request-id": "01a23e89-1973-7669-aec3-07be43701b55",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2134,
+            "invocations": 5,
+            "region": "us-east-1",
+            "handler_ms": 0.023228999999901134
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.130156+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 31.5,
+          "headers": {
+            "CF-Ray": "a646d2fc181befaa-IAD",
+            "sb-request-id": "01a23e89-199b-766f-9a65-a18e5955ee2a",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2165,
+            "invocations": 6,
+            "region": "us-east-1",
+            "handler_ms": 0.020258999999896332
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.164722+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 34.5,
+          "headers": {
+            "CF-Ray": "a646d2fc58e3efaa-IAD",
+            "sb-request-id": "01a23e89-19b9-7885-a410-fec46e163440",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2195,
+            "invocations": 7,
+            "region": "us-east-1",
+            "handler_ms": 0.019553000000087195
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.198581+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 33.8,
+          "headers": {
+            "CF-Ray": "a646d2fc89b9efaa-IAD",
+            "sb-request-id": "01a23e89-19de-78a9-bbd1-3109ccdc56b9",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2234,
+            "invocations": 8,
+            "region": "us-east-1",
+            "handler_ms": 0.02374599999984639
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.238158+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 39.5,
+          "headers": {
+            "CF-Ray": "a646d2fcba79efaa-IAD",
+            "sb-request-id": "01a23e89-1a01-7bc8-bb5f-a230f45052ee",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2271,
+            "invocations": 9,
+            "region": "us-east-1",
+            "handler_ms": 0.021365999999943597
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.274752+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 36.6,
+          "headers": {
+            "CF-Ray": "a646d2fcfb80efaa-IAD",
+            "sb-request-id": "01a23e89-1a2c-79cc-97c0-c931a428028b",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2310,
+            "invocations": 10,
+            "region": "us-east-1",
+            "handler_ms": 0.02363100000002305
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.315769+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 41.0,
+          "headers": {
+            "CF-Ray": "a646d2fd3c53efaa-IAD",
+            "sb-request-id": "01a23e89-1a50-7b43-acc9-d8ccaca927c7",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2350,
+            "invocations": 11,
+            "region": "us-east-1",
+            "handler_ms": 0.018379000000095402
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.344465+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 28.7,
+          "headers": {
+            "CF-Ray": "a646d2fd7d48efaa-IAD",
+            "sb-request-id": "01a23e89-1a71-7fd8-ba0a-a213ae64092b",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2377,
+            "invocations": 12,
+            "region": "us-east-1",
+            "handler_ms": 0.014030999999704363
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.379704+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 35.2,
+          "headers": {
+            "CF-Ray": "a646d2fdadfcefaa-IAD",
+            "sb-request-id": "01a23e89-1a8f-7d0e-a392-bd7348e7f1b8",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2404,
+            "invocations": 13,
+            "region": "us-east-1",
+            "handler_ms": 0.013095000000248547
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.414849+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 35.1,
+          "headers": {
+            "CF-Ray": "a646d2fdeeb0efaa-IAD",
+            "sb-request-id": "01a23e89-1ab6-73eb-b190-d09f2b181274",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2450,
+            "invocations": 14,
+            "region": "us-east-1",
+            "handler_ms": 0.013202000000092085
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.442540+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 27.6,
+          "headers": {
+            "CF-Ray": "a646d2fe1f75efaa-IAD",
+            "sb-request-id": "01a23e89-1ad4-7781-8b0a-6d0c1ae43598",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2478,
+            "invocations": 15,
+            "region": "us-east-1",
+            "handler_ms": 0.012242999999671156
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.477394+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 34.8,
+          "headers": {
+            "CF-Ray": "a646d2fe480befaa-IAD",
+            "sb-request-id": "01a23e89-1af0-7f47-8286-9acb70ffcc6f",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2510,
+            "invocations": 16,
+            "region": "us-east-1",
+            "handler_ms": 0.013596000000234199
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.502400+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 25.0,
+          "headers": {
+            "CF-Ray": "a646d2fe78e9efaa-IAD",
+            "sb-request-id": "01a23e89-1b12-718a-b3a9-3bab8ab7f943",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2538,
+            "invocations": 17,
+            "region": "us-east-1",
+            "handler_ms": 0.033699000000069645
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.532214+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 29.8,
+          "headers": {
+            "CF-Ray": "a646d2fea96defaa-IAD",
+            "sb-request-id": "01a23e89-1b2c-7441-9d71-584bc33f35c5",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2567,
+            "invocations": 18,
+            "region": "us-east-1",
+            "handler_ms": 0.012456000000383938
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.557594+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 25.3,
+          "headers": {
+            "CF-Ray": "a646d2feda10efaa-IAD",
+            "sb-request-id": "01a23e89-1b49-7e19-8e18-15089144c851",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2593,
+            "invocations": 19,
+            "region": "us-east-1",
+            "handler_ms": 0.012661000000207423
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.621976+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 64.3,
+          "headers": {
+            "CF-Ray": "a646d2fefab9efaa-IAD",
+            "sb-request-id": "01a23e89-1b65-7088-b0f4-cc74510d536b",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2658,
+            "invocations": 20,
+            "region": "us-east-1",
+            "handler_ms": 0.013022000000091793
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.649855+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 27.8,
+          "headers": {
+            "CF-Ray": "a646d2ff6c50efaa-IAD",
+            "sb-request-id": "01a23e89-1ba3-7c53-bf4f-292e9754159b",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2684,
+            "invocations": 21,
+            "region": "us-east-1",
+            "handler_ms": 0.012709999999970023
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.684830+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 34.9,
+          "headers": {
+            "CF-Ray": "a646d2ff9cf2efaa-IAD",
+            "sb-request-id": "01a23e89-1bca-75ee-a3cc-3a85cd355633",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2721,
+            "invocations": 22,
+            "region": "us-east-1",
+            "handler_ms": 0.01198000000022148
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.713927+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 29.1,
+          "headers": {
+            "CF-Ray": "a646d2ffcdc4efaa-IAD",
+            "sb-request-id": "01a23e89-1be3-7778-a482-b5f7f74b7814",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2748,
+            "invocations": 23,
+            "region": "us-east-1",
+            "handler_ms": 0.012405999999828055
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.738630+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 24.7,
+          "headers": {
+            "CF-Ray": "a646d2fffe66efaa-IAD",
+            "sb-request-id": "01a23e89-1bff-7ca1-8537-a5e3f11d73d0",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2774,
+            "invocations": 24,
+            "region": "us-east-1",
+            "handler_ms": 0.013070999999854394
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.763075+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 24.4,
+          "headers": {
+            "CF-Ray": "a646d3001eefefaa-IAD",
+            "sb-request-id": "01a23e89-1c18-7f2b-9792-3833876f09dd",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2798,
+            "invocations": 25,
+            "region": "us-east-1",
+            "handler_ms": 0.01220100000000457
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.792980+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 29.9,
+          "headers": {
+            "CF-Ray": "a646d3004f86efaa-IAD",
+            "sb-request-id": "01a23e89-1c31-7195-a1dd-6c6cd70d6ce6",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2828,
+            "invocations": 26,
+            "region": "us-east-1",
+            "handler_ms": 0.01287400000001071
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.819546+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 26.5,
+          "headers": {
+            "CF-Ray": "a646d300785aefaa-IAD",
+            "sb-request-id": "01a23e89-1c4f-7aa3-9442-5d66c811841c",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2855,
+            "invocations": 27,
+            "region": "us-east-1",
+            "handler_ms": 0.01312099999995553
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.849104+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 29.5,
+          "headers": {
+            "CF-Ray": "a646d300a8e2efaa-IAD",
+            "sb-request-id": "01a23e89-1c69-7d8f-9459-553df8b180ae",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2884,
+            "invocations": 28,
+            "region": "us-east-1",
+            "handler_ms": 0.013128999999935331
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.871840+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 22.7,
+          "headers": {
+            "CF-Ray": "a646d300d98befaa-IAD",
+            "sb-request-id": "01a23e89-1c86-7dbc-863e-029427b980de",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2907,
+            "invocations": 29,
+            "region": "us-east-1",
+            "handler_ms": 0.013284000000112428
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.930017+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 58.1,
+          "headers": {
+            "CF-Ray": "a646d300fa1fefaa-IAD",
+            "sb-request-id": "01a23e89-1caf-72a6-9262-a822efccf33e",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2962,
+            "invocations": 30,
+            "region": "us-east-1",
+            "handler_ms": 0.01280799999994997
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.956812+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 26.8,
+          "headers": {
+            "CF-Ray": "a646d3015b46efaa-IAD",
+            "sb-request-id": "01a23e89-1cd7-740a-9b46-18a000f69450",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 2992,
+            "invocations": 31,
+            "region": "us-east-1",
+            "handler_ms": 0.013554999999996653
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:42.986004+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 29.1,
+          "headers": {
+            "CF-Ray": "a646d3017bdfefaa-IAD",
+            "sb-request-id": "01a23e89-1cf4-7af0-8b17-0c7438ca2d14",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 3019,
+            "invocations": 32,
+            "region": "us-east-1",
+            "handler_ms": 0.012185000000044965
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:43.014508+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 28.5,
+          "headers": {
+            "CF-Ray": "a646d301ac7defaa-IAD",
+            "sb-request-id": "01a23e89-1d10-74d7-9c71-c640c33f68bc",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 3048,
+            "invocations": 33,
+            "region": "us-east-1",
+            "handler_ms": 0.013497000000370463
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:43.042956+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 28.4,
+          "headers": {
+            "CF-Ray": "a646d301dd37efaa-IAD",
+            "sb-request-id": "01a23e89-1d2f-710b-b5a8-99591fe31105",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 3079,
+            "invocations": 34,
+            "region": "us-east-1",
+            "handler_ms": 0.013415000000350119
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:43.079115+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 36.1,
+          "headers": {
+            "CF-Ray": "a646d3020decefaa-IAD",
+            "sb-request-id": "01a23e89-1d4b-7700-8afd-6e118de13ce7",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 3113,
+            "invocations": 35,
+            "region": "us-east-1",
+            "handler_ms": 0.013260000000173022
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:43.105989+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 26.8,
+          "headers": {
+            "CF-Ray": "a646d3024efbefaa-IAD",
+            "sb-request-id": "01a23e89-1d6c-7e08-ada7-2aabe7a2f76d",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 3141,
+            "invocations": 36,
+            "region": "us-east-1",
+            "handler_ms": 0.012571000000207277
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:43.133943+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 27.9,
+          "headers": {
+            "CF-Ray": "a646d3026fabefaa-IAD",
+            "sb-request-id": "01a23e89-1d88-7880-a768-8a30163ba447",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 3169,
+            "invocations": 37,
+            "region": "us-east-1",
+            "handler_ms": 0.012801000000308704
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:43.168175+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 34.2,
+          "headers": {
+            "CF-Ray": "a646d302985aefaa-IAD",
+            "sb-request-id": "01a23e89-1da4-7918-9e85-8e9f5c5072aa",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 3202,
+            "invocations": 38,
+            "region": "us-east-1",
+            "handler_ms": 0.013531000000057247
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:43.198291+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 30.1,
+          "headers": {
+            "CF-Ray": "a646d302c926efaa-IAD",
+            "sb-request-id": "01a23e89-1dc6-728c-a3d5-ca6e231b11c3",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 3234,
+            "invocations": 39,
+            "region": "us-east-1",
+            "handler_ms": 0.01280799999994997
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:43.224572+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 26.2,
+          "headers": {
+            "CF-Ray": "a646d302f9d8efaa-IAD",
+            "sb-request-id": "01a23e89-1de4-734c-afe9-8f37b8313dbc",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 3260,
+            "invocations": 40,
+            "region": "us-east-1",
+            "handler_ms": 0.012578000000303291
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:43.250992+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 26.4,
+          "headers": {
+            "CF-Ray": "a646d3032a78efaa-IAD",
+            "sb-request-id": "01a23e89-1dfe-7d66-bedf-46517f976918",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 3286,
+            "invocations": 41,
+            "region": "us-east-1",
+            "handler_ms": 0.01269300000012663
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:43.288188+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 37.2,
+          "headers": {
+            "CF-Ray": "a646d3035b05efaa-IAD",
+            "sb-request-id": "01a23e89-1e19-73e0-bab4-22627efb6668",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 3323,
+            "invocations": 42,
+            "region": "us-east-1",
+            "handler_ms": 0.013020999999753258
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:43.314019+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 25.8,
+          "headers": {
+            "CF-Ray": "a646d3038bd7efaa-IAD",
+            "sb-request-id": "01a23e89-1e3d-76d1-944d-8051a648307a",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 3350,
+            "invocations": 43,
+            "region": "us-east-1",
+            "handler_ms": 0.013325000000349974
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:43.341417+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 27.4,
+          "headers": {
+            "CF-Ray": "a646d303bc7cefaa-IAD",
+            "sb-request-id": "01a23e89-1e58-7c21-ae82-14e1e21e61d9",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 3377,
+            "invocations": 44,
+            "region": "us-east-1",
+            "handler_ms": 0.01276800000005096
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:43.367650+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 26.2,
+          "headers": {
+            "CF-Ray": "a646d303ed07efaa-IAD",
+            "sb-request-id": "01a23e89-1e72-7bd3-a3c4-de9b6c0fb50c",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 3403,
+            "invocations": 45,
+            "region": "us-east-1",
+            "handler_ms": 0.012889999999970314
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:43.402337+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 34.6,
+          "headers": {
+            "CF-Ray": "a646d3040d8aefaa-IAD",
+            "sb-request-id": "01a23e89-1e8f-748a-a04f-476b85d0e47c",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 3437,
+            "invocations": 46,
+            "region": "us-east-1",
+            "handler_ms": 0.012061999999787076
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:43.434836+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 32.5,
+          "headers": {
+            "CF-Ray": "a646d3044e6aefaa-IAD",
+            "sb-request-id": "01a23e89-1eb2-709a-8bb1-88a9222343f0",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 3468,
+            "invocations": 47,
+            "region": "us-east-1",
+            "handler_ms": 0.011610000000018772
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:43.462225+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 27.3,
+          "headers": {
+            "CF-Ray": "a646d3047f2fefaa-IAD",
+            "sb-request-id": "01a23e89-1ecf-7558-b591-479d2d5e2995",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 3497,
+            "invocations": 48,
+            "region": "us-east-1",
+            "handler_ms": 0.011945999999625201
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:43.495622+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 33.4,
+          "headers": {
+            "CF-Ray": "a646d304afbaefaa-IAD",
+            "sb-request-id": "01a23e89-1eeb-73dd-9847-9dc9f6a1fcab",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 3531,
+            "invocations": 49,
+            "region": "us-east-1",
+            "handler_ms": 0.012619999999969878
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:43.535027+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 39.4,
+          "headers": {
+            "CF-Ray": "a646d304d893efaa-IAD",
+            "sb-request-id": "01a23e89-1f0d-76f1-a7b2-4977545137d8",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 3557,
+            "invocations": 50,
+            "region": "us-east-1",
+            "handler_ms": 0.013801000000057684
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:43.565222+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 30.2,
+          "headers": {
+            "CF-Ray": "a646d30519acefaa-IAD",
+            "sb-request-id": "01a23e89-1f35-7ec8-97c6-c4137921d6e1",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 3601,
+            "invocations": 51,
+            "region": "us-east-1",
+            "handler_ms": 0.01342400000021371
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:43.597668+00:00",
+          "fn": "exp4c-hello",
+          "status": 200,
+          "client_ms": 32.4,
+          "headers": {
+            "CF-Ray": "a646d3054a67efaa-IAD",
+            "sb-request-id": "01a23e89-1f54-7ec1-b9c0-5c31381a9b51",
+            "x-deno-execution-id": "77469dec-e942-4cca-a80a-c88bf972cecf",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-hello",
+            "isolate_id": "db78f3c8-864b-406b-b345-517ce51f85a5",
+            "isolate_age_ms": 3630,
+            "invocations": 52,
+            "region": "us-east-1",
+            "handler_ms": 0.013070999999854394
+          }
+        }
+      ],
+      "client_ms": {
+        "n": 50,
+        "p50": 30.0,
+        "p95": 57.7,
+        "p99": 62.1,
+        "min": 22.7,
+        "max": 64.3,
+        "mean": 33.2
+      },
+      "query_ms": {
+        "n": 0
+      },
+      "errors": 0
+    },
+    "exp4c-db": {
+      "samples": [
+        {
+          "ts": "2026-12-04T00:51:43.729742+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 131.9,
+          "headers": {
+            "CF-Ray": "a646d3057b0cefaa-IAD",
+            "sb-request-id": "01a23e89-1f73-730a-a06b-bfa4de8c5b51",
+            "x-deno-execution-id": "6bb27d01-554f-45e1-900d-e3a427eccef8",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "962c3dfd-b9dc-42d4-897b-0cb73c3fca0b",
+            "isolate_age_ms": 1872,
+            "invocations": 2,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 46.46829399999979,
+            "handler_ms": 46.48988199999985
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:43.797052+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 67.3,
+          "headers": {
+            "CF-Ray": "a646d3065e30efaa-IAD",
+            "sb-request-id": "01a23e89-1ff9-7893-a268-04bf8e42ab3a",
+            "x-deno-execution-id": "6bb27d01-554f-45e1-900d-e3a427eccef8",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "962c3dfd-b9dc-42d4-897b-0cb73c3fca0b",
+            "isolate_age_ms": 1941,
+            "invocations": 3,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 39.05024000000026,
+            "handler_ms": 39.07269500000007
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:43.929723+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 132.6,
+          "headers": {
+            "CF-Ray": "a646d306bfb1efaa-IAD",
+            "sb-request-id": "01a23e89-203b-71f5-826c-8fcae1f33b39",
+            "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+            "isolate_age_ms": 3737,
+            "invocations": 2,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 40.40407200000027,
+            "handler_ms": 40.42586300000039
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:43.999773+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 70.0,
+          "headers": {
+            "CF-Ray": "a646d3079ad0efaa-IAD",
+            "sb-request-id": "01a23e89-20c0-7030-8973-5f7035025503",
+            "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+            "isolate_age_ms": 3799,
+            "invocations": 3,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 34.11081400000012,
+            "handler_ms": 34.1339310000003
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:44.074901+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 75.1,
+          "headers": {
+            "CF-Ray": "a646d3080c4aefaa-IAD",
+            "sb-request-id": "01a23e89-2108-7c4f-a4d0-bd4abc05bd69",
+            "x-deno-execution-id": "6bb27d01-554f-45e1-900d-e3a427eccef8",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "962c3dfd-b9dc-42d4-897b-0cb73c3fca0b",
+            "isolate_age_ms": 2216,
+            "invocations": 4,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 39.59795000000031,
+            "handler_ms": 39.620200000000295
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:44.154254+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 79.3,
+          "headers": {
+            "CF-Ray": "a646d3087e24efaa-IAD",
+            "sb-request-id": "01a23e89-2153-76c7-a919-fd276ccc33f1",
+            "x-deno-execution-id": "6bb27d01-554f-45e1-900d-e3a427eccef8",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "962c3dfd-b9dc-42d4-897b-0cb73c3fca0b",
+            "isolate_age_ms": 2298,
+            "invocations": 5,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 46.63717999999972,
+            "handler_ms": 46.660657999999785
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:44.226460+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 72.2,
+          "headers": {
+            "CF-Ray": "a646d308fffbefaa-IAD",
+            "sb-request-id": "01a23e89-219f-74a3-bffd-55d14be5ed9e",
+            "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+            "isolate_age_ms": 4033,
+            "invocations": 4,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 45.411953999999696,
+            "handler_ms": 45.434867999999824
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:44.308061+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 81.5,
+          "headers": {
+            "CF-Ray": "a646d30969d3efaa-IAD",
+            "sb-request-id": "01a23e89-21e8-7092-a449-1c8e36f099b9",
+            "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+            "isolate_age_ms": 4112,
+            "invocations": 5,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 48.054448000000775,
+            "handler_ms": 48.07683200000065
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:44.466402+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 158.3,
+          "headers": {
+            "CF-Ray": "a646d309ebb8efaa-IAD",
+            "sb-request-id": "01a23e89-223a-7acc-b4fd-8000c9f9af99",
+            "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+            "isolate_age_ms": 4275,
+            "invocations": 6,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 131.27050899999995,
+            "handler_ms": 131.29609899999923
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:44.549427+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 83.0,
+          "headers": {
+            "CF-Ray": "a646d30aef78efaa-IAD",
+            "sb-request-id": "01a23e89-22d9-7da9-82fb-c8826b0229bd",
+            "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+            "isolate_age_ms": 4355,
+            "invocations": 7,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 53.003789000000324,
+            "handler_ms": 53.02925700000014
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:44.619315+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 69.8,
+          "headers": {
+            "CF-Ray": "a646d30b7954efaa-IAD",
+            "sb-request-id": "01a23e89-232d-75df-a230-4c7111ada927",
+            "x-deno-execution-id": "6bb27d01-554f-45e1-900d-e3a427eccef8",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "962c3dfd-b9dc-42d4-897b-0cb73c3fca0b",
+            "isolate_age_ms": 2762,
+            "invocations": 6,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 38.20732700000008,
+            "handler_ms": 38.23528699999997
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:44.679391+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 60.0,
+          "headers": {
+            "CF-Ray": "a646d30beaf0efaa-IAD",
+            "sb-request-id": "01a23e89-2371-760c-b077-008386e89c33",
+            "x-deno-execution-id": "6bb27d01-554f-45e1-900d-e3a427eccef8",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "962c3dfd-b9dc-42d4-897b-0cb73c3fca0b",
+            "isolate_age_ms": 2822,
+            "invocations": 7,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 34.22254099999964,
+            "handler_ms": 34.2458859999997
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:44.738085+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 58.6,
+          "headers": {
+            "CF-Ray": "a646d30c4c5aefaa-IAD",
+            "sb-request-id": "01a23e89-23ae-77fe-a8e2-1488ad98e0e5",
+            "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+            "isolate_age_ms": 4545,
+            "invocations": 8,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 33.44987300000048,
+            "handler_ms": 33.47365600000012
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:44.809139+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 71.0,
+          "headers": {
+            "CF-Ray": "a646d30c9dabefaa-IAD",
+            "sb-request-id": "01a23e89-23e7-7fca-865e-890667acc401",
+            "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+            "isolate_age_ms": 4617,
+            "invocations": 9,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 42.518073000000186,
+            "handler_ms": 42.54177200000049
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:44.890991+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 81.8,
+          "headers": {
+            "CF-Ray": "a646d30d1f3befaa-IAD",
+            "sb-request-id": "01a23e89-242e-72dd-9a9a-6b5a7b139a30",
+            "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+            "isolate_age_ms": 4698,
+            "invocations": 10,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 55.14784899999995,
+            "handler_ms": 55.17362400000002
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:44.952602+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 61.6,
+          "headers": {
+            "CF-Ray": "a646d30d9974efaa-IAD",
+            "sb-request-id": "01a23e89-2481-7f35-aea1-47a95ea53b89",
+            "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+            "isolate_age_ms": 4759,
+            "invocations": 11,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 33.15381499999967,
+            "handler_ms": 33.173681999999644
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:45.305900+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 353.2,
+          "headers": {
+            "CF-Ray": "a646d30dfb2defaa-IAD",
+            "sb-request-id": "01a23e89-24be-7b06-ab35-ac80195aa9f2",
+            "x-deno-execution-id": "3e858807-badd-48f7-b213-69c1037e85b2",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "512f3a85-86ab-45a6-84c4-31c1f1afab74",
+            "isolate_age_ms": 188,
+            "invocations": 1,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 178.21907800000002,
+            "handler_ms": 178.60519499999998
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:45.391109+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 85.2,
+          "headers": {
+            "CF-Ray": "a646d3102bf3efaa-IAD",
+            "sb-request-id": "01a23e89-261f-740a-99bb-a30738f3540e",
+            "x-deno-execution-id": "3e858807-badd-48f7-b213-69c1037e85b2",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "512f3a85-86ab-45a6-84c4-31c1f1afab74",
+            "isolate_age_ms": 275,
+            "invocations": 2,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 60.25627499999996,
+            "handler_ms": 60.279195999999956
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:45.459669+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 68.5,
+          "headers": {
+            "CF-Ray": "a646d310bdbfefaa-IAD",
+            "sb-request-id": "01a23e89-2674-7976-a7b2-a3b57e05a82b",
+            "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+            "isolate_age_ms": 5265,
+            "invocations": 12,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 41.54777400000057,
+            "handler_ms": 41.56256100000064
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:45.551218+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 91.5,
+          "headers": {
+            "CF-Ray": "a646d3112f42efaa-IAD",
+            "sb-request-id": "01a23e89-26ba-7af0-a481-c35118d748e0",
+            "x-deno-execution-id": "3e858807-badd-48f7-b213-69c1037e85b2",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "512f3a85-86ab-45a6-84c4-31c1f1afab74",
+            "isolate_age_ms": 435,
+            "invocations": 3,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 63.483829000000014,
+            "handler_ms": 63.50602600000002
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:45.611018+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 59.7,
+          "headers": {
+            "CF-Ray": "a646d311b954efaa-IAD",
+            "sb-request-id": "01a23e89-2716-7ca1-a11d-842155cd7956",
+            "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+            "isolate_age_ms": 5419,
+            "invocations": 13,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 29.968152000000373,
+            "handler_ms": 29.984105000000454
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:45.682122+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 71.1,
+          "headers": {
+            "CF-Ray": "a646d3121a8aefaa-IAD",
+            "sb-request-id": "01a23e89-2751-7635-9c15-3371a5ed4e0c",
+            "x-deno-execution-id": "3e858807-badd-48f7-b213-69c1037e85b2",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "512f3a85-86ab-45a6-84c4-31c1f1afab74",
+            "isolate_age_ms": 567,
+            "invocations": 4,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 45.067409,
+            "handler_ms": 45.088975000000005
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:45.753570+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 71.4,
+          "headers": {
+            "CF-Ray": "a646d3128c13efaa-IAD",
+            "sb-request-id": "01a23e89-2799-7910-a996-1ec5b523e56d",
+            "x-deno-execution-id": "3e858807-badd-48f7-b213-69c1037e85b2",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "512f3a85-86ab-45a6-84c4-31c1f1afab74",
+            "isolate_age_ms": 637,
+            "invocations": 5,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 41.05985999999996,
+            "handler_ms": 41.082285999999954
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:45.812709+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 59.1,
+          "headers": {
+            "CF-Ray": "a646d312fdb9efaa-IAD",
+            "sb-request-id": "01a23e89-27de-7738-9a90-b95de8518493",
+            "x-deno-execution-id": "3e858807-badd-48f7-b213-69c1037e85b2",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "512f3a85-86ab-45a6-84c4-31c1f1afab74",
+            "isolate_age_ms": 688,
+            "invocations": 6,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 26.644731999999976,
+            "handler_ms": 26.673316
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:45.867779+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 55.0,
+          "headers": {
+            "CF-Ray": "a646d3135effefaa-IAD",
+            "sb-request-id": "01a23e89-281d-7725-be29-e1a46dff3f36",
+            "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+            "isolate_age_ms": 5675,
+            "invocations": 14,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 26.773365000000013,
+            "handler_ms": 26.789494999999988
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:45.928857+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 61.0,
+          "headers": {
+            "CF-Ray": "a646d313b843efaa-IAD",
+            "sb-request-id": "01a23e89-2855-7b68-aea4-b95750a512c7",
+            "x-deno-execution-id": "3e858807-badd-48f7-b213-69c1037e85b2",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "512f3a85-86ab-45a6-84c4-31c1f1afab74",
+            "isolate_age_ms": 807,
+            "invocations": 7,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 22.503341999999975,
+            "handler_ms": 22.527916000000005
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:45.998671+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 69.8,
+          "headers": {
+            "CF-Ray": "a646d31409c8efaa-IAD",
+            "sb-request-id": "01a23e89-288f-7f1c-b998-bf954067534d",
+            "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+            "isolate_age_ms": 5806,
+            "invocations": 15,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 40.91436800000065,
+            "handler_ms": 40.93121000000065
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:46.059657+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 60.9,
+          "headers": {
+            "CF-Ray": "a646d3147b72efaa-IAD",
+            "sb-request-id": "01a23e89-28d8-7367-a7af-a3334176dc4d",
+            "x-deno-execution-id": "3e858807-badd-48f7-b213-69c1037e85b2",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "512f3a85-86ab-45a6-84c4-31c1f1afab74",
+            "isolate_age_ms": 944,
+            "invocations": 8,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 31.530922000000032,
+            "handler_ms": 31.551619000000073
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:46.164021+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 104.3,
+          "headers": {
+            "CF-Ray": "a646d314ed0befaa-IAD",
+            "sb-request-id": "01a23e89-2913-7e35-af51-fcc716ecfcb2",
+            "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+            "isolate_age_ms": 5971,
+            "invocations": 16,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 49.83416099999977,
+            "handler_ms": 49.85085699999945
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:46.235905+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 71.8,
+          "headers": {
+            "CF-Ray": "a646d3158fa5efaa-IAD",
+            "sb-request-id": "01a23e89-297a-7958-b8c7-bbd0ddf44434",
+            "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+            "isolate_age_ms": 6044,
+            "invocations": 17,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 42.69267099999979,
+            "handler_ms": 42.70853999999963
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:46.298999+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 63.0,
+          "headers": {
+            "CF-Ray": "a646d315f96defaa-IAD",
+            "sb-request-id": "01a23e89-29c2-766b-8e37-64cda68420f1",
+            "x-deno-execution-id": "3e858807-badd-48f7-b213-69c1037e85b2",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "512f3a85-86ab-45a6-84c4-31c1f1afab74",
+            "isolate_age_ms": 1182,
+            "invocations": 9,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 33.48842300000001,
+            "handler_ms": 33.50953400000003
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:46.363227+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 64.2,
+          "headers": {
+            "CF-Ray": "a646d3165af0efaa-IAD",
+            "sb-request-id": "01a23e89-2a01-7415-9a0f-828bcc283370",
+            "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+            "isolate_age_ms": 6170,
+            "invocations": 18,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 38.267885999999635,
+            "handler_ms": 38.28349900000012
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:46.597883+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 234.6,
+          "headers": {
+            "CF-Ray": "a646d316cc97efaa-IAD",
+            "sb-request-id": "01a23e89-2a54-764c-96c1-87bd2c06a725",
+            "x-deno-execution-id": "6bb27d01-554f-45e1-900d-e3a427eccef8",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "962c3dfd-b9dc-42d4-897b-0cb73c3fca0b",
+            "isolate_age_ms": 4741,
+            "invocations": 8,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 117.44710500000019,
+            "handler_ms": 117.46761300000071
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:46.650732+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 52.8,
+          "headers": {
+            "CF-Ray": "a646d31839adefaa-IAD",
+            "sb-request-id": "01a23e89-2b30-74f1-922f-89a487eaf816",
+            "x-deno-execution-id": "6bb27d01-554f-45e1-900d-e3a427eccef8",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "962c3dfd-b9dc-42d4-897b-0cb73c3fca0b",
+            "isolate_age_ms": 4794,
+            "invocations": 9,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 20.683428000000276,
+            "handler_ms": 20.705152000000453
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:46.709691+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 58.9,
+          "headers": {
+            "CF-Ray": "a646d3189ad9efaa-IAD",
+            "sb-request-id": "01a23e89-2b5f-733f-9b90-11f306683690",
+            "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+            "isolate_age_ms": 6518,
+            "invocations": 19,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 33.53755999999976,
+            "handler_ms": 33.55412999999953
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:46.773538+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 63.8,
+          "headers": {
+            "CF-Ray": "a646d318fc05efaa-IAD",
+            "sb-request-id": "01a23e89-2b9b-7140-9baf-3d37d6736ab0",
+            "x-deno-execution-id": "6bb27d01-554f-45e1-900d-e3a427eccef8",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "962c3dfd-b9dc-42d4-897b-0cb73c3fca0b",
+            "isolate_age_ms": 4918,
+            "invocations": 10,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 37.73732999999993,
+            "handler_ms": 37.76361300000008
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:46.852068+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 78.5,
+          "headers": {
+            "CF-Ray": "a646d3195d9cefaa-IAD",
+            "sb-request-id": "01a23e89-2bda-7616-8b7f-6341fea66605",
+            "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+            "isolate_age_ms": 6659,
+            "invocations": 20,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 52.24049299999933,
+            "handler_ms": 52.256711999999425
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:46.898625+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 46.5,
+          "headers": {
+            "CF-Ray": "a646d319df50efaa-IAD",
+            "sb-request-id": "01a23e89-2c2a-7c71-9ab4-e85b19b1d457",
+            "x-deno-execution-id": "6bb27d01-554f-45e1-900d-e3a427eccef8",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "962c3dfd-b9dc-42d4-897b-0cb73c3fca0b",
+            "isolate_age_ms": 5043,
+            "invocations": 11,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 19.54261099999985,
+            "handler_ms": 19.56441199999972
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:46.978632+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 80.0,
+          "headers": {
+            "CF-Ray": "a646d31a1864efaa-IAD",
+            "sb-request-id": "01a23e89-2c58-7eba-afe8-500204a0b9bc",
+            "x-deno-execution-id": "6bb27d01-554f-45e1-900d-e3a427eccef8",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "962c3dfd-b9dc-42d4-897b-0cb73c3fca0b",
+            "isolate_age_ms": 5122,
+            "invocations": 12,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 50.2889780000005,
+            "handler_ms": 50.304589000000306
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:47.060171+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 81.5,
+          "headers": {
+            "CF-Ray": "a646d31a9a0fefaa-IAD",
+            "sb-request-id": "01a23e89-2ca7-7b21-aa14-24c547869917",
+            "x-deno-execution-id": "6bb27d01-554f-45e1-900d-e3a427eccef8",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "962c3dfd-b9dc-42d4-897b-0cb73c3fca0b",
+            "isolate_age_ms": 5203,
+            "invocations": 13,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 58.19344499999988,
+            "handler_ms": 58.20817100000022
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:47.138226+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 78.0,
+          "headers": {
+            "CF-Ray": "a646d31b2c13efaa-IAD",
+            "sb-request-id": "01a23e89-2d0f-70e6-8d3b-aeace75f468f",
+            "x-deno-execution-id": "6bb27d01-554f-45e1-900d-e3a427eccef8",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "962c3dfd-b9dc-42d4-897b-0cb73c3fca0b",
+            "isolate_age_ms": 5282,
+            "invocations": 14,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 27.22489299999961,
+            "handler_ms": 27.240606999999727
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:47.188539+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 50.3,
+          "headers": {
+            "CF-Ray": "a646d31b9dc6efaa-IAD",
+            "sb-request-id": "01a23e89-2d49-75aa-8d19-727c3030c627",
+            "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+            "isolate_age_ms": 6996,
+            "invocations": 21,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 23.154031000000032,
+            "handler_ms": 23.169412000000193
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:47.238687+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 50.1,
+          "headers": {
+            "CF-Ray": "a646d31beeebefaa-IAD",
+            "sb-request-id": "01a23e89-2d7a-73eb-8431-d5c3cb5a19fa",
+            "x-deno-execution-id": "6bb27d01-554f-45e1-900d-e3a427eccef8",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "962c3dfd-b9dc-42d4-897b-0cb73c3fca0b",
+            "isolate_age_ms": 5382,
+            "invocations": 15,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 22.864644999999655,
+            "handler_ms": 22.88026599999921
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:47.295142+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 56.4,
+          "headers": {
+            "CF-Ray": "a646d31c3821efaa-IAD",
+            "sb-request-id": "01a23e89-2dac-727c-98d0-3aa57bb6ad49",
+            "x-deno-execution-id": "6bb27d01-554f-45e1-900d-e3a427eccef8",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "962c3dfd-b9dc-42d4-897b-0cb73c3fca0b",
+            "isolate_age_ms": 5439,
+            "invocations": 16,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 29.29620799999975,
+            "handler_ms": 29.311179000000266
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:47.358189+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 63.0,
+          "headers": {
+            "CF-Ray": "a646d31c997aefaa-IAD",
+            "sb-request-id": "01a23e89-2de6-7d40-b887-4be8b8a84214",
+            "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+            "isolate_age_ms": 7165,
+            "invocations": 22,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 35.7536970000001,
+            "handler_ms": 35.768511999999646
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:47.420228+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 62.0,
+          "headers": {
+            "CF-Ray": "a646d31cfb19efaa-IAD",
+            "sb-request-id": "01a23e89-2e25-79bf-b9cd-be0405098ed6",
+            "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+            "isolate_age_ms": 7227,
+            "invocations": 23,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 31.397240999999667,
+            "handler_ms": 31.41283999999996
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:47.470344+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 50.1,
+          "headers": {
+            "CF-Ray": "a646d31d6ca3efaa-IAD",
+            "sb-request-id": "01a23e89-2e63-7fa5-93bf-8139cdaddf59",
+            "x-deno-execution-id": "6bb27d01-554f-45e1-900d-e3a427eccef8",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "962c3dfd-b9dc-42d4-897b-0cb73c3fca0b",
+            "isolate_age_ms": 5615,
+            "invocations": 17,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 22.679677000000083,
+            "handler_ms": 22.69400399999995
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:47.528823+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 58.4,
+          "headers": {
+            "CF-Ray": "a646d31dbde0efaa-IAD",
+            "sb-request-id": "01a23e89-2e95-7a34-adde-c617116f8b43",
+            "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+            "isolate_age_ms": 7336,
+            "invocations": 24,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 23.833867000000282,
+            "handler_ms": 23.849312000000282
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:47.581699+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 52.8,
+          "headers": {
+            "CF-Ray": "a646d31e0ef8efaa-IAD",
+            "sb-request-id": "01a23e89-2ecd-7b0b-9d35-7c9b16df6920",
+            "x-deno-execution-id": "07a9f37c-3078-4032-b334-805d37cac98d",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "a2564daf-954c-4216-a1e0-29f635196baf",
+            "isolate_age_ms": 7390,
+            "invocations": 25,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 29.36888700000054,
+            "handler_ms": 29.384060000000318
+          }
+        },
+        {
+          "ts": "2026-12-04T00:51:47.637583+00:00",
+          "fn": "exp4c-db",
+          "status": 200,
+          "client_ms": 55.8,
+          "headers": {
+            "CF-Ray": "a646d31e6824efaa-IAD",
+            "sb-request-id": "01a23e89-2f03-7bab-ab43-09f271cfe761",
+            "x-deno-execution-id": "6bb27d01-554f-45e1-900d-e3a427eccef8",
+            "x-sb-edge-region": "us-east-1",
+            "x-served-by": "supabase-edge-runtime"
+          },
+          "body": {
+            "fn": "exp4c-db",
+            "isolate_id": "962c3dfd-b9dc-42d4-897b-0cb73c3fca0b",
+            "isolate_age_ms": 5782,
+            "invocations": 18,
+            "region": "us-east-1",
+            "query_ok": true,
+            "query_error": null,
+            "query_ms": 30.673241000000417,
+            "handler_ms": 30.688153000000057
+          }
+        }
+      ],
+      "client_ms": {
+        "n": 50,
+        "p50": 69.2,
+        "p95": 146.7,
+        "p99": 295.1,
+        "min": 46.5,
+        "max": 353.2,
+        "mean": 80.7
+      },
+      "query_ms": {
+        "n": 50,
+        "p50": 38.2,
+        "p95": 93.2,
+        "p99": 155.2,
+        "min": 19.5,
+        "max": 178.2,
+        "mean": 44.0
+      },
+      "errors": 0
+    }
+  },
+  "finished": "2026-12-04T01:56:27.936917+00:00"
+}

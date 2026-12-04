@@ -1,0 +1,56 @@
+deploy exp4c-hello: HTTP 201 in 0.6s {"id":"dcc9d217-2857-4ff5-9c6a-9473e89bc418","slug":"exp4c-hello","name":"exp4c-hello","status":"ACTIVE","version":1,"created_at":1796345498123,"updated_at":1796345498123,"verify_jwt":false,"import_map":false,"entrypoint_path":"file:///tmp/user_fn_olwygcmeondftyadcqzl_dcc9d217-2857-4ff5-9c6a-9473e89bc418_1/source/index.ts","ezbr_sha256":"ed5e67823afdf9323157e5fbc9d3a36b7e3e14a49f5bc91111f986b5a1a2
+deploy exp4c-db: HTTP 201 in 1.2s {"id":"1bcfcaac-2d5b-4785-b73c-07513578100a","slug":"exp4c-db","name":"exp4c-db","status":"ACTIVE","version":1,"created_at":1796345499352,"updated_at":1796345499352,"verify_jwt":false,"import_map":false,"entrypoint_path":"file:///tmp/user_fn_olwygcmeondftyadcqzl_1bcfcaac-2d5b-4785-b73c-07513578100a_1/source/index.ts","ezbr_sha256":"80b0390b444173bd151b825462bfc34340addc3337f3b8b3e7563914026e2224"}
+exp4c-hello after_deploy 200 334.6 54.8
+exp4c-db after_deploy 200 1646.1 261.6
+exp4c-hello warm {'n': 50, 'p50': 30.0, 'p95': 57.7, 'p99': 62.1, 'min': 22.7, 'max': 64.3, 'mean': 33.2} {'n': 0}
+exp4c-db warm {'n': 50, 'p50': 69.2, 'p95': 146.7, 'p99': 295.1, 'min': 46.5, 'max': 353.2, 'mean': 80.7} {'n': 50, 'p50': 38.2, 'p95': 93.2, 'p99': 155.2, 'min': 19.5, 'max': 178.2, 'mean': 44.0}
+saved results/02_edge_cold.json
+round 1 idle 30s ...
+exp4c-hello idle_30s 200 94.3 40.6 inv 53
+exp4c-db idle_30s 200 361.4 162.4 inv 10
+saved results/02_edge_cold.json
+round 1 idle 60s ...
+exp4c-hello idle_60s 200 158.4 30.9 inv 1
+exp4c-db idle_60s 200 360.4 235.6 inv 1
+saved results/02_edge_cold.json
+round 1 idle 300s ...
+exp4c-hello idle_300s 200 118.3 39.0 inv 1
+exp4c-db idle_300s 200 530.5 82.3 inv 1
+saved results/02_edge_cold.json
+round 1 idle 900s ...
+exp4c-hello idle_900s 200 359.3 35.9 inv 1
+exp4c-db idle_900s 200 753.8 362.2 inv 1
+saved results/02_edge_cold.json
+round 2 idle 60s ...
+exp4c-hello idle_60s 200 98.0 36.7 inv 3
+exp4c-db idle_60s 200 365.1 89.9 inv 1
+saved results/02_edge_cold.json
+round 2 idle 300s ...
+exp4c-hello idle_300s 200 357.6 143.3 inv 1
+exp4c-db idle_300s 200 436.0 96.8 inv 1
+saved results/02_edge_cold.json
+round 2 idle 900s ...
+exp4c-hello idle_900s 200 321.0 33.6 inv 1
+exp4c-db idle_900s 200 568.2 82.8 inv 1
+saved results/02_edge_cold.json
+round 2 idle 30s ...
+exp4c-hello idle_30s 200 100.0 53.8 inv 3
+exp4c-db idle_30s 200 223.8 103.8 inv 3
+saved results/02_edge_cold.json
+round 3 idle 300s ...
+exp4c-hello idle_300s 200 344.8 36.8 inv 1
+exp4c-db idle_300s 200 360.3 289.2 inv 1
+saved results/02_edge_cold.json
+round 3 idle 900s ...
+exp4c-hello idle_900s 200 350.1 41.6 inv 1
+exp4c-db idle_900s 200 556.3 194.3 inv 1
+saved results/02_edge_cold.json
+round 3 idle 30s ...
+exp4c-hello idle_30s 200 117.7 45.2 inv 3
+exp4c-db idle_30s 200 270.7 95.5 inv 3
+saved results/02_edge_cold.json
+round 3 idle 60s ...
+exp4c-hello idle_60s 200 151.1 39.4 inv 1
+exp4c-db idle_60s 200 425.4 91.4 inv 1
+saved results/02_edge_cold.json
+saved results/02_edge_cold.json

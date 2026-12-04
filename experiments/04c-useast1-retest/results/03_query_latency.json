@@ -1,0 +1,192 @@
+{
+  "n": 100,
+  "client": {
+    "tx_6543/simple": {
+      "connect_ms": 91.6,
+      "query_ms": {
+        "n": 100,
+        "p50": 1.8,
+        "p95": 2.0,
+        "p99": 2.3,
+        "min": 1.7,
+        "max": 2.4,
+        "mean": 1.9
+      }
+    },
+    "tx_6543/indexed": {
+      "connect_ms": 24.5,
+      "query_ms": {
+        "n": 100,
+        "p50": 2.3,
+        "p95": 2.8,
+        "p99": 3.2,
+        "min": 2.1,
+        "max": 10.8,
+        "mean": 2.4
+      }
+    },
+    "session_5432/simple": {
+      "connect_ms": 24.3,
+      "query_ms": {
+        "n": 100,
+        "p50": 1.9,
+        "p95": 2.2,
+        "p99": 2.2,
+        "min": 1.9,
+        "max": 2.3,
+        "mean": 2.0
+      }
+    },
+    "session_5432/indexed": {
+      "connect_ms": 16.9,
+      "query_ms": {
+        "n": 100,
+        "p50": 2.0,
+        "p95": 2.1,
+        "p99": 2.8,
+        "min": 1.9,
+        "max": 2.9,
+        "mean": 2.1
+      }
+    }
+  },
+  "rest": {
+    "rpc_graphql_stub": {
+      "statuses": {
+        "200": 100
+      },
+      "latency_ms": {
+        "n": 100,
+        "p50": 31.2,
+        "p95": 54.0,
+        "p99": 89.5,
+        "min": 16.4,
+        "max": 119.3,
+        "mean": 34.2
+      },
+      "sample_body": "{\"errors\": [{\"message\": \"pg_graphql extension is not enabled.\"}]}",
+      "headers": {
+        "CF-Ray": "a646d4757d0fea3a-IAD",
+        "Server": "cloudflare",
+        "content-profile": "graphql_public"
+      }
+    },
+    "public_exp4c_items_by_pk": {
+      "statuses": {
+        "200": 100
+      },
+      "latency_ms": {
+        "n": 100,
+        "p50": 19.9,
+        "p95": 46.3,
+        "p99": 76.6,
+        "min": 14.8,
+        "max": 108.2,
+        "mean": 25.5
+      },
+      "sample_body": "[{\"id\":664,\"payload\":\"2291d2ec3b3048d1a6f86c2c4591b7e0\"}]"
+    },
+    "exp4c_items_over_rest": {
+      "status": 406,
+      "body": "{\"code\":\"PGRST106\",\"details\":null,\"hint\":\"Only the following schemas are exposed: public, graphql_public\",\"message\":\"Invalid schema: exp4c\"}"
+    }
+  },
+  "in_region": {
+    "direct/simple": {
+      "connect_ms": 138.1,
+      "query_ms": {
+        "n": 100,
+        "p50": 2.5,
+        "p95": 2.6,
+        "p99": 2.8,
+        "min": 1.3,
+        "max": 2.9,
+        "mean": 2.4
+      },
+      "edge_region": "us-east-1"
+    },
+    "direct/indexed": {
+      "connect_ms": 119.8,
+      "query_ms": {
+        "n": 100,
+        "p50": 2.7,
+        "p95": 2.8,
+        "p99": 3.2,
+        "min": 1.5,
+        "max": 6.9,
+        "mean": 2.7
+      },
+      "edge_region": "us-east-1"
+    },
+    "tx/simple": {
+      "connect_ms": 77.7,
+      "query_ms": {
+        "n": 100,
+        "p50": 3.3,
+        "p95": 3.6,
+        "p99": 4.4,
+        "min": 1.9,
+        "max": 4.9,
+        "mean": 3.2
+      },
+      "edge_region": "us-east-1"
+    },
+    "tx/indexed": {
+      "connect_ms": 71.4,
+      "query_ms": {
+        "n": 100,
+        "p50": 6.7,
+        "p95": 7.3,
+        "p99": 7.8,
+        "min": 4.4,
+        "max": 8.0,
+        "mean": 6.6
+      },
+      "edge_region": "us-east-1"
+    },
+    "session/simple": {
+      "connect_ms": 79.6,
+      "query_ms": {
+        "n": 100,
+        "p50": 3.3,
+        "p95": 3.4,
+        "p99": 3.5,
+        "min": 2.1,
+        "max": 3.5,
+        "mean": 3.3
+      },
+      "edge_region": "us-east-1"
+    },
+    "session/indexed": {
+      "connect_ms": 75.7,
+      "query_ms": {
+        "n": 100,
+        "p50": 3.4,
+        "p95": 3.7,
+        "p99": 4.3,
+        "min": 2.2,
+        "max": 7.1,
+        "mean": 3.4
+      },
+      "edge_region": "us-east-1"
+    }
+  },
+  "prepared_tx": {
+    "psycopg_prepare_threshold_0_8_threads_x30": {
+      "ok": 119,
+      "errors": {
+        "DuplicatePreparedStatement: prepared statement \"_pg3_0\" already exists": 2,
+        "InvalidSqlStatementName: prepared statement \"_pg3_0\" does not exist": 72,
+        "InvalidSqlStatementName: prepared statement \"_pg3_1\" does not exist": 25,
+        "InvalidSqlStatementName: prepared statement \"_pg3_2\" does not exist": 22
+      }
+    },
+    "sql_prepare_then_execute_x10": {
+      "PREPARE ok": 1,
+      "EXECUTE ok": 10
+    },
+    "session_mode_prepare_threshold_0_x30": {
+      "ok": 30
+    }
+  }
+}

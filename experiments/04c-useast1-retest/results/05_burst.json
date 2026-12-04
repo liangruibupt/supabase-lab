@@ -1,0 +1,289 @@
+{
+  "count": 100,
+  "repeats": 3,
+  "runs": {
+    "in_region/direct_5432": [
+      {
+        "count": 100,
+        "ok": 64,
+        "failed": 36,
+        "success_rate": 0.64,
+        "latency_ms": {
+          "n": 64,
+          "p50": 844.8,
+          "p95": 973.0,
+          "p99": 984.4,
+          "min": 610.8,
+          "max": 994.2,
+          "mean": 802.0
+        },
+        "wall_ms": 1013,
+        "errors": {
+          "sorry, too many clients already": 18,
+          "remaining connection slots are reserved for roles with the SUPERUSER attribute": 18
+        },
+        "edge_region": "us-east-1"
+      },
+      {
+        "count": 100,
+        "ok": 47,
+        "failed": 53,
+        "success_rate": 0.47,
+        "latency_ms": {
+          "n": 47,
+          "p50": 958.9,
+          "p95": 1103.5,
+          "p99": 1106.9,
+          "min": 816.9,
+          "max": 1108.7,
+          "mean": 956.8
+        },
+        "wall_ms": 1130,
+        "errors": {
+          "remaining connection slots are reserved for roles with the SUPERUSER attribute": 25,
+          "sorry, too many clients already": 28
+        },
+        "edge_region": "us-east-1"
+      },
+      {
+        "count": 100,
+        "ok": 49,
+        "failed": 51,
+        "success_rate": 0.49,
+        "latency_ms": {
+          "n": 49,
+          "p50": 1003.6,
+          "p95": 1076.4,
+          "p99": 1085.2,
+          "min": 724.8,
+          "max": 1086.4,
+          "mean": 923.0
+        },
+        "wall_ms": 1109,
+        "errors": {
+          "sorry, too many clients already": 30,
+          "remaining connection slots are reserved for roles with the SUPERUSER attribute": 21
+        },
+        "edge_region": "us-east-1"
+      }
+    ],
+    "in_region/tx_6543": [
+      {
+        "count": 100,
+        "ok": 100,
+        "failed": 0,
+        "success_rate": 1.0,
+        "latency_ms": {
+          "n": 100,
+          "p50": 549.6,
+          "p95": 566.3,
+          "p99": 568.6,
+          "min": 408.4,
+          "max": 569.0,
+          "mean": 530.9
+        },
+        "wall_ms": 578,
+        "errors": {},
+        "edge_region": "us-east-1"
+      },
+      {
+        "count": 100,
+        "ok": 100,
+        "failed": 0,
+        "success_rate": 1.0,
+        "latency_ms": {
+          "n": 100,
+          "p50": 491.3,
+          "p95": 515.2,
+          "p99": 529.2,
+          "min": 370.2,
+          "max": 705.2,
+          "mean": 475.6
+        },
+        "wall_ms": 711,
+        "errors": {},
+        "edge_region": "us-east-1"
+      },
+      {
+        "count": 100,
+        "ok": 100,
+        "failed": 0,
+        "success_rate": 1.0,
+        "latency_ms": {
+          "n": 100,
+          "p50": 507.4,
+          "p95": 528.1,
+          "p99": 529.8,
+          "min": 294.5,
+          "max": 530.2,
+          "mean": 479.1
+        },
+        "wall_ms": 534,
+        "errors": {},
+        "edge_region": "us-east-1"
+      }
+    ],
+    "in_region/session_5432": [
+      {
+        "count": 100,
+        "ok": 100,
+        "failed": 0,
+        "success_rate": 1.0,
+        "latency_ms": {
+          "n": 100,
+          "p50": 599.7,
+          "p95": 726.4,
+          "p99": 989.2,
+          "min": 346.9,
+          "max": 1067.5,
+          "mean": 593.0
+        },
+        "wall_ms": 1075,
+        "errors": {},
+        "edge_region": "us-east-1"
+      },
+      {
+        "count": 100,
+        "ok": 100,
+        "failed": 0,
+        "success_rate": 1.0,
+        "latency_ms": {
+          "n": 100,
+          "p50": 656.2,
+          "p95": 895.4,
+          "p99": 959.2,
+          "min": 387.0,
+          "max": 962.7,
+          "mean": 629.2
+        },
+        "wall_ms": 986,
+        "errors": {},
+        "edge_region": "us-east-1"
+      },
+      {
+        "count": 100,
+        "ok": 100,
+        "failed": 0,
+        "success_rate": 1.0,
+        "latency_ms": {
+          "n": 100,
+          "p50": 608.0,
+          "p95": 740.0,
+          "p99": 880.7,
+          "min": 354.4,
+          "max": 984.3,
+          "mean": 581.6
+        },
+        "wall_ms": 993,
+        "errors": {},
+        "edge_region": "us-east-1"
+      }
+    ],
+    "client/tx_6543": [
+      {
+        "count": 100,
+        "ok": 100,
+        "failed": 0,
+        "success_rate": 1.0,
+        "latency_ms": {
+          "n": 100,
+          "p50": 211.1,
+          "p95": 241.4,
+          "p99": 242.9,
+          "min": 62.9,
+          "max": 244.0,
+          "mean": 194.1
+        },
+        "wall_ms": 250,
+        "errors": {}
+      },
+      {
+        "count": 100,
+        "ok": 100,
+        "failed": 0,
+        "success_rate": 1.0,
+        "latency_ms": {
+          "n": 100,
+          "p50": 212.2,
+          "p95": 231.6,
+          "p99": 234.6,
+          "min": 82.8,
+          "max": 239.5,
+          "mean": 191.5
+        },
+        "wall_ms": 243,
+        "errors": {}
+      },
+      {
+        "count": 100,
+        "ok": 100,
+        "failed": 0,
+        "success_rate": 1.0,
+        "latency_ms": {
+          "n": 100,
+          "p50": 187.7,
+          "p95": 220.1,
+          "p99": 221.2,
+          "min": 72.1,
+          "max": 229.5,
+          "mean": 178.1
+        },
+        "wall_ms": 240,
+        "errors": {}
+      }
+    ],
+    "client/session_5432": [
+      {
+        "count": 100,
+        "ok": 100,
+        "failed": 0,
+        "success_rate": 1.0,
+        "latency_ms": {
+          "n": 100,
+          "p50": 198.2,
+          "p95": 493.0,
+          "p99": 569.3,
+          "min": 76.3,
+          "max": 570.1,
+          "mean": 236.9
+        },
+        "wall_ms": 600,
+        "errors": {}
+      },
+      {
+        "count": 100,
+        "ok": 100,
+        "failed": 0,
+        "success_rate": 1.0,
+        "latency_ms": {
+          "n": 100,
+          "p50": 217.6,
+          "p95": 519.0,
+          "p99": 540.7,
+          "min": 83.5,
+          "max": 550.7,
+          "mean": 284.4
+        },
+        "wall_ms": 581,
+        "errors": {}
+      },
+      {
+        "count": 100,
+        "ok": 100,
+        "failed": 0,
+        "success_rate": 1.0,
+        "latency_ms": {
+          "n": 100,
+          "p50": 273.5,
+          "p95": 520.6,
+          "p99": 541.8,
+          "min": 63.3,
+          "max": 544.5,
+          "mean": 304.6
+        },
+        "wall_ms": 561,
+        "errors": {}
+      }
+    ]
+  }
+}

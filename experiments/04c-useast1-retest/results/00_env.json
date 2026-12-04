@@ -1,0 +1,238 @@
+{
+  "client": {
+    "CLIENT_REGION": "us-east-1",
+    "CLIENT_AZ": "us-east-1a",
+    "CLIENT_INSTANCE": "r8g.xlarge"
+  },
+  "project": {
+    "id": "olwygcmeondftyadcqzl",
+    "name": "supabase-lab-exp",
+    "region": "us-east-1",
+    "status": "ACTIVE_HEALTHY",
+    "created_at": "2026-12-03T23:49:08.109564Z",
+    "database": {
+      "host": "db.olwygcmeondftyadcqzl.supabase.co",
+      "version": "17.12.0.002",
+      "postgres_engine": "17",
+      "release_channel": "ga"
+    }
+  },
+  "addons": {
+    "status": 403,
+    "body": {
+      "message": "Missing required permission(s): infra_add_ons_read",
+      "error": {
+        "missing_permissions": [
+          "infra_add_ons_read"
+        ]
+      }
+    }
+  },
+  "pooler": {
+    "status": 200,
+    "body": [
+      {
+        "identifier": "olwygcmeondftyadcqzl",
+        "database_type": "PRIMARY",
+        "is_using_scram_auth": true,
+        "db_user": "postgres.olwygcmeondftyadcqzl",
+        "db_host": "aws-2-us-east-1.pooler.supabase.com",
+        "db_port": 6543,
+        "db_name": "postgres",
+        "connection_string": "postgresql://postgres.olwygcmeondftyadcqzl:<redacted>@aws-2-us-east-1.pooler.supabase.com:6543/postgres",
+        "connectionString": "postgresql://postgres.olwygcmeondftyadcqzl:<redacted>@aws-2-us-east-1.pooler.supabase.com:6543/postgres",
+        "default_pool_size": null,
+        "max_client_conn": null,
+        "pool_mode": "transaction"
+      }
+    ]
+  },
+  "postgres_config": {
+    "status": 403,
+    "body": {
+      "message": "Missing required permission(s): database_config_read",
+      "error": {
+        "missing_permissions": [
+          "database_config_read"
+        ]
+      }
+    }
+  },
+  "db_settings": [
+    {
+      "name": "max_connections",
+      "setting": "60",
+      "unit": null
+    },
+    {
+      "name": "max_worker_processes",
+      "setting": "6",
+      "unit": null
+    },
+    {
+      "name": "reserved_connections",
+      "setting": "0",
+      "unit": null
+    },
+    {
+      "name": "shared_buffers",
+      "setting": "28672",
+      "unit": "8kB"
+    },
+    {
+      "name": "superuser_reserved_connections",
+      "setting": "3",
+      "unit": null
+    },
+    {
+      "name": "work_mem",
+      "setting": "2184",
+      "unit": "kB"
+    }
+  ],
+  "db_conn_now": [
+    {
+      "usename": "(bg)",
+      "app": "",
+      "state": null,
+      "count": 6
+    },
+    {
+      "usename": "postgres",
+      "app": "pg_net 0.20.4",
+      "state": "idle",
+      "count": 1
+    },
+    {
+      "usename": "supabase_storage_admin",
+      "app": "Supabase Storage API 1.100.1",
+      "state": "idle",
+      "count": 1
+    },
+    {
+      "usename": "supabase_admin",
+      "app": "pg_cron scheduler",
+      "state": null,
+      "count": 1
+    },
+    {
+      "usename": "supabase_admin",
+      "app": "postgres_exporter",
+      "state": "idle",
+      "count": 1
+    },
+    {
+      "usename": "authenticator",
+      "app": "PostgREST 17.1",
+      "state": "idle",
+      "count": 1
+    },
+    {
+      "usename": "supabase_admin",
+      "app": "",
+      "state": null,
+      "count": 1
+    },
+    {
+      "usename": "postgres",
+      "app": "mgmt-api",
+      "state": "active",
+      "count": 1
+    },
+    {
+      "usename": "pgbouncer",
+      "app": "",
+      "state": "idle",
+      "count": 1
+    }
+  ],
+  "db_version": [
+    {
+      "version": "PostgreSQL 17.12 on aarch64-unknown-linux-gnu, compiled by gcc (GCC) 15.2.0, 64-bit"
+    }
+  ],
+  "mem": [
+    {
+      "db_size": "11 MB"
+    }
+  ],
+  "hosts": {
+    "api": "olwygcmeondftyadcqzl.supabase.co",
+    "direct": "db.olwygcmeondftyadcqzl.supabase.co",
+    "pooler": "aws-2-us-east-1.pooler.supabase.com"
+  },
+  "resolve": {
+    "api": [
+      "104.18.38.10",
+      "172.64.149.246"
+    ],
+    "direct": [
+      "2600:1f18:16e0:2801:0:67aa:ddd4:e1dc"
+    ],
+    "pooler": [
+      "100.62.244.33",
+      "34.192.245.168",
+      "34.237.23.202"
+    ]
+  },
+  "tcp_rtt_ms": {
+    "api:443": {
+      "n": 20,
+      "p50": 2.2,
+      "p95": 3.3,
+      "p99": 3.8,
+      "min": 1.5,
+      "max": 3.9,
+      "mean": 2.3
+    },
+    "direct:5432": "error: [Errno 101] Network is unreachable",
+    "pooler:6543": {
+      "n": 20,
+      "p50": 2.4,
+      "p95": 3.1,
+      "p99": 3.3,
+      "min": 2.1,
+      "max": 3.3,
+      "mean": 2.5
+    },
+    "pooler:5432": {
+      "n": 20,
+      "p50": 2.4,
+      "p95": 3.5,
+      "p99": 4.4,
+      "min": 2.1,
+      "max": 4.6,
+      "mean": 2.7
+    }
+  },
+  "tls_handshake_ms": {
+    "api:443": {
+      "n": 20,
+      "p50": 8.4,
+      "p95": 10.0,
+      "p99": 13.9,
+      "min": 6.5,
+      "max": 14.9,
+      "mean": 8.6
+    },
+    "pooler:6543": {
+      "n": 20,
+      "p50": 7.5,
+      "p95": 9.4,
+      "p99": 9.6,
+      "min": 6.9,
+      "max": 9.7,
+      "mean": 7.8
+    },
+    "pooler:5432": {
+      "n": 20,
+      "p50": 8.4,
+      "p95": 10.3,
+      "p99": 16.8,
+      "min": 7.0,
+      "max": 18.4,
+      "mean": 8.8
+    },
+    "direct:5432": "error: [Errno 101] Network is unreachable"
+  }
+}
