@@ -243,7 +243,7 @@ sequenceDiagram
 AWS 在公告里把 agent 分成两类（[AWS News Blog](https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/)）：**建造型 agent**（像开发者一样建库、改 schema、用完丢掉）和**运行型 agent**（在线服务真实请求）。分支主要服务前一类，对应本文的模式 A、B 和评分项 C2。它重要有四个原因：
 
 1. **它是"可以犯错的地方"。** 最安全的做法是让 agent 不碰生产。分支给 agent 一份能读能写的真实数据，改坏了也只坏在分支里。这和第 7 节的结论一致：没有任何一家建议自主 agent 带写权限直连生产。
-2. **要快到、便宜到可以随手扔。** agent 会反复试错，一个任务可能开好几个分支，多个任务并行。copy-on-write 分支共享父集群的数据页，只为改过的页付存储，所以能"每个任务一个分支"。完整克隆或从快照恢复要几分钟到几小时，成本随数据量涨，不适合这种用法。
+2. **要快到、便宜到可以随手扔。** agent 会反复试错，一个任务可能开好几个分支，多个任务并行。copy-on-write 分支共享父集群的数据页，只为改过的页付存储，所以能"每个任务一个分支"（原理见下面的[什么是 copy-on-write](#什么是-copy-on-write写时复制)）。完整克隆或从快照恢复要几分钟到几小时，成本随数据量涨，不适合这种用法。
 3. **要带真实数据，而不是空 schema。** agent 写的迁移和查询对不对，取决于真实数据的分布、空值和脏数据。Supabase 的分支默认不带数据、按 migration 重建（第 2 节 C2 只给 2 分），在这一点上不如 Neon 和 Aurora。
 4. **复制生产数据就要自动保护敏感数据。** Aurora 的分支继承父集群的加密、数据库用户和角色、动态数据脱敏策略，agent 在分支里看到的是脱敏后的数据（[What's New：branching](https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/)）。本仓库的[实验 2](../experiments/02-mcp-injection/README.md) 和[场景 01](../scenarios/01-oss-intel-agent/README.md) 都看到同一个风险：只读权限的 agent 照样能读出敏感表，挡住它的只有提示词和权限设计。
 
@@ -254,6 +254,44 @@ flowchart LR
   A -->|通过| R[人工审核后再迁移生产]
   A -->|失败| D[直接丢弃分支]
 ```
+
+#### 什么是 copy-on-write（写时复制）
+
+**写时复制（copy-on-write，CoW）** 是一种存储策略：创建分支时不复制任何数据。新分支和父库共享同一批数据页，哪一边改了某一页，才为这一边单独写出一份新的页，其余没改的页继续共享。
+
+放到数据库分支里，大致是这样：
+
+- **建分支**：只记下一个起点，比如父库在某个时间点或某个 WAL 位置的状态，再加一张"这个分支的页指向哪里"的映射表。所以 10 GB 和 10 TB 的库建分支一样快，通常是秒级。
+- **读**：分支自己没改过的页，直接读父库的那一份。
+- **写**：第一次改某页时，给分支写一份新版本，以后这一页就读分支自己的版本。父库看不到这个改动；反过来，父库之后的写入，分支也看不到。
+- **成本**：存储费用只跟分支改过的数据量有关，不跟库的总大小有关。
+
+```mermaid
+flowchart TB
+  subgraph 共享数据页
+    P1[页 1] 
+    P2[页 2]
+    P3[页 3]
+  end
+  Parent[父库] --> P1 & P2 & P3
+  Branch[分支] --> P1 & P3
+  Branch --> P2b["页 2'（分支第一次改写时才写出）"]
+```
+
+具体产品：
+
+- **Neon**：存储层按 WAL 保存历史，一个分支就是指向父时间线某个 LSN 的指针，之后分支的写入记在自己的时间线上（[Neon branching 文档](https://neon.com/docs/introduction/branching)）。细节见 [04a · Neon](04a-neon.md)。
+- **Aurora**：官方文档说明 fast clone 在存储层使用 copy-on-write 协议（[Aurora 克隆文档](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Clone.html)）；新的 database branching 同样是共享父集群数据页的 copy-on-write 分支（[What's New：branching](https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/)）。
+- **Supabase**：分支不是 CoW，默认不带数据，按 migration 重建 schema（见第 2 节 C2）。
+
+**为什么这对 agent 重要**：CoW 让每个 agent 任务都能拿到一份完整、真实、和生产隔离的数据副本，而且又快又便宜。agent 可以放心试 DDL、迁移、批量更新，出错了直接删掉分支，不会影响父库。没有 CoW，每次都要全量复制数据，以 agent 那种频繁、短命的用法是负担不起的。
+
+**要注意的几点**：
+
+- 分支写得越多，私有页越多，存储费用也随之上涨。一个大批量改写的分支，最后可能接近一份全量副本。
+- 分支的计算节点是新起的，缓存是空的，第一批查询会比较慢。
+- CoW 只覆盖数据库内部的数据。agent 在分支里触发的外部副作用不会被隔离，比如 webhook、写 S3、发邮件。
+- 分支里是生产数据的完整副本，包括 PII（个人敏感信息）。给 agent 用之前，应该先做脱敏，或者限制它的权限。Aurora 分支会继承父集群的动态数据脱敏策略，其他产品要自己处理。
 
 Aurora 分支的现状（预览）：Aurora PostgreSQL 17 及以上，Ohio、Frankfurt、Mumbai 三个区域，可以通过控制台、CLI、SDK 和 AWS MCP Server 创建和管理，每个分支有自己的 serverless 计算和读写端点（[What's New：branching](https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/)，[AWS Builder Center 介绍](https://builder.aws.com/content/3MISi36HkFzQjTRWcLL8kPvDAOf/introducing-database-branching-for-amazon-aurora-postgresql)）。分支的计费方式和单集群分支数上限，本文未查证。
 
