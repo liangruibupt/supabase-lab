@@ -1,0 +1,57 @@
+{
+  "iterations": 100,
+  "visible_top1": {
+    "same_conn": 0,
+    "other_conn": 0
+  },
+  "read_errors": 200,
+  "read_error_samples": [
+    {
+      "conn": "same_conn",
+      "error": "OperationalError(1105, 'other error for mpp stream: Code: 49, e.displayText() = DB::Exception: read_block failed in columnar, e.what() = DB::Exception,')"
+    },
+    {
+      "conn": "other_conn",
+      "error": "OperationalError(1105, 'other error for mpp stream: Code: 49, e.displayText() = DB::Exception: read_block failed in columnar, e.what() = DB::Exception,')"
+    },
+    {
+      "conn": "same_conn",
+      "error": "OperationalError(1105, 'other error for mpp stream: Code: 49, e.displayText() = DB::Exception: read_block failed in columnar, e.what() = DB::Exception,')"
+    },
+    {
+      "conn": "other_conn",
+      "error": "OperationalError(1105, 'other error for mpp stream: Code: 49, e.displayText() = DB::Exception: read_block failed in columnar, e.what() = DB::Exception,')"
+    },
+    {
+      "conn": "same_conn",
+      "error": "OperationalError(1105, 'other error for mpp stream: Code: 49, e.displayText() = DB::Exception: read_block failed in columnar, e.what() = DB::Exception,')"
+    }
+  ],
+  "latency_ms": {
+    "insert": {
+      "n": 100,
+      "p50": 11.0,
+      "p95": 23.0,
+      "p99": 27.5,
+      "min": 8.9,
+      "max": 29.1,
+      "mean": 12.6
+    },
+    "read_same_conn": {
+      "n": 0
+    },
+    "read_other_conn": {
+      "n": 0
+    },
+    "write_to_visible_other": {
+      "n": 0
+    }
+  },
+  "explain": [
+    "TopN_11 | 1.00 | root |  | Column#9, offset:?, count:?",
+    "└─TableReader_25 | 1.00 | root |  | MppVersion: 2, data:ExchangeSender_24",
+    "  └─ExchangeSender_24 | 1.00 | mpp[tiflash] |  | ExchangeType: PassThrough",
+    "    └─TopN_23 | 1.00 | mpp[tiflash] |  | Column#9, offset:?, count:?",
+    "      └─TableFullScan_21 | 1.00 | mpp[tiflash] | table:memory, index:idx_mem_emb(embedding) | keep order:false, annIndex:COSINE(embedding..[-0.016,0.053,0.018,-0.047,-0.035,(1019 more)...], limit:1)->Column#9"
+  ]
+}

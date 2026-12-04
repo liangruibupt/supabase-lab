@@ -1,0 +1,46 @@
+{
+  "show_create": "CREATE TABLE `mem_probe` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `session_id` varchar(64) NOT NULL,\n  `content` text NOT NULL,\n  `embedding` vector(1024) NOT NULL,\n  `created_at` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),\n  PRIMARY KEY (`id`) /*T![clustered_index] CLUSTERED */,\n  VECTOR INDEX `idx_mem_emb`((VEC_COSINE_DISTANCE(`embedding`)))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+  "replica_s": 30.2,
+  "before_new_writes": [
+    {
+      "ok": true,
+      "top1": 1,
+      "ms": 182.6
+    },
+    {
+      "ok": true,
+      "top1": 1,
+      "ms": 567.4
+    },
+    {
+      "ok": true,
+      "top1": 1,
+      "ms": 64.7
+    }
+  ],
+  "after_1_insert": [
+    {
+      "ok": true,
+      "top1": 2001,
+      "ms": 107.7
+    },
+    {
+      "ok": true,
+      "top1": 2001,
+      "ms": 57.4
+    },
+    {
+      "ok": true,
+      "top1": 2001,
+      "ms": 50.0
+    }
+  ],
+  "recovery_trace": [
+    {
+      "ok": true,
+      "top1": 2001,
+      "ms": 66.3,
+      "t_s": 30
+    }
+  ]
+}

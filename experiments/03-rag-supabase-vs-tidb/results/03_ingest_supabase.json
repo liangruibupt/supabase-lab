@@ -1,0 +1,43 @@
+{
+  "insert": {
+    "rows": 10000,
+    "batch": 200,
+    "seconds": 3.54,
+    "rows_per_s": 2822.3
+  },
+  "copy": {
+    "rows": 10000,
+    "seconds": 4.7,
+    "rows_per_s": 2125.5
+  },
+  "settings": {
+    "maintenance_work_mem": "32768kB",
+    "max_parallel_maintenance_workers": "1"
+  },
+  "index_build_s": {
+    "hnsw": {
+      "seconds": 24.7,
+      "notices": [
+        "hnsw graph no longer fits into maintenance_work_mem after 6966 tuples"
+      ]
+    },
+    "trgm_gin": {
+      "seconds": 14.58,
+      "notices": []
+    },
+    "pgroonga": {
+      "seconds": 6.39,
+      "notices": []
+    }
+  },
+  "sizes": {
+    "docs": "11 MB",
+    "memory_pkey": "8192 bytes",
+    "memory": "0 bytes",
+    "docs_pkey": "240 kB",
+    "docs_emb_hnsw": "78 MB",
+    "docs_body_trgm": "73 MB",
+    "docs_body_pgroonga": "0 bytes"
+  },
+  "table_total_size": "218 MB"
+}

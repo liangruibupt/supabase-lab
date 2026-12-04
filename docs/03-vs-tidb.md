@@ -156,12 +156,14 @@ Supabase 正在做 **Multigres**（类似 Vitess 的 Postgres 方案）。托管
 
 注意：TiDB Cloud 的[功能对照表](https://docs.pingcap.com/tidbcloud/features/)只在 Starter 一列标注"向量存储和检索"可用（Public Preview），与向量检索文档里"Starter、Essential、Dedicated 都可用"的说法不一致。选型前请在目标档位上实测。PG 兼容模式下另有 pgvector 兼容的实现，只支持 HNSW（[PG Vector Search](https://docs.pingcap.com/tidbcloud/pg-vector-search/)）。
 
+**实测（实验 3）**：TiDB Cloud Starter（us-east-1，v8.5.3-serverless，MySQL 模式）上向量检索可用：`VECTOR(1024)` + HNSW 索引，先建 TiFlash 副本（约 30 s 可用），`ADD VECTOR INDEX` 对 1 万行 DDL 23.8 s 返回且已全部建好。同一份 1 万条中文段落、同样的 embedding，ANN recall@10 TiDB 0.970、Supabase pgvector（`ef_search=40`）0.964 / （`ef_search=100`）0.990；同区域 p50 TiDB 12.3 ms、Supabase 3.7–4.9 ms。另外在该集群上重现了一个阻断问题：带向量索引的表执行 `DELETE` 后，走 TiFlash 向量索引的查询持续报 `read_block failed in columnar`，10 分钟内不恢复。见 [实验 3](../experiments/03-rag-supabase-vs-tidb/README.md)。
+
 TiDB 向量的优势在于向量和业务数据可以在同一个分布式库里横向扩展，并能直接和 TiFlash 分析查询组合；pgvector 的优势是成熟、生态大，单机内的 RAG 足够用。官方给出的参考数据是：768 维、500 MiB 的向量数据建索引最多可能需要约 20 分钟（[TiDB Vector Search Index](https://docs.pingcap.com/tidb/stable/vector-search-index/)）。
 
 ### 8. 全文检索
 
-- **Supabase：** 标准 Postgres 全文检索（`tsvector`、`tsquery`、GIN 索引、`ts_rank`），中文分词需要额外扩展（[Full Text Search](https://supabase.com/docs/guides/database/full-text-search)）。Supabase 是否预装 zhparser/pg_jieba 类中文分词扩展，**未查证**。
-- **TiDB（MySQL 模式）：** `FULLTEXT INDEX ... WITH PARSER STANDARD|MULTILINGUAL`，`MULTILINGUAL` 解析器支持中日韩混排，用 `FTS_MATCH_WORD()` 查询并按 BM25 排序。限制是：Public Preview，只在 Starter 和 Essential 的部分 AWS 区域可用；Self-Managed 和 Dedicated 只解析语法、不能使用索引；不支持短语精确匹配和前缀搜索；多词查询是 OR 语义（[Full-Text Search with SQL](https://docs.pingcap.com/ai/vector-search-full-text-search-sql/)、[MySQL Compatibility](https://docs.pingcap.com/tidb/stable/mysql-compatibility/)）。
+- **Supabase：** 标准 Postgres 全文检索（`tsvector`、`tsquery`、GIN 索引、`ts_rank`），中文分词需要额外扩展（[Full Text Search](https://supabase.com/docs/guides/database/full-text-search)）。**实测（实验 3）**：平台扩展列表里没有 zhparser / pg_jieba，有 PGroonga 3.2.5、pg_trgm、rum。默认 `tsvector`（`simple`）不能切中文，200 条中文查询 195 条 0 命中；PGroonga 可用，最好的组合（客户端 jieba 分词 + `scorer_tf_idf`）recall@10 0.558。见 [实验 3](../experiments/03-rag-supabase-vs-tidb/README.md)。
+- **TiDB（MySQL 模式）：** `FULLTEXT INDEX ... WITH PARSER STANDARD|MULTILINGUAL`，`MULTILINGUAL` 解析器支持中日韩混排，用 `FTS_MATCH_WORD()` 查询并按 BM25 排序。限制是：Public Preview，只在 Starter 和 Essential 的部分 AWS 区域可用；Self-Managed 和 Dedicated 只解析语法、不能使用索引；不支持短语精确匹配和前缀搜索；多词查询是 OR 语义（[Full-Text Search with SQL](https://docs.pingcap.com/ai/vector-search-full-text-search-sql/)、[MySQL Compatibility](https://docs.pingcap.com/tidb/stable/mysql-compatibility/)）。**实测（实验 3）**：us-east-1 的 Starter 上可用，MULTILINGUAL 解析器直接处理整句中文，同一数据集 recall@10 0.789、MRR@10 0.899，p50 11.2 ms，明显好于 Supabase 上的 PGroonga；向量 + 全文 RRF 混合 recall@10 0.885，比纯向量高约 3 个点。见 [实验 3](../experiments/03-rag-supabase-vs-tidb/README.md)。
 - **TiDB（PG 模式）：** 提供 PG 兼容的 `tsvector`/`tsquery` 和 GIN，并内置 zhparser 兼容的中文分词（[PG Full-Text Search](https://docs.pingcap.com/tidbcloud/pg-full-text-search/)）。
 
 两边都能做"全文 + 向量"的混合检索（[TiDB Hybrid Search](https://docs.pingcap.com/ai/vector-search-hybrid-search/)）。
@@ -198,7 +200,7 @@ Supabase 的分支是"整套后端 + Git 工作流"；TiDB 的分支是"带真�
 
 ### 11. Serverless、缩到零与冷启动
 
-- **TiDB Cloud Starter：** 计算空闲时缩到零，只按 RU 和存储付费，可设置月度消费上限。免费实例用完额度会拒绝新连接，已有连接被限流；付费实例只在达到消费上限时被限流（[Starter Pricing](https://www.pingcap.com/tidb-cloud-starter-pricing-details/)）。官方没有公布从零恢复的冷启动时延，本文**未查证**具体数值。PingCAP 的 Kimi 案例称其需求是"空闲时近乎零成本且不会变冷"（[Kimi 案例](https://www.pingcap.com/case-study/kimi-2-6-agent-hosting-platform-tidb-cloud/)，厂商自述）。
+- **TiDB Cloud Starter：** 计算空闲时缩到零，只按 RU 和存储付费，可设置月度消费上限。免费实例用完额度会拒绝新连接，已有连接被限流；付费实例只在达到消费上限时被限流（[Starter Pricing](https://www.pingcap.com/tidb-cloud-starter-pricing-details/)）。官方没有公布从零恢复的冷启动时延。**实测（实验 3）**：同区域（us-east-1）客户端，空闲 5 分钟后新连接与热连接无明显差别；空闲 15 分钟后新连接 656–943 ms（热连接 58–71 ms），连上后 `SELECT 1` 即为 3 ms，首个向量查询约 60 ms（随后 10–11 ms）。每档 2 个样本，见 [实验 3](../experiments/03-rag-supabase-vs-tidb/README.md)。PingCAP 的 Kimi 案例称其需求是"空闲时近乎零成本且不会变冷"（[Kimi 案例](https://www.pingcap.com/case-study/kimi-2-6-agent-hosting-platform-tidb-cloud/)，厂商自述）。
 - **TiDB Cloud Essential / Premium：** 在设定的 RCU 范围内自动伸缩，但 Essential 有最低 RCU 计费，不会缩到零。
 - **Supabase：** 没有缩到零。付费项目的算力实例按小时计费、永不暂停；Free 项目闲置 1 周会被暂停，需要手动恢复（[Pricing](https://supabase.com/pricing)）。
 

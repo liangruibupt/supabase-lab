@@ -1,0 +1,29 @@
+{
+  "source": "https://huggingface.co/datasets/mteb/T2Retrieval",
+  "license": "apache-2.0 (dataset card); upstream T2Ranking",
+  "seed": 42,
+  "n_docs": 10000,
+  "n_queries": 200,
+  "n_relevant_docs": 867,
+  "duplicates_removed": 0,
+  "max_chars": 1000,
+  "doc_chars": {
+    "min": 2,
+    "p50": 473,
+    "max": 1000,
+    "total": 5412146
+  },
+  "relevant_per_query": {
+    "min": 1,
+    "mean": 4.33,
+    "max": 10
+  },
+  "relevance_scale": "binary (mteb qrels: all rows score=1)",
+  "query_examples": [
+    "青海省三支一扶期满后会转编嘛",
+    "主管用人为什么不能太多",
+    "我想发张图有些地方不让人家看见咋弄",
+    "换了前嘴一套的事故车可以买吗",
+    "人的肉中深,是怎么回事"
+  ]
+}

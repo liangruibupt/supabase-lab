@@ -1,0 +1,20 @@
+{
+  "model": "amazon.titan-embed-text-v2:0",
+  "dimensions": 1024,
+  "normalize": true,
+  "n_docs": 10000,
+  "n_queries": 200,
+  "tokens": {
+    "docs": 6248791,
+    "queries": 3195,
+    "total": 6251986
+  },
+  "est_cost_usd": 0.125,
+  "price_per_1k_tokens_usd": 2e-05,
+  "wall_s": 93.8,
+  "concurrency": 12,
+  "norm_check": [
+    1.0,
+    1.0
+  ]
+}
