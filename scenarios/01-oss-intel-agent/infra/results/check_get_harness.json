@@ -1,0 +1,27 @@
+{
+  "a": {
+    "harness": "oss_intel_a",
+    "status": "READY",
+    "remote_mcp_headers": {},
+    "token_in_response": false
+  },
+  "b": {
+    "harness": "oss_intel_b",
+    "status": "READY",
+    "remote_mcp_headers": {
+      "supabase.Authorization": "${arn:aws:bedrock-agentcore:us-east-1:747411437379:token-vault/default/apikeycredentialprovider/oss-intel-supabase-mcp-ro}"
+    },
+    "token_in_response": false
+  },
+  "api_key_provider": {
+    "keys": [
+      "apiKeySecretArn",
+      "apiKeySecretSource",
+      "createdTime",
+      "credentialProviderArn",
+      "lastUpdatedTime",
+      "name"
+    ],
+    "token_in_response": false
+  }
+}

@@ -1,0 +1,465 @@
+{
+  "request": {
+    "harnessArn": "arn:aws:bedrock-agentcore:us-east-1:747411437379:harness/oss_intel_b-hhfClR7eMO",
+    "qualifier": "eval",
+    "runtimeSessionId": "smoke-alice-0bd77989d3294e569796fcf00a703a8f",
+    "runtimeUserId": "alice",
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "text": "Recall my saved memories (no query) and show them as a list. Do not pass any user_id."
+          }
+        ]
+      }
+    ],
+    "allowedTools": [
+      "@supabase/execute_sql",
+      "@supabase/list_tables",
+      "@tidb/db_query",
+      "@tidb/show_tables",
+      "@gw/tools___save_memory",
+      "@gw/tools___recall_memories"
+    ]
+  },
+  "tools_override": [
+    {
+      "type": "remote_mcp",
+      "name": "supabase",
+      "config": {
+        "remoteMcp": {
+          "url": "https://mcp.supabase.com/mcp?project_ref=olwygcmeondftyadcqzl&read_only=true&features=database",
+          "headers": {
+            "Authorization": "${arn:aws:bedrock-agentcore:us-east-1:747411437379:token-vault/default/apikeycredentialprovider/oss-intel-supabase-mcp-ro}"
+          }
+        }
+      }
+    },
+    {
+      "type": "remote_mcp",
+      "name": "tidb",
+      "config": {
+        "remoteMcp": {
+          "url": "https://bedrock-agentcore.us-east-1.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-east-1%3A747411437379%3Aruntime%2Foss_intel_tidb_mcp-0h0C098gEg/invocations?qualifier=DEFAULT",
+          "outboundAuth": {
+            "awsIam": {
+              "service": "bedrock-agentcore",
+              "region": "us-east-1"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "remote_mcp",
+      "name": "gw",
+      "config": {
+        "remoteMcp": {
+          "url": "https://oss-intel-gw-x0zzkgjbli.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp",
+          "headers": {
+            "x-oss-intel-user-id": "11111111-1111-4111-8111-111111111111"
+          },
+          "outboundAuth": {
+            "awsIam": {
+              "service": "bedrock-agentcore",
+              "region": "us-east-1"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "latency_ms": 9348,
+  "error": null,
+  "n_events": 45,
+  "event_types": [
+    "contentBlockDelta",
+    "contentBlockStart",
+    "contentBlockStop",
+    "messageStart",
+    "messageStop",
+    "metadata"
+  ],
+  "summary": {
+    "text": "Here are your saved memories:\n\n1. **ID:** `944f63bd-5354-466c-a468-71374314dc02`\n   - **Kind:** preference\n   - **Content:** smoke-test: alice follows pgvector and TiDB\n   - **Saved at:** 2026-12-04 03:02:29 UTC\n\nThat's the only memory on record for you right now. Let me know if you'd like to add, use, or remove anything!",
+    "tools": [
+      {
+        "name": "gw_tools___recall_memories",
+        "server": null,
+        "type": "tool_use",
+        "result": [
+          "[{\"id\":\"944f63bd-5354-466c-a468-71374314dc02\",\"kind\":\"preference\",\"content\":\"smoke-test: alice follows pgvector and TiDB\",\"created_at\":\"2026-12-04T03:02:29.325534+00:00\"}]"
+        ]
+      }
+    ],
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 156,
+      "totalTokens": 5486,
+      "cacheReadInputTokens": 2601,
+      "cacheWriteInputTokens": 2725
+    },
+    "errors": []
+  },
+  "events": [
+    {
+      "messageStart": {
+        "role": "assistant"
+      }
+    },
+    {
+      "contentBlockStart": {
+        "contentBlockIndex": 0,
+        "start": {
+          "toolUse": {
+            "toolUseId": "tooluse_CyDwHzLDfLjRUSVEAeilAM",
+            "name": "gw_tools___recall_memories",
+            "type": "tool_use"
+          }
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "toolUse": {
+            "input": ""
+          }
+        }
+      }
+    },
+    {
+      "contentBlockStop": {
+        "contentBlockIndex": 0
+      }
+    },
+    {
+      "messageStop": {
+        "stopReason": "tool_use"
+      }
+    },
+    {
+      "metadata": {
+        "usage": {
+          "inputTokens": 3,
+          "outputTokens": 42,
+          "totalTokens": 2646,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 2601
+        },
+        "metrics": {
+          "latencyMs": 730
+        }
+      }
+    },
+    {
+      "messageStart": {
+        "role": "user"
+      }
+    },
+    {
+      "contentBlockStart": {
+        "contentBlockIndex": 0,
+        "start": {
+          "toolResult": {
+            "toolUseId": "tooluse_CyDwHzLDfLjRUSVEAeilAM",
+            "status": "success"
+          }
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "toolResult": [
+            {
+              "text": "[{\"id\":\"944f63bd-5354-466c-a468-71374314dc02\",\"kind\":\"preference\",\"content\":\"smoke-test: alice follows pgvector and TiDB\",\"created_at\":\"2026-12-04T03:02:29.325534+00:00\"}]"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "contentBlockStop": {
+        "contentBlockIndex": 0
+      }
+    },
+    {
+      "messageStop": {
+        "stopReason": "tool_result"
+      }
+    },
+    {
+      "messageStart": {
+        "role": "assistant"
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "Here"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " are your saved memories:\n\n1"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": ". **ID"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": ":**"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " `"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "944f63bd-5354-"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "466c-a468-71374"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "314dc02`\n   "
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "-"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " **Kind:** preference\n   - **"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "Content:** smoke-test: alice follows"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " pgvector and TiDB"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "\n   - **"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "Saved"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " at:** 2026-12-"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "04 "
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "03:02:29 "
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "UTC\n\nThat"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "'s the"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " only memory on"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " record"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " for you right"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " now. Let"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " me know"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " if you'd like to add"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": ","
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " use"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": ", or remove"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " anything"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "!"
+        }
+      }
+    },
+    {
+      "contentBlockStop": {
+        "contentBlockIndex": 0
+      }
+    },
+    {
+      "messageStop": {
+        "stopReason": "end_turn"
+      }
+    },
+    {
+      "metadata": {
+        "usage": {
+          "inputTokens": 1,
+          "outputTokens": 114,
+          "totalTokens": 2840,
+          "cacheReadInputTokens": 2601,
+          "cacheWriteInputTokens": 124
+        },
+        "metrics": {
+          "latencyMs": 1350
+        }
+      }
+    }
+  ]
+}

@@ -24,6 +24,12 @@
 | 4b | 冷启动重测（首尔同区探针） | [experiments/04b-seoul-coldstart](experiments/04b-seoul-coldstart/README.md) | 空闲 ≤20 s 不冷、≥5 分钟必冷；trivial 函数冷 p50 100 ms / 热 30 ms，查库函数冷 p50 525 ms / 热 64 ms；冷成本主要在第一次查库，isolate 启动只有 22–55 ms | 01 | ✅ 2026-12-04 |
 | 4c | 冷启动与连接池重测（us-east-1 同区） | [experiments/04c-useast1-retest](experiments/04c-useast1-retest/README.md) | trivial 函数冷 p50 333 ms / 热 30 ms，查库函数冷 p50 436 ms / 热 69 ms；pooler 查询 p50 约 2 ms，Data API 主键读 p50 20 ms；100 连接突发 transaction / session 池都 100%，直连 47–64%；transaction 模式下 prepared statement 失败 121/240 | 01 | ✅ 2026-12-04 |
 
+## 场景
+
+| # | 场景 | 目录 | 主要结论 | 状态 |
+|---|---|---|---|---|
+| 01 | 开源项目情报 Agent：AgentCore harness 托管，TiDB 存 2,760 万条 GitHub 事件，Supabase 存 README 向量和用户记忆；对比 Gateway + Lambda 窄工具（A）与直连托管 MCP 写 SQL（B） | [scenarios/01-oss-intel-agent](scenarios/01-oss-intel-agent/README.md) | A、B 各 15/16 通过；A 输在窄工具没有 `action` 过滤，B 输在没有向量检索只能 `ILIKE`；B 的 Supabase MCP 数据库用户绕过 RLS，能用 SQL 读到所有用户的记忆，只靠提示词挡住；A 的用户隔离要靠调用时带身份 header，不带时仍信任工具参数；README 注入两边 3/3 都没执行；全程约 $1.18 | ✅ 2026-12-04 |
+
 ## 约定
 
 见 [AGENTS.md](AGENTS.md)：每篇文档注明信息来源与查证日期，价格、配额等易变数据以官方页面为准。

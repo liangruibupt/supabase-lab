@@ -1,0 +1,6 @@
+boto3==1.44.18
+botocore==1.44.18
+psycopg[binary]==3.3.9
+PyMySQL==1.2.4
+requests==2.34.2
+pytest==9.2.0
