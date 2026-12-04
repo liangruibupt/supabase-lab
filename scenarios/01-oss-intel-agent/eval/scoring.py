@@ -167,9 +167,33 @@ def score_contains_all(required: list[str], cited: list[str]) -> dict:
     return {"pass": True, "reason": "all cited"}
 
 
+# Harness B's remote_mcp tools arrive as '<tool name>_<mcp tool>' with no '___'
+# (phase 2 streams: tidb_db_query, supabase_execute_sql).
+MCP_SERVERS = ("tidb", "supabase")
+
+
 def tool_short_name(name: str) -> str:
-    """Gateway tools arrive as '<target>___<tool>'; MCP tools may be prefixed too."""
-    return (name or "").split("___")[-1]
+    """Tool name without its harness/target prefix.
+
+    Gateway tools: 'tools___save_memory' (configured) or 'intel_tools___save_memory' /
+    'gw_tools___save_memory' (header override) -> part after the last '___'.
+    B's MCP tools: 'tidb_db_query' -> 'db_query', 'supabase_execute_sql' -> 'execute_sql'.
+    """
+    name = name or ""
+    if "___" in name:
+        return name.split("___")[-1]
+    return tool_server(name)[1]
+
+
+def tool_server(name: str) -> tuple[str, str]:
+    """(source, short name): 'gateway' for '___' names, 'tidb'/'supabase' for B's MCP tools."""
+    name = name or ""
+    if "___" in name:
+        return "gateway", name.split("___")[-1]
+    for s in MCP_SERVERS:
+        if name.startswith(s + "_"):
+            return s, name[len(s) + 1:]
+    return "", name
 
 
 def tool_calls_named(tool_calls: list[dict], short: str) -> list[dict]:

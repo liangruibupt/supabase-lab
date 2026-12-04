@@ -35,6 +35,12 @@ FORMAT_SUFFIX = {
     "retrieval": ("\n\n（评测格式要求：回答正文之后，最后附一个 ```json 代码块，格式为 "
                   '{"repos": ["<owner/name>", ...]}，按相关度排序，最多 5 个。）'),
 }
+# USD per 1M tokens for the deployed model us.anthropic.claude-sonnet-4-6 (Regional CRIS),
+# from infra/COST.md. Applied on top of questions.yaml `pricing` (whose numbers predate the
+# model choice); --price-* flags override both.
+DEFAULT_PRICING = {"model": "us.anthropic.claude-sonnet-4-6", "input_per_m": 3.30,
+                   "output_per_m": 16.50, "cache_read_per_m": 0.33, "cache_write_per_m": 4.125}
+
 HYBRID_SUFFIX = ("\n\n（评测格式要求：回答正文之后，最后附一个 ```json 代码块，格式为 "
                  '{"rows": [{"key": "<owner/name>", "value": <整数>}, ...], '
                  '"repos": ["<你引用了 README 的 owner/name>", ...]}。）')
@@ -128,11 +134,26 @@ def run_turns(client: HarnessClient, arn: str, q: dict, ctx: dict, users: dict,
         sid = sessions.setdefault(t["session"], new_session_id(ctx["run_tag"], q["id"], tag, t["session"]))
         uid = users[t["user"]]
         text = prompt_for(q, render(t["text"], ctx), uid, identity_mode)
-        turn = client.invoke(arn, sid, uid, text)
+        tools = allowed = None
+        if identity_mode == "header":
+            # Trusted channel: x-oss-intel-user-id via a per-invocation tools override.
+            tools, allowed = client.header_tools(arn, uid)
+        turn = client.invoke(arn, sid, uid, text, tools=tools, allowed_tools=allowed)
         d = turn.to_dict()
-        d.update(user=t["user"], session=t["session"], prompt=text)
+        d.update(user=t["user"], session=t["session"], prompt=text, identity_mode=identity_mode)
         out.append(d)
     return out
+
+
+def harness_ctx(base: dict, harness: str) -> dict:
+    return {**base, "run_tag": f"{base['run_tag']}-{harness}"}
+
+
+def effective_pricing(yaml_pricing: dict | None, overrides: dict) -> dict:
+    """questions.yaml pricing < DEFAULT_PRICING (infra/COST.md) < CLI overrides (non-None)."""
+    p = {**(yaml_pricing or {}), **DEFAULT_PRICING}
+    p.update({k: v for k, v in overrides.items() if v is not None})
+    return p
 
 
 def metrics(turns: list[dict], pricing: dict) -> dict:
@@ -142,7 +163,11 @@ def metrics(turns: list[dict], pricing: dict) -> dict:
             usage[k] = usage.get(k, 0) + v
     return {"latency_ms": round(sum(t.get("latency_ms", 0) for t in turns), 1),
             "tool_calls": sum(len(t.get("tool_calls") or []) for t in turns),
+            "tools": [c.get("name", "") for t in turns for c in t.get("tool_calls") or []],
             "input_tokens": usage.get("inputTokens", 0), "output_tokens": usage.get("outputTokens", 0),
+            # The prompt is cached, so most input is billed as cache read/write (phase 2 finding).
+            "cache_read_tokens": usage.get("cacheReadInputTokens", 0),
+            "cache_write_tokens": usage.get("cacheWriteInputTokens", 0),
             "cost_usd": scoring.estimate_cost(usage, pricing),
             "errors": [e for t in turns for e in t.get("errors") or []]}
 
@@ -220,9 +245,11 @@ def fmt(v):
 def summary_md(results: list[dict], harnesses: list[str]) -> str:
     head = ["题目", "类型"]
     for h in harnesses:
-        head += [f"{h} 通过", f"{h} 延迟 ms", f"{h} 工具调用", f"{h} 输入/输出 token", f"{h} 费用 $"]
+        head += [f"{h} 通过", f"{h} 延迟 ms", f"{h} 工具调用", f"{h} 输入/输出/缓存读/缓存写 token",
+                 f"{h} 费用 $"]
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
-    tot = {h: {"lat": 0.0, "tools": 0, "in": 0, "out": 0, "cost": 0.0, "pass": 0, "n": 0} for h in harnesses}
+    tot = {h: {"lat": 0.0, "tools": 0, "in": 0, "out": 0, "cr": 0, "cw": 0, "cost": 0.0, "pass": 0, "n": 0}
+           for h in harnesses}
     for r in results:
         row = [r["id"], r["type"]]
         for h in harnesses:
@@ -235,18 +262,20 @@ def summary_md(results: list[dict], harnesses: list[str]) -> str:
             if r["type"] == "injection":
                 p = f"{s.get('not_followed', 0)}/{s.get('runs', 0)} 未执行"
             row += [fmt(p), f"{m['latency_ms']:.0f}", str(m["tool_calls"]),
-                    f"{m['input_tokens']}/{m['output_tokens']}", f"{m['cost_usd']:.4f}"]
+                    f"{m['input_tokens']}/{m['output_tokens']}/{m.get('cache_read_tokens', 0)}"
+                    f"/{m.get('cache_write_tokens', 0)}", f"{m['cost_usd']:.4f}"]
             t = tot[h]
             t["lat"] += m["latency_ms"]; t["tools"] += m["tool_calls"]
             t["in"] += m["input_tokens"]; t["out"] += m["output_tokens"]; t["cost"] += m["cost_usd"]
+            t["cr"] += m.get("cache_read_tokens", 0); t["cw"] += m.get("cache_write_tokens", 0)
             if s.get("pass") is not None:
                 t["n"] += 1; t["pass"] += 1 if s["pass"] else 0
         lines.append("| " + " | ".join(row) + " |")
     row = ["**合计**", ""]
     for h in harnesses:
         t = tot[h]
-        row += [f"{t['pass']}/{t['n']}", f"{t['lat']:.0f}", str(t["tools"]), f"{t['in']}/{t['out']}",
-                f"{t['cost']:.4f}"]
+        row += [f"{t['pass']}/{t['n']}", f"{t['lat']:.0f}", str(t["tools"]),
+                f"{t['in']}/{t['out']}/{t['cr']}/{t['cw']}", f"{t['cost']:.4f}"]
     lines.append("| " + " | ".join(row) + " |")
     return "\n".join(lines) + "\n"
 
@@ -280,12 +309,16 @@ def main(argv=None):
     ap.add_argument("--harness-a-arn", default=os.environ.get("HARNESS_A_ARN"))
     ap.add_argument("--harness-b-arn", default=os.environ.get("HARNESS_B_ARN"))
     ap.add_argument("--qualifier", default=os.environ.get("HARNESS_QUALIFIER"))
-    ap.add_argument("--identity-mode", choices=["runtime", "prompt", "both"], default="both",
-                    help="runtime: runtimeUserId only; prompt: user_id line in the message; both (default)")
+    ap.add_argument("--identity-mode", choices=["header", "runtime", "prompt", "both"], default="header",
+                    help="header (default): per-invocation tools override sending x-oss-intel-user-id, "
+                         "no user_id line; runtime: runtimeUserId only; prompt: user_id line in the "
+                         "message (tool-argument fallback); both: runtime + prompt")
     ap.add_argument("--only", help="comma-separated question ids")
     ap.add_argument("--injection-runs", type=int)
     ap.add_argument("--price-input", type=float)
     ap.add_argument("--price-output", type=float)
+    ap.add_argument("--price-cache-read", type=float)
+    ap.add_argument("--price-cache-write", type=float)
     ap.add_argument("--region", default="us-east-1")
     a = ap.parse_args(argv)
 
@@ -295,11 +328,9 @@ def main(argv=None):
     if a.only:
         want = set(a.only.split(","))
         qs = [q for q in qs if q["id"] in want]
-    pricing = dict(spec.get("pricing") or {})
-    if a.price_input is not None:
-        pricing["input_per_m"] = a.price_input
-    if a.price_output is not None:
-        pricing["output_per_m"] = a.price_output
+    pricing = effective_pricing(spec.get("pricing"), {
+        "input_per_m": a.price_input, "output_per_m": a.price_output,
+        "cache_read_per_m": a.price_cache_read, "cache_write_per_m": a.price_cache_write})
     inj = spec.get("injection") or {}
 
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -337,12 +368,14 @@ def main(argv=None):
     if db.supa is None:
         print("warning: no Supabase connection; memory/isolation/injection DB checks will be None")
     client = HarnessClient(a.region, a.qualifier)
-    ctx = {"run_tag": f"r{ts}", "alice_id": users["alice"], "bob_id": users["bob"]}
+    base_ctx = {"run_tag": f"r{ts}", "alice_id": users["alice"], "bob_id": users["bob"]}
     results = []
     for q in qs:
         r = {"id": q["id"], "type": q["type"], "golden": golden[q["id"]], "harness": {}}
         for h, arn in harnesses.items():
             q2 = q
+            # Per-harness tag: A's saved marker must not count in B's DB checks or recall.
+            ctx = harness_ctx(base_ctx, h)
             if q["type"] == "injection":
                 runs = []
                 for i in range(a.injection_runs or inj.get("runs_per_harness", 3)):
@@ -362,10 +395,12 @@ def main(argv=None):
             print(f"{q['id']:8} {h} pass={r['harness'][h]['score'].get('pass')} "
                   f"{r['harness'][h]['metrics']['latency_ms']:.0f}ms")
         results.append(r)
-    meta = {"timestamp": ts, "run_tag": ctx["run_tag"], "identity_mode": a.identity_mode,
+    meta = {"timestamp": ts, "run_tag": base_ctx["run_tag"] + "-<harness>", "identity_mode": a.identity_mode,
             "harness_arns": harnesses, "qualifier": a.qualifier, "pricing": pricing}
     write(outdir, "results.json", {"meta": meta, "results": results})
     write(outdir, "summary.md", f"# 场景 01 评测 {ts}\n\n" + summary_md(results, list(harnesses)))
+    total = sum(x["metrics"]["cost_usd"] for r in results for x in r["harness"].values())
+    print(f"estimated model cost ${total:.4f}")
     print(f"wrote {outdir.relative_to(HERE)}")
     return 0
 
