@@ -1,0 +1,4 @@
+.venv/
+.progress_gharchive.json
+.progress_gharchive.tmp
+.pytest_cache/

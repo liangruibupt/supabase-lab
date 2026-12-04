@@ -1,0 +1,78 @@
+"""No-network tests for event filtering/normalisation and README chunking."""
+import sys
+from datetime import datetime
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from transform import chunk_text, hour_files, normalize_event  # noqa: E402
+from load_gharchive import pick_sample  # noqa: E402
+
+
+def ev(**kw):
+    base = {"id": "123", "type": "WatchEvent", "created_at": "2026-11-20T01:02:03Z",
+            "actor": {"login": "Octo"}, "repo": {"id": 9, "name": "PGVector/PGVector"},
+            "payload": {"action": "started"}}
+    base.update(kw)
+    return base
+
+
+def test_keeps_four_types_and_lowercases_repo():
+    row = normalize_event(ev())
+    assert row == (123, "WatchEvent", None, datetime(2026, 11, 20, 1, 2, 3), 9,
+                   "pgvector/pgvector", "Octo")
+
+
+def test_drops_other_types():
+    for t in ("PushEvent", "IssueCommentEvent", "CreateEvent", None):
+        assert normalize_event(ev(type=t)) is None
+
+
+def test_action_only_for_pr_and_issues():
+    assert normalize_event(ev(type="PullRequestEvent", payload={"action": "opened"}))[2] == "opened"
+    assert normalize_event(ev(type="IssuesEvent", payload={"action": "closed"}))[2] == "closed"
+    assert normalize_event(ev(type="ForkEvent", payload={"action": "x"}))[2] is None
+    assert normalize_event(ev(type="IssuesEvent", payload=None))[2] is None
+    assert len(normalize_event(ev(type="IssuesEvent", payload={"action": "a" * 50}))[2]) == 32
+
+
+def test_malformed_events_dropped():
+    assert normalize_event(ev(id="abc")) is None
+    assert normalize_event(ev(created_at="2026-11-20 01:02:03")) is None
+    assert normalize_event(ev(repo={"id": 1, "name": "noslash"})) is None
+    assert normalize_event(ev(actor={})) is None
+    assert normalize_event({"type": "WatchEvent"}) is None
+
+
+def test_hour_files_spec_range():
+    files = hour_files(datetime(2026, 11, 20, 0), datetime(2026, 11, 26, 23))
+    assert len(files) == 168
+    assert files[0] == "2026-11-20-0.json.gz" and files[-1] == "2026-11-26-23.json.gz"
+
+
+def test_pick_sample_spreads_and_keeps_last():
+    files = hour_files(datetime(2026, 11, 20, 0), datetime(2026, 11, 26, 23))
+    s = pick_sample(files, 6)
+    assert len(s) == 6 and s[0] == files[0] and s[-1] == files[-1]
+    assert len({f[:10] for f in s}) >= 5
+
+
+def test_chunk_sizes_and_truncation():
+    text = "\n\n".join(f"para {i} " + "word " * 60 for i in range(200))
+    chunks = chunk_text(text)
+    assert all(0 < len(c) <= 1500 for c in chunks)
+    assert sum(len(c) for c in chunks) <= 20_000
+    assert chunks[0].startswith("para 0")
+
+
+def test_chunk_packs_small_paragraphs_and_splits_long():
+    assert chunk_text("a\n\nb\n\nc") == ["a\n\nb\n\nc"]
+    long = "x" * 4000
+    assert [len(c) for c in chunk_text(long)] == [1500, 1500, 1000]
+    words = ("abc " * 1000).strip()
+    assert all(len(c) <= 1500 and not c.endswith(" ") for c in chunk_text(words))
+
+
+def test_chunk_empty_and_crlf():
+    assert chunk_text("") == [] and chunk_text(None) == []
+    assert chunk_text("a\r\n\r\nb") == ["a\n\nb"]

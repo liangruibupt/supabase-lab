@@ -1,0 +1,237 @@
+repo_name,category,description
+2fastlabs/agent-squad,agent-framework,Flexible and powerful framework for managing multiple AI agents and handling complex conversations
+567-labs/instructor,agent-framework,structured outputs for llms
+agno-agi/agno,agent-framework,The self-managing agent platform
+aws/bedrock-agentcore-sdk-python,agent-framework,"Python SDK for transforming any AI agent into a production-ready application. Framework-agnostic primitives for runtime, memory, authentication, and tools with AWS-managed infrastructure."
+browser-use/browser-use,agent-framework,Browser Use: open source browser agent infrastructure
+camel-ai/camel,agent-framework,🐫 CAMEL: The first and the best multi-agent framework. Finding the Scaling Law of Agents. https://www.camel-ai.org
+crewaiinc/crewai,agent-framework,"Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work together seamlessly, tackling complex tasks."
+deepset-ai/haystack,agent-framework,"Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with explicit control over retrieval, routing, memory, and generation. Built for scalable agents, RAG, multimodal applications, semantic search, and conversational systems."
+flowiseai/flowise,agent-framework,"Build AI Agents, Visually"
+foundationagents/metagpt,agent-framework,"🌟 The Multi-Agent Framework: First AI Software Company, Towards Natural Language Programming"
+google/adk-python,agent-framework,"An open-source, code-first Python toolkit for building, evaluating, and deploying sophisticated AI agents with flexibility and control."
+guidance-ai/guidance,agent-framework,A guidance language for controlling large language models.
+huggingface/smolagents,agent-framework,🤗 smolagents: a barebones library for agents that think in code.
+infiniflow/ragflow,agent-framework,RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.
+langchain-ai/langchain,agent-framework,The agent engineering platform.
+langchain-ai/langgraph,agent-framework,Build resilient agents.
+langflow-ai/langflow,agent-framework,Langflow is a powerful tool for building and deploying AI-powered agents and workflows.
+langgenius/dify,agent-framework,"Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack."
+letta-ai/letta,agent-framework,Platform for stateful agents: AI with advanced memory that can learn and self-improve over time.
+mastra-ai/mastra,agent-framework,Mastra is the modern TypeScript framework for AI-powered applications and agents.
+mem0ai/mem0,agent-framework,The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that persists. Built for production.
+microsoft/autogen,agent-framework,A programming framework for agentic AI
+microsoft/graphrag,agent-framework,A modular graph-based Retrieval-Augmented Generation (RAG) system
+microsoft/promptflow,agent-framework,"Build high-quality LLM apps - from prototyping, testing to production deployment and monitoring."
+microsoft/semantic-kernel,agent-framework,Integrate cutting-edge LLM technology quickly and easily into your apps
+modelcontextprotocol/python-sdk,agent-framework,The official Python SDK for Model Context Protocol servers and clients
+modelcontextprotocol/servers,agent-framework,Model Context Protocol Reference Servers
+modelcontextprotocol/typescript-sdk,agent-framework,The official TypeScript SDK for Model Context Protocol servers and clients
+n8n-io/n8n,agent-framework,"Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations."
+openai/openai-agents-python,agent-framework,"A lightweight, powerful framework for multi-agent workflows"
+openai/swarm,agent-framework,"Educational framework exploring ergonomic, lightweight multi-agent orchestration. Managed by OpenAI Solution team."
+openbmb/chatdev,agent-framework,ChatDev 2.0: Dev All through LLM-powered Multi-Agent Collaboration
+openhands/openhands,agent-framework,🙌 OpenHands: AI-Driven Development
+pydantic/pydantic-ai,agent-framework,"How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end."
+run-llama/llama_index,agent-framework,LlamaIndex is the document processing platform for AI
+significant-gravitas/autogpt,agent-framework,"AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access."
+stanfordnlp/dspy,agent-framework,DSPy: The framework for programming—not prompting—language models
+strands-agents/harness-sdk,agent-framework,"Build an agent harness and control it end-to-end. Open-source SDK for production AI agents in Python & TypeScript - any model, any cloud."
+swe-agent/swe-agent,agent-framework,"SWE-agent takes a GitHub issue and tries to automatically fix it, using your LM of choice. It can also be employed for offensive cybersecurity or competitive coding challenges. [NeurIPS 2024]"
+vercel/ai,agent-framework,"The AI Toolkit for TypeScript. From the creators of Next.js, the AI SDK is a free open-source library for building AI-powered applications and agents"
+yoheinakajima/babyagi,agent-framework,
+airbytehq/airbyte,data-engineering,"Open-source data movement for ELT pipelines and AI agents — from APIs, databases & files to warehouses, lakes, and AI applications. Both self-hosted and Cloud."
+apache/airflow,data-engineering,"Apache Airflow - A platform to programmatically author, schedule, and monitor workflows"
+apache/arrow,data-engineering,Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics
+apache/beam,data-engineering,Apache Beam is a unified programming model for Batch and Streaming data processing.
+apache/datafusion,data-engineering,Apache DataFusion SQL Query Engine
+apache/dolphinscheduler,data-engineering,Apache DolphinScheduler is the modern data orchestration platform. Agile to create high performance workflow with low-code
+apache/flink,data-engineering,Apache Flink
+apache/hudi,data-engineering,"Upserts, Deletes And Incremental Processing on Big Data."
+apache/iceberg,data-engineering,Apache Iceberg
+apache/kafka,data-engineering,Apache Kafka - A distributed event streaming platform
+apache/nifi,data-engineering,Apache NiFi
+apache/paimon,data-engineering,Apache Paimon is a lake format that enables building a Realtime Lakehouse Architecture with Flink and Spark for both streaming and batch operations.
+apache/pulsar,data-engineering,Apache Pulsar - distributed pub-sub messaging system
+apache/seatunnel,data-engineering,"SeaTunnel is a multimodal, high-performance, distributed, massive data integration tool."
+apache/spark,data-engineering,Apache Spark - A unified analytics engine for large-scale data processing
+apache/superset,data-engineering,Apache Superset is a Data Visualization and Data Exploration Platform
+dagster-io/dagster,data-engineering,"An orchestration platform for the development, production, and observation of data assets."
+datahub-project/datahub,data-engineering,The Context Platform for your Data and AI Stack
+dbt-labs/dbt,data-engineering,dbt enables data analysts and engineers to transform their data using the same practices that software engineers use to build applications.
+debezium/debezium,data-engineering,Change data capture for a variety of databases. Please log issues at https://github.com/debezium/dbz/issues.
+delta-io/delta,data-engineering,"An open-source storage framework that enables building a Lakehouse architecture with compute engines including Spark, PrestoDB, Flink, Trino, and Hive and APIs"
+dlt-hub/dlt,data-engineering,data load tool (dlt) is an open source Python library that makes data loading easy 🛠️
+fivetran/great_expectations,data-engineering,Always know what to expect from your data.
+fluent/fluent-bit,data-engineering,"Fast and Lightweight Logs, Metrics and Traces processor for Linux, BSD, OSX and Windows"
+ibis-project/ibis,data-engineering,the portable Python dataframe library
+kestra-io/kestra,data-engineering,"Orchestrate everything, everywhere. The open-source control plane for workflows across data, infrastructure, business processes and AI agents. Declarative YAML, event-driven, any language, Git-versioned, scalable to millions of executions."
+mage-ai/mage-ai,data-engineering,"🧙 Build, run, and manage data pipelines for integrating and transforming data."
+meltano/meltano,data-engineering,"Meltano: the declarative code-first data integration engine that powers your wildest data and ML-powered product ideas. Say goodbye to writing, maintaining, and scaling your own API integrations."
+metabase/metabase,data-engineering,The easy-to-use open source Business Intelligence and Embedded Analytics tool that lets everyone work with data :bar_chart:
+open-metadata/openmetadata,data-engineering,"The Open Context Layer for Data and AI , OpenMetadata is the open platform for building trusted data context and business semantics for humans, AI assistants, and agents."
+pandas-dev/pandas,data-engineering,"Flexible and powerful data analysis / manipulation library for Python, providing labeled data structures similar to R data.frame objects, statistical functions, and much more"
+pingcap/tiflow,data-engineering,This repo maintains DM (a data migration platform) and TiCDC (change data capture for TiDB)
+pola-rs/polars,data-engineering,"Extremely fast Query Engine for DataFrames, written in Rust"
+prefecthq/prefect,data-engineering,Prefect is a workflow orchestration framework for building resilient data pipelines in Python.
+prestodb/presto,data-engineering,The official home of the Presto distributed SQL query engine for big data
+redpanda-data/redpanda,data-engineering,Redpanda is a streaming data platform for developers. Kafka API compatible. 10x faster. No ZooKeeper. No JVM!
+sqlmesh/sqlmesh,data-engineering,Scalable and efficient data transformation framework - backwards compatible with dbt.
+tobymao/sqlglot,data-engineering,Python SQL Parser and Transpiler
+trinodb/trino,data-engineering,"Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)"
+vectordotdev/vector,data-engineering,A high-performance observability data pipeline.
+apache/couchdb,database,"Seamless multi-primary syncing database with an intuitive HTTP/JSON API, designed for reliability"
+apache/doris,database,Apache Doris is a real-time analytics and hybrid search database for AI agents.
+apache/druid,database,Apache Druid: a high performance real-time analytics database.
+apache/hbase,database,Apache HBase
+apache/pinot,database,"Apache Pinot: a real-time analytics database for low-latency SQL and vector search, serving user-facing and agent-facing applications"
+arangodb/arangodb,database,"🥑 ArangoDB is a native multi-model database with flexible data models for documents, graphs, and key-values. Build high performance applications using a convenient SQL-like query language or JavaScript extensions."
+citusdata/citus,database,Distributed PostgreSQL as an extension
+clickhouse/clickhouse,database,ClickHouse® is a real-time analytics database management system
+cockroachdb/cockroach,database,"CockroachDB — the cloud native, distributed SQL database designed for high availability, effortless scale, and control over data placement."
+dgraph-io/dgraph,database,high-performance graph database for real-time use cases
+dragonflydb/dragonfly,database,A modern replacement for Redis and Memcached
+duckdb/duckdb,database,DuckDB is a high-performance analytical database system
+etcd-io/etcd,database,Distributed reliable key-value store for the most critical data of a distributed system
+greptimeteam/greptimedb,database,"The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage."
+influxdata/influxdb,database,"Scalable datastore for metrics, events, and real-time analytics"
+kuzudb/kuzu,database,Embedded property graph database built for speed. Vector search and full-text search built in. Implements Cypher.
+mariadb/server,database,"MariaDB server is a community developed fork of MySQL server. Started by core members of the original MySQL team, MariaDB actively works with outside developers to deliver the most featureful, stable, and sanely licensed open SQL server in the industry."
+materializeinc/materialize,database,"The live data layer for apps and AI agents. Create up-to-the-second views into your business, just using SQL"
+meilisearch/meilisearch,database,A lightning-fast search engine API bringing AI-powered hybrid search to your sites and applications.
+mongodb/mongo,database,The MongoDB Database
+mysql/mysql-server,database,"MySQL Server, the world's most popular open source database, and MySQL Cluster, a real-time, open source transactional database."
+neondatabase/neon,database,"Neon: Serverless Postgres. We separated storage and compute to offer autoscaling, code-like database branching, and scale to zero."
+oceanbase/oceanbase,database,"OceanBase is the unified distributed database for the AI era — open-source, multi-model, one engine for your most demanding workloads."
+opensearch-project/opensearch,database,🔎 Open source distributed and RESTful search engine.
+orioledb/orioledb,database,OrioleDB – building a modern cloud-native storage engine (... and solving some PostgreSQL wicked problems)
+paradedb/paradedb,database,"One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home of the pg_search extension."
+pgbouncer/pgbouncer,database,lightweight connection pooler for PostgreSQL
+pingcap/tidb,database,"TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling."
+pocketbase/pocketbase,database,Open Source realtime backend in 1 file
+postgres/postgres,database,"Mirror of the official PostgreSQL GIT repository. Note that this is just a *mirror* - we don't work with pull requests on github. To contribute, please see https://wiki.postgresql.org/wiki/Submitting_a_Patch"
+postgrest/postgrest,database,REST API for any Postgres database
+questdb/questdb,database,"QuestDB is a high performance, open-source, time-series database"
+redis/redis,database,"For developers, who are building real-time data-driven applications, Redis is the preferred, fastest, and most feature-rich cache, data structure server, and document and vector query engine."
+rethinkdb/rethinkdb,database,The open-source database for the realtime web.
+risingwavelabs/risingwave,database,"Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in real time, at scale."
+scylladb/scylladb,database,"NoSQL data store using the Seastar framework, compatible with Apache Cassandra and Amazon DynamoDB"
+sqlite/sqlite,database,Official Git mirror of the SQLite source tree
+starrocks/starrocks,database,"The world's fastest open query engine for sub-second analytics both on and off the data lakehouse. With the flexibility to support nearly any scenario, StarRocks provides best-in-class performance for multi-dimensional analytics, real-time analytics, and ad-hoc queries. A Linux Foundation project."
+supabase/supabase,database,"The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications."
+supabase/supavisor,database,"A cloud-native, multi-tenant Postgres connection pooler."
+surrealdb/surrealdb,database,"A scalable, distributed, collaborative, document-graph database, for the realtime web"
+tikv/tikv,database,"Distributed transactional key-value database, originally created to complement TiDB"
+timescale/timescaledb,database,A time-series database for high-performance real-time analytics packaged as a Postgres extension
+tursodatabase/libsql,database,"libSQL is a fork of SQLite that is both Open Source, and Open Contributions."
+typesense/typesense,database,"Open Source alternative to Algolia + Pinecone and an Easier-to-Use alternative to ElasticSearch ⚡ 🔍 ✨ Fast, typo tolerant, in-memory fuzzy Search Engine for building delightful search experiences"
+valkey-io/valkey,database,A flexible distributed key-value database that is optimized for caching and other realtime workloads.
+vitessio/vitess,database,Vitess is a database clustering system for horizontal scaling of MySQL.
+yugabyte/yugabyte-db,database,YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
+aider-ai/aider,devtools,aider is AI pair programming in your terminal
+anomalyco/opencode,devtools,The open source coding agent.
+anthropics/claude-code,devtools,"Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows - all through natural language commands."
+astral-sh/ruff,devtools,"An extremely fast Python linter and code formatter, written in Rust."
+astral-sh/uv,devtools,"An extremely fast Python package and project manager, written in Rust."
+biomejs/biome,devtools,"A toolchain for web projects, aimed to provide functionalities to maintain them. Biome offers formatter and linter, usable via CLI and LSP."
+burntsushi/ripgrep,devtools,ripgrep recursively searches directories for a regex pattern while respecting your gitignore
+cli/cli,devtools,GitHub’s official command line tool
+cline/cline,devtools,"Autonomous coding agent as an SDK, IDE extension, or CLI assistant."
+continuedev/continue,devtools,open-source coding agent
+denoland/deno,devtools,A modern runtime for JavaScript and TypeScript.
+docker/compose,devtools,Define and run multi-container applications with Docker
+eslint/eslint,devtools,Find and fix problems in your JavaScript code.
+git/git,devtools,Git Source Code Mirror - This is a publish-only repository but pull requests can be turned into patches to the mailing list via GitGitGadget (https://gitgitgadget.github.io/). Please follow Documentation/SubmittingPatches procedure for any of your improvements.
+golang/go,devtools,The Go programming language
+google-gemini/gemini-cli,devtools,An open-source AI agent that brings the power of Gemini directly into your terminal.
+grafana/grafana,devtools,"The open and composable observability and data visualization platform. Visualize metrics, logs, and traces from multiple sources like Prometheus, Loki, Elasticsearch, InfluxDB, Postgres and many more."
+hashicorp/terraform,devtools,"Terraform enables you to safely and predictably create, change, and improve infrastructure. It is a source-available tool that codifies APIs into declarative configuration files that can be shared amongst team members, treated as code, edited, reviewed, and versioned."
+helix-editor/helix,devtools,A post-modern modal text editor.
+jesseduffield/lazygit,devtools,simple terminal UI for git commands
+jestjs/jest,devtools,Delightful JavaScript Testing.
+junegunn/fzf,devtools,:cherry_blossom: A command-line fuzzy finder
+kubernetes/kubernetes,devtools,Production-Grade Container Scheduling and Management
+microsoft/typescript,devtools,TypeScript is a superset of JavaScript that compiles to clean JavaScript output.
+microsoft/vscode,devtools,Visual Studio Code
+moby/moby,devtools,The Moby Project - a collaborative project for the container ecosystem to assemble container-based systems
+neovim/neovim,devtools,Vim-fork focused on extensibility and usability
+nodejs/node,devtools,Node.js JavaScript runtime ✨🐢🚀✨
+openai/codex,devtools,Lightweight coding agent that runs in your terminal
+opentofu/opentofu,devtools,OpenTofu lets you declaratively manage your cloud infrastructure.
+oven-sh/bun,devtools,"Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one"
+prettier/prettier,devtools,Prettier is an opinionated code formatter.
+prometheus/prometheus,devtools,The Prometheus monitoring system and time series database.
+pytest-dev/pytest,devtools,"The pytest framework makes it easy to write small tests, yet scales to support complex functional testing"
+python/cpython,devtools,The Python programming language
+rust-lang/rust,devtools,Empowering everyone to build reliable and efficient software.
+sharkdp/bat,devtools,A cat(1) clone with wings.
+supabase/cli,devtools,"Supabase CLI. Manage postgres migrations, run Supabase locally, deploy edge functions. Postgres backups. Generating types from your database schema."
+tmux/tmux,devtools,tmux source code
+vitejs/vite,devtools,Next generation frontend tooling. It's fast!
+vitest-dev/vitest,devtools,Next generation testing framework powered by Vite.
+zed-industries/zed,devtools,"Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter."
+abetlen/llama-cpp-python,llm-inference,Python bindings for llama.cpp
+bentoml/openllm,llm-inference,"Run any open-source LLMs, such as DeepSeek and Llama, as OpenAI compatible API endpoint in the cloud."
+berriai/litellm,llm-inference,"The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]"
+dao-ailab/flash-attention,llm-inference,Fast and memory-efficient exact attention
+deepseek-ai/deepseek-v3,llm-inference,
+deepspeedai/deepspeed,llm-inference,"DeepSpeed is a deep learning optimization library that makes distributed training and inference easy, efficient, and effective."
+exo-explore/exo,llm-inference,Run frontier AI locally.
+ggml-org/llama.cpp,llm-inference,LLM inference in C/C++
+ggml-org/whisper.cpp,llm-inference,Port of OpenAI's Whisper model in C/C++
+hiyouga/llamafactory,llm-inference,Unified Efficient Fine-Tuning of 100+ LLMs & VLMs (ACL 2024)
+huggingface/candle,llm-inference,Minimalist ML framework for Rust
+huggingface/peft,llm-inference,🤗 PEFT: State-of-the-art Parameter-Efficient Fine-Tuning.
+huggingface/text-embeddings-inference,llm-inference,A blazing fast inference solution for text embeddings models
+huggingface/text-generation-inference,llm-inference,Large Language Model Text Generation Inference
+huggingface/transformers,llm-inference,"🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training."
+internlm/lmdeploy,llm-inference,"LMDeploy is a toolkit for compressing, deploying, and serving LLMs."
+kvcache-ai/ktransformers,llm-inference,A Flexible Framework for Experiencing Heterogeneous LLM Inference/Fine-tune Optimizations
+lm-sys/fastchat,llm-inference,"An open platform for training, serving, and evaluating large language models. Release repo for Vicuna and Chatbot Arena."
+ml-explore/mlx,llm-inference,MLX: An array framework for Apple silicon
+ml-explore/mlx-examples,llm-inference,Examples in the MLX framework
+mlc-ai/mlc-llm,llm-inference,Universal LLM Deployment Engine with ML Compilation
+modeltc/lightllm,llm-inference,"LightLLM is a Python-based LLM (Large Language Model) inference and serving framework, notable for its lightweight design, easy scalability, and high-speed performance."
+mozilla-ai/llamafile,llm-inference,Distribute and run LLMs with a single file.
+mudler/localai,llm-inference,"LocalAI is the open-source AI engine. Run any model - LLMs, vision, voice, image, video - on any hardware. No GPU required."
+nomic-ai/gpt4all,llm-inference,GPT4All: Run Local LLMs on Any Device. Open-source and available for commercial use.
+nvidia/tensorrt-llm,llm-inference,TensorRT LLM provides users with an easy-to-use Python API to define Large Language Models (LLMs) and supports state-of-the-art optimizations to perform inference efficiently on NVIDIA GPUs. TensorRT LLM also contains components to create Python and C++ runtimes that orchestrate the inference execution in a performant way.
+ollama/ollama,llm-inference,"Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models."
+oobabooga/textgen,llm-inference,"Open-source desktop app for local LLMs. Text, vision, tool-calling, OpenAI/Anthropic-compatible API. 100% private."
+open-webui/open-webui,llm-inference,"User-friendly AI Interface (Supports Ollama, OpenAI API, ...)"
+openvinotoolkit/openvino,llm-inference,OpenVINO™ is an open source toolkit for optimizing and deploying AI inference
+predibase/lorax,llm-inference,Multi-LoRA inference server that scales to 1000s of fine-tuned LLMs
+ray-project/ray,llm-inference,Ray is an AI compute engine. Ray consists of a core distributed runtime and a set of AI Libraries for accelerating ML workloads.
+sgl-project/sglang,llm-inference,SGLang is a high-performance serving framework for large language models and multimodal models.
+skypilot-org/skypilot,llm-inference,"The AI Compute Platform for frontier teams. SkyPilot turns fragmented AI compute into one AI supercomputer, so frontier AI teams build custom intelligence faster."
+triton-inference-server/server,llm-inference,The Triton Inference Server provides an optimized cloud and edge inferencing solution.
+turboderp-org/exllamav2,llm-inference,A fast inference library for running LLMs locally on modern consumer-class GPUs
+unslothai/unsloth,llm-inference,"Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen3.8, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more."
+vllm-project/vllm,llm-inference,A high-throughput and memory-efficient inference and serving engine for LLMs
+activeloopai/deeplake,vector-db,"Deeplake is AI Data Runtime for Agents. It provides serverless postgres with a multimodal datalake, enabling scalable retrieval and training."
+chroma-core/chroma,vector-db,Search infrastructure for AI
+epsilla-cloud/vectordb,vector-db,A high performance Vector Database leveraging parallel graph computing
+erikbern/ann-benchmarks,vector-db,Benchmarks of approximate nearest neighbor libraries in Python
+facebookresearch/faiss,vector-db,A library for efficient similarity search and clustering of dense vectors.
+infiniflow/infinity,vector-db,"The AI-native database built for LLM applications, providing incredibly fast hybrid search of dense vector, sparse vector, tensor (multi-vector), and full-text."
+lance-format/lance,vector-db,"Open Lakehouse Format for Multimodal AI. Convert from Parquet in 2 lines of code for 100x faster random access, vector index, and data versioning. Compatible with Pandas, DuckDB, Polars, Pyarrow, and PyTorch with more integrations coming.."
+lancedb/lancedb,vector-db,Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
+marqo-ai/marqo,vector-db,Ecommerce Search and Discovery - marqo.ai
+milvus-io/milvus,vector-db,"Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search"
+milvus-io/pymilvus,vector-db,Python SDK for Milvus Vector Database
+myscale/myscaledb,vector-db,A @ClickHouse fork that supports high-performance vector search and full-text search.
+nmslib/hnswlib,vector-db,Header-only C++/python library for fast approximate nearest neighbors
+pgvector/pgvector,vector-db,Open-source vector similarity search for Postgres
+qdrant/fastembed,vector-db,"Fast, Accurate, Lightweight Python library to make State of the Art Embedding"
+qdrant/qdrant,vector-db,"Qdrant - High-performance, massive-scale Vector Database and Vector Search Engine for the next generation of AI. Also available in the cloud https://cloud.qdrant.io/"
+spotify/annoy,vector-db,Approximate Nearest Neighbors in C++/Python optimized for memory usage and loading/saving to disk
+supervc-stack/vectorchord,vector-db,"Scalable, fast, and disk-friendly vector search in Postgres, the successor of pgvecto.rs."
+tensorchord/pgvecto.rs,vector-db,"Scalable, Low-latency and Hybrid-enabled Vector Search in Postgres. Revolutionize Vector Search, not Database."
+timescale/pgvectorscale,vector-db,"Postgres extension for vector search (DiskANN), complements pgvector for performance and scale. Postgres OSS licensed."
+unum-cloud/usearch,vector-db,"One proximity graph for vector search, sparse products & attention across RAM, VRAM & NVMe, over dense vectors, sequences, shapes & geospatial sets in 14 languages 🔍"
+vearch/vearch,vector-db,Distributed vector search for AI-native applications
+vespa-engine/vespa,vector-db,The AI search platform
+weaviate/verba,vector-db,Retrieval Augmented Generation (RAG) chatbot powered by Weaviate
+weaviate/weaviate,vector-db,"Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​."
+zilliztech/gptcache,vector-db,Semantic cache for LLMs. Fully integrated with LangChain and llama_index.
+zilliztech/vectordbbench,vector-db,Benchmark for vector databases.

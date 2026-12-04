@@ -1,0 +1,17 @@
+{
+ "reader_search_top3": [
+  "pgvector/pgvector",
+  "pgvector/pgvector",
+  "pgvector/pgvector"
+ ],
+ "reader_select_memories": "denied (InsufficientPrivilege)",
+ "memory_select_chunks_direct": "denied (InsufficientPrivilege)",
+ "alice_sees_own": 1,
+ "bob_sees_alice_rows": 0,
+ "bob_insert_as_alice": "denied (InsufficientPrivilege)",
+ "authenticated_select_chunks": "denied (InsufficientPrivilege)",
+ "tidb_ro_select_catalog": 236,
+ "tidb_ro_insert": "denied (OperationalError)",
+ "tidb_ro_visible_exp3_tables": 0,
+ "tidb_ro_select_mysql_user": "denied (OperationalError)"
+}
