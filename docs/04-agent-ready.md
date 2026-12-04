@@ -241,6 +241,8 @@ sequenceDiagram
 | D. 每会话一个临时库（成百上千） | **否 / 弱** | 按项目计费、Free 限 2 个项目、分支不是 copy-on-write、scale-to-zero 不普遍开放 |
 | 自主 Agent 带写权限直连生产 | **否**（任何一家都不建议） | Supabase 和 Neon 官方都建议 MCP 只用于开发测试 |
 
+**实测（场景 01）**：在 AgentCore harness 上对比"Gateway + Lambda 窄工具"和"直连 Supabase 托管 MCP（`read_only`）写 SQL"两种接法（[场景 01 README](../scenarios/01-oss-intel-agent/README.md)，2026-12-04）。走 `authenticated` 角色的 Lambda 路径，RLS 能把用户记忆隔离开；托管 MCP 的 `supabase_read_only_user` 绕过 RLS，用同一只读令牌直接 SELECT 就读到了别的用户的记忆，agent 没读只是因为提示词禁止。这印证了模式 C 的前提：给生产 agent 用的记忆表不能放在托管 MCP 能连到的项目里，或者要换成只授权所需表的专用角色。
+
 ## 8. 选型建议
 
 - **要做 AI App Builder，或给每个用户应用一套完整后端（DB + Auth + Storage + Functions）** → 选 **Supabase**。尽早申请 Supabase for Platforms，拿到 Nano scale-to-zero 和还原点。
