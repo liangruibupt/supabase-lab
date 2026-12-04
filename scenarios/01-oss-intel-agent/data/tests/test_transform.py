@@ -81,3 +81,46 @@ def test_chunk_packs_small_paragraphs_and_splits_long():
 def test_chunk_empty_and_crlf():
     assert chunk_text("") == [] and chunk_text(None) == []
     assert chunk_text("a\r\n\r\nb") == ["a\n\nb"]
+
+
+def test_prefilter_matches_only_wanted_types():
+    from transform import maybe_wanted
+    for t in ("WatchEvent", "ForkEvent", "PullRequestEvent", "IssuesEvent"):
+        assert maybe_wanted(b'{"id":"1","type":"%s","actor":{}}\n' % t.encode())
+    for t in ("PushEvent", "IssueCommentEvent", "PullRequestReviewEvent", "CreateEvent"):
+        assert not maybe_wanted(b'{"id":"1","type":"%s","actor":{}}\n' % t.encode())
+    # A wanted type mentioned only deep in a payload is not matched.
+    assert not maybe_wanted(b'{"id":"1","type":"PushEvent","x":"' + b"a" * 300
+                            + b'","type":"WatchEvent"}')
+
+
+def _manifest(lines_by_seg):
+    import hashlib
+    segs = [{"segment_key": f"s{i}", "size": sum(map(len, ls)),
+             "sha256": hashlib.sha256(b"".join(ls)).hexdigest(), "count": len(ls)}
+            for i, ls in enumerate(lines_by_seg)]
+    return {"event_count": sum(len(ls) for ls in lines_by_seg), "compressed_bytes": 10,
+            "segments": segs}
+
+
+def test_manifest_check_ok_and_mismatches():
+    from transform import ManifestCheck
+    segs = [[b'{"a":1}\n', b'{"b":2}\n'], [b'{"c":3}\n']]
+    m = _manifest(segs)
+    c = ManifestCheck(m)
+    for ls in segs:
+        for line in ls:
+            c.feed(line)
+    r = c.result(10)
+    assert r["ok"] and r["segments_sha_ok"] == 2 and r["event_count_seen"] == 3
+
+    c = ManifestCheck(m)  # corrupted second segment, one line short overall
+    for line in [b'{"a":1}\n', b'{"b":2}\n', b'{"X":3}\n']:
+        c.feed(line)
+    r = c.result(11)
+    assert not r["ok"] and r["segments_sha_bad"] == 1 and r["compressed_bytes_ok"] is False
+
+    c = ManifestCheck(m)  # truncated stream
+    c.feed(b'{"a":1}\n')
+    r = c.result()
+    assert not r["ok"] and not r["event_count_ok"] and r["segments_sha_bad"] == 2

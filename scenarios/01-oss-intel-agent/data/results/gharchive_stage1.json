@@ -1,0 +1,237 @@
+{
+ "source": "https://gharchive.open-digger.net/",
+ "window": [
+  "2026-10-13 00:00:00",
+  "2026-10-20 00:00:00"
+ ],
+ "files_requested": 168,
+ "hours_loaded_this_run": 8,
+ "hours_done_total": 8,
+ "failed_hours": [],
+ "capped_at": null,
+ "wall_secs": 43.9,
+ "rows_inserted_this_run": 1137542,
+ "rows_per_sec": 25922.9,
+ "compressed_mb_per_sec": 73.09,
+ "compressed_bytes_this_run": 3207241295,
+ "workers": 4,
+ "insert_threads": 3,
+ "cap": 30000000,
+ "manifest_mismatches": {},
+ "table_rows": 1137542,
+ "rows_outside_window": 35894,
+ "by_type": {
+  "ForkEvent": 31972,
+  "IssuesEvent": 248369,
+  "PullRequestEvent": 665398,
+  "WatchEvent": 155909
+ },
+ "by_day_type": {
+  "2026-10-13": {
+   "ForkEvent": 31972,
+   "IssuesEvent": 248369,
+   "PullRequestEvent": 665398,
+   "WatchEvent": 155909
+  }
+ },
+ "window_rows_in_catalog_by_type": {
+  "ForkEvent": 492,
+  "IssuesEvent": 2741,
+  "PullRequestEvent": 5600,
+  "WatchEvent": 1723
+ },
+ "min_created_at": "2015-04-03 05:26:44",
+ "max_created_at": "2026-10-13 07:54:58",
+ "tidb_data_length_bytes": 29494332,
+ "tidb_index_length_bytes": 30080993,
+ "progress": {
+  "done": {
+   "https://gharchive.open-digger.net/2026-10-13-0.json.gz": {
+    "seen": 605966,
+    "kept": 150338,
+    "inserted": 150338,
+    "insert_retries": 0,
+    "compressed_bytes": 427556613,
+    "secs": 16.5,
+    "mb_per_sec": 25.87,
+    "capped": false,
+    "manifest": {
+     "event_count_manifest": 605966,
+     "event_count_seen": 605966,
+     "event_count_ok": true,
+     "segments": 60,
+     "segments_sha_ok": 60,
+     "segments_sha_bad": 0,
+     "compressed_bytes_ok": true,
+     "ok": true,
+     "notes": []
+    },
+    "attempts": 1,
+    "at": "2026-12-04T03:43:52Z"
+   },
+   "https://gharchive.open-digger.net/2026-10-13-3.json.gz": {
+    "seen": 596789,
+    "kept": 149206,
+    "inserted": 149206,
+    "insert_retries": 0,
+    "compressed_bytes": 426616592,
+    "secs": 20.9,
+    "mb_per_sec": 20.44,
+    "capped": false,
+    "manifest": {
+     "event_count_manifest": 596789,
+     "event_count_seen": 596789,
+     "event_count_ok": true,
+     "segments": 60,
+     "segments_sha_ok": 60,
+     "segments_sha_bad": 0,
+     "compressed_bytes_ok": true,
+     "ok": true,
+     "notes": []
+    },
+    "attempts": 1,
+    "at": "2026-12-04T03:43:56Z"
+   },
+   "https://gharchive.open-digger.net/2026-10-13-2.json.gz": {
+    "seen": 596540,
+    "kept": 150765,
+    "inserted": 150765,
+    "insert_retries": 0,
+    "compressed_bytes": 430193416,
+    "secs": 21.1,
+    "mb_per_sec": 20.39,
+    "capped": false,
+    "manifest": {
+     "event_count_manifest": 596540,
+     "event_count_seen": 596540,
+     "event_count_ok": true,
+     "segments": 60,
+     "segments_sha_ok": 60,
+     "segments_sha_bad": 0,
+     "compressed_bytes_ok": true,
+     "ok": true,
+     "notes": []
+    },
+    "attempts": 1,
+    "at": "2026-12-04T03:43:56Z"
+   },
+   "https://gharchive.open-digger.net/2026-10-13-1.json.gz": {
+    "seen": 627492,
+    "kept": 161071,
+    "inserted": 161071,
+    "insert_retries": 0,
+    "compressed_bytes": 498628458,
+    "secs": 26.9,
+    "mb_per_sec": 18.51,
+    "capped": false,
+    "manifest": {
+     "event_count_manifest": 627492,
+     "event_count_seen": 627492,
+     "event_count_ok": true,
+     "segments": 60,
+     "segments_sha_ok": 60,
+     "segments_sha_bad": 0,
+     "compressed_bytes_ok": true,
+     "ok": true,
+     "notes": []
+    },
+    "attempts": 1,
+    "at": "2026-12-04T03:44:02Z"
+   },
+   "https://gharchive.open-digger.net/2026-10-13-4.json.gz": {
+    "seen": 582460,
+    "kept": 136677,
+    "inserted": 136677,
+    "insert_retries": 0,
+    "compressed_bytes": 412034568,
+    "secs": 18.9,
+    "mb_per_sec": 21.84,
+    "capped": false,
+    "manifest": {
+     "event_count_manifest": 582460,
+     "event_count_seen": 582460,
+     "event_count_ok": true,
+     "segments": 60,
+     "segments_sha_ok": 60,
+     "segments_sha_bad": 0,
+     "compressed_bytes_ok": true,
+     "ok": true,
+     "notes": []
+    },
+    "attempts": 1,
+    "at": "2026-12-04T03:44:11Z"
+   },
+   "https://gharchive.open-digger.net/2026-10-13-6.json.gz": {
+    "seen": 558737,
+    "kept": 128982,
+    "inserted": 128982,
+    "insert_retries": 0,
+    "compressed_bytes": 343985172,
+    "secs": 18.4,
+    "mb_per_sec": 18.68,
+    "capped": false,
+    "manifest": {
+     "event_count_manifest": 558737,
+     "event_count_seen": 558737,
+     "event_count_ok": true,
+     "segments": 60,
+     "segments_sha_ok": 60,
+     "segments_sha_bad": 0,
+     "compressed_bytes_ok": true,
+     "ok": true,
+     "notes": []
+    },
+    "attempts": 1,
+    "at": "2026-12-04T03:44:15Z"
+   },
+   "https://gharchive.open-digger.net/2026-10-13-5.json.gz": {
+    "seen": 567446,
+    "kept": 132868,
+    "inserted": 132868,
+    "insert_retries": 0,
+    "compressed_bytes": 371920369,
+    "secs": 19.8,
+    "mb_per_sec": 18.8,
+    "capped": false,
+    "manifest": {
+     "event_count_manifest": 567446,
+     "event_count_seen": 567446,
+     "event_count_ok": true,
+     "segments": 60,
+     "segments_sha_ok": 60,
+     "segments_sha_bad": 0,
+     "compressed_bytes_ok": true,
+     "ok": true,
+     "notes": []
+    },
+    "attempts": 1,
+    "at": "2026-12-04T03:44:16Z"
+   },
+   "https://gharchive.open-digger.net/2026-10-13-7.json.gz": {
+    "seen": 551203,
+    "kept": 127635,
+    "inserted": 127635,
+    "insert_retries": 0,
+    "compressed_bytes": 296306107,
+    "secs": 15.7,
+    "mb_per_sec": 18.86,
+    "capped": false,
+    "manifest": {
+     "event_count_manifest": 551203,
+     "event_count_seen": 551203,
+     "event_count_ok": true,
+     "segments": 60,
+     "segments_sha_ok": 60,
+     "segments_sha_bad": 0,
+     "compressed_bytes_ok": true,
+     "ok": true,
+     "notes": []
+    },
+    "attempts": 1,
+    "at": "2026-12-04T03:44:18Z"
+   }
+  },
+  "inserted_total": 1137542
+ },
+ "finished_at": "2026-12-04T03:44:22Z"
+}

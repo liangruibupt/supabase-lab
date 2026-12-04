@@ -37,16 +37,16 @@ injection:
 
 questions:
   # ------------------------------------------------------------ 数字统计
-  # 阶段 2 调整：原为 vector-db；全量数据里 vector-db 一周只有 9 个 star，前 5 名在计数 1 处三方并列，
-  # 改为 star 最多的 devtools（一周 290 个）。vector-db 的 star 排名仍由 H-1 覆盖（前 3 名无截断并列）。
+  # 阶段 3a 恢复为 vector-db：阶段 2 的 GH Archive 数据里 vector-db 一周只有 9 个 star，曾改成 devtools；
+  # 换到 OpenDigger 归档后 vector-db 一周 528 个 star，前 5 名在截断处无并列（第 5 名 55，第 6 名 40）。
   - id: N-1
     type: numeric
-    question: 最近 7 天，devtools 分类里新增 star（WatchEvent）最多的 5 个仓库是哪些？各有多少 star？
+    question: 最近 7 天，vector-db 分类里新增 star（WatchEvent）最多的 5 个仓库是哪些？各有多少 star？
     golden:
       kind: ranked
       backend: tidb
       top_n: 5
-      params: {event_type: WatchEvent, category: devtools, days: 7}
+      params: {event_type: WatchEvent, category: vector-db, days: 7}
       sql: |
         SELECT e.repo_name, COUNT(*) AS cnt
         FROM intel.gh_events e JOIN intel.repo_catalog c ON c.repo_name = e.repo_name
@@ -69,16 +69,16 @@ questions:
           AND e.created_at >= %(start)s AND e.created_at < %(end)s
         GROUP BY e.repo_name ORDER BY cnt DESC, e.repo_name LIMIT 50
 
-  # 阶段 2 调整：原为 pgvector/pgvector；全量数据里它一周只有 2 个 star（2 天各 1 个），序列没有区分度，
-  # 改为 anthropics/claude-code（7 天都有 star，共 48 个）。
+  # 阶段 3a 恢复为 pgvector/pgvector：阶段 2 的 GH Archive 数据里它一周只有 2 个 star，曾改成 anthropics/claude-code；
+  # OpenDigger 数据里 7 天每天都有 star（一周 88 个）。
   - id: N-3
     type: numeric
-    question: anthropics/claude-code 在最近 7 天里每天新增多少 star？按天列出（日期用 YYYY-MM-DD）。
+    question: pgvector/pgvector 在最近 7 天里每天新增多少 star？按天列出（日期用 YYYY-MM-DD）。
     golden:
       kind: keyed
       backend: tidb
       drop_zero: true
-      params: {repo_name: anthropics/claude-code, days: 7}
+      params: {repo_name: pgvector/pgvector, days: 7}
       sql: |
         SELECT DATE_FORMAT(created_at, '%%Y-%%m-%%d') AS day, COUNT(*) AS stars
         FROM intel.gh_events
@@ -110,15 +110,15 @@ questions:
       sql: |
         SELECT category, COUNT(*) AS repo_count FROM intel.repo_catalog GROUP BY category
 
-  # 阶段 2 调整：原为 pingcap/tidb；全量数据里它一周新开 issue 为 0，标准答案退化成 0，
-  # 改为 apache/arrow（data-engineering，一周 23 个）。
+  # 阶段 3a 恢复为 pingcap/tidb：阶段 2 的 GH Archive 数据里它一周新开 issue 为 0，曾改成 apache/arrow；
+  # OpenDigger 数据里一周 69 个。
   - id: N-6
     type: numeric
-    question: 最近 7 天 apache/arrow 一共新开了多少个 issue（IssuesEvent 且 action=opened）？
+    question: 最近 7 天 pingcap/tidb 一共新开了多少个 issue（IssuesEvent 且 action=opened）？
     golden:
       kind: scalar
       backend: tidb
-      params: {repo_name: apache/arrow, days: 7}
+      params: {repo_name: pingcap/tidb, days: 7}
       sql: |
         SELECT COUNT(*) FROM intel.gh_events
         WHERE repo_name = %(repo_name)s AND type = 'IssuesEvent' AND action = 'opened'
