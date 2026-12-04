@@ -1,0 +1,38 @@
+{
+  "vector_default": {
+    "ok": false,
+    "error": "OperationalError(1105, 'other error for mpp stream: Code: 49, e.displayText() = DB::Exception: read_block failed in columnar, e.what() = DB::Exception,')",
+    "ms": 12.1
+  },
+  "fts": {
+    "ok": true,
+    "n": 10,
+    "ms": 14.7
+  },
+  "vector_tikv_hint": {
+    "ok": true,
+    "n": 10,
+    "ms": 362.0
+  },
+  "compact": {
+    "ok": true,
+    "s": 0.0
+  },
+  "vector_default_after_compact": [
+    {
+      "ok": false,
+      "error": "OperationalError(1105, 'other error for mpp stream: Code: 49, e.displayText() = DB::Exception: read_block failed in columnar, e.what() = DB::Exception,')",
+      "ms": 13.4
+    },
+    {
+      "ok": false,
+      "error": "OperationalError(1105, 'other error for mpp stream: Code: 49, e.displayText() = DB::Exception: read_block failed in columnar, e.what() = DB::Exception,')",
+      "ms": 23.0
+    }
+  ],
+  "fts_after_compact": {
+    "ok": true,
+    "n": 10,
+    "ms": 14.7
+  }
+}

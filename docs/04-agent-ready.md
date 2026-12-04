@@ -92,6 +92,7 @@ flowchart LR
 
 - pgvector 向量存储，Python 客户端 `vecs`，可在 Edge Functions 里用开源模型生成 embedding；官方给出语义、关键词、混合三种检索指南，并有 LangChain、LlamaIndex、Amazon Bedrock 等集成。见 [AI & Vectors](https://supabase.com/docs/guides/ai) 和 [Hybrid search](https://supabase.com/docs/guides/ai/hybrid-search)。
 - 因为向量和业务表在同一个 Postgres 里，Agent 的记忆检索可以和 RLS、事务、join 一起用，这是"一个库搞定记忆"的主要优势。
+- **实测（实验 3）**：1 万条中文段落上，pgvector HNSW 同区域 p50 3.7–4.9 ms、ANN recall@10 0.964–0.990；记忆写入后另一连接立即可见（100/100，p50 12.4 ms），删除不影响检索。短板是**中文全文**：平台没有 zhparser / pg_jieba，默认 `tsvector` 不能切中文，PGroonga 最好 recall@10 0.558，低于 TiDB Starter FULLTEXT MULTILINGUAL 的 0.789，混合检索在 Supabase 上也没有收益。对比之下 TiDB Starter 在删除行后向量索引查询持续报错。见 [实验 3](../experiments/03-rag-supabase-vs-tidb/README.md)。
 
 ### C5 细粒度最小权限：2 分
 

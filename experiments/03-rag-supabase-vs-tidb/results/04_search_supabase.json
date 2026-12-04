@@ -1,0 +1,157 @@
+{
+  "vector_hnsw_ef40": {
+    "recall@10": 0.8423,
+    "mrr@10": 0.9175,
+    "zero_hit_queries": 0,
+    "ann_recall@10": 0.964,
+    "latency_ms": {
+      "n": 200,
+      "p50": 3.7,
+      "p95": 4.6,
+      "p99": 5.9,
+      "min": 3.0,
+      "max": 7.7,
+      "mean": 3.8
+    }
+  },
+  "vector_hnsw_ef100": {
+    "recall@10": 0.8573,
+    "mrr@10": 0.9285,
+    "zero_hit_queries": 0,
+    "ann_recall@10": 0.99,
+    "latency_ms": {
+      "n": 200,
+      "p50": 4.9,
+      "p95": 5.4,
+      "p99": 5.6,
+      "min": 4.0,
+      "max": 5.7,
+      "mean": 4.9
+    }
+  },
+  "kw_simple_tsvector": {
+    "recall@10": 0.0114,
+    "mrr@10": 0.025,
+    "zero_hit_queries": 195,
+    "latency_ms": {
+      "n": 200,
+      "p50": 402.4,
+      "p95": 427.2,
+      "p99": 430.2,
+      "min": 397.1,
+      "max": 468.0,
+      "mean": 405.7
+    }
+  },
+  "kw_pg_trgm_wordsim0.3": {
+    "recall@10": 0.2598,
+    "mrr@10": 0.4435,
+    "zero_hit_queries": 83,
+    "latency_ms": {
+      "n": 200,
+      "p50": 9.1,
+      "p95": 24.7,
+      "p99": 60.0,
+      "min": 7.9,
+      "max": 121.1,
+      "mean": 11.9
+    }
+  },
+  "kw_pgroonga_similar_raw": {
+    "recall@10": 0.4277,
+    "mrr@10": 0.6196,
+    "zero_hit_queries": 0,
+    "latency_ms": {
+      "n": 200,
+      "p50": 2.5,
+      "p95": 2.9,
+      "p99": 3.1,
+      "min": 2.2,
+      "max": 3.4,
+      "mean": 2.6
+    }
+  },
+  "kw_pgroonga_jieba_or": {
+    "recall@10": 0.4535,
+    "mrr@10": 0.5254,
+    "zero_hit_queries": 0,
+    "latency_ms": {
+      "n": 200,
+      "p50": 4.4,
+      "p95": 8.4,
+      "p99": 9.0,
+      "min": 2.1,
+      "max": 10.5,
+      "mean": 4.6
+    }
+  },
+  "kw_pgroonga_jieba_or_tfidf": {
+    "recall@10": 0.5583,
+    "mrr@10": 0.6289,
+    "zero_hit_queries": 0,
+    "latency_ms": {
+      "n": 200,
+      "p50": 4.6,
+      "p95": 8.9,
+      "p99": 9.5,
+      "min": 2.2,
+      "max": 11.1,
+      "mean": 4.9
+    }
+  },
+  "hybrid_rrf_vec+pgroonga_similar": {
+    "recall@10": 0.8533,
+    "mrr@10": 0.9199,
+    "zero_hit_queries": 0,
+    "latency_ms": {
+      "n": 200,
+      "p50": 10.5,
+      "p95": 17.1,
+      "p99": 22.7,
+      "min": 7.4,
+      "max": 29.3,
+      "mean": 11.3
+    }
+  },
+  "hybrid_rrf_vec+pgroonga_jieba_or": {
+    "recall@10": 0.8032,
+    "mrr@10": 0.8461,
+    "zero_hit_queries": 0,
+    "latency_ms": {
+      "n": 200,
+      "p50": 10.6,
+      "p95": 15.1,
+      "p99": 18.1,
+      "min": 7.7,
+      "max": 20.1,
+      "mean": 11.0
+    }
+  },
+  "hybrid_rrf_vec+pgroonga_jieba_tfidf": {
+    "recall@10": 0.8081,
+    "mrr@10": 0.8668,
+    "zero_hit_queries": 0,
+    "latency_ms": {
+      "n": 200,
+      "p50": 14.6,
+      "p95": 31.4,
+      "p99": 39.8,
+      "min": 7.6,
+      "max": 42.2,
+      "mean": 16.3
+    }
+  },
+  "explain_vector": [
+    "Limit  (cost=605.60..617.67 rows=10 width=12)",
+    "  ->  Index Scan using docs_emb_hnsw on docs  (cost=605.60..12679.50 rows=10000 width=12)",
+    "        Order By: (embedding <=> '[-0.016455,0.053048,0.017863,-0.046719,-0.034748,-0.001144,-0.028649,0.027085,-0.005838,-0.007193,-0.048821,-0.010094,-0.032313,0.008951,-0.032837,0.016917,0.00855,-8"
+  ],
+  "explain_pgroonga": [
+    "Limit  (cost=107.89..107.92 rows=10 width=12)",
+    "  ->  Sort  (cost=107.89..107.92 rows=10 width=12)",
+    "        Sort Key: (pgroonga_score(tableoid, ctid)) DESC",
+    "        ->  Index Scan using docs_body_pgroonga on docs  (cost=0.00..107.73 rows=10 width=12)",
+    "              Index Cond: (body &@* '青海省三支一扶期满后会转编嘛'::text)"
+  ],
+  "n_queries": 200
+}

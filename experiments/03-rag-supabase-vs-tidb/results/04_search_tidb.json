@@ -1,0 +1,88 @@
+{
+  "vector_hnsw": {
+    "recall@10": 0.8548,
+    "mrr@10": 0.9237,
+    "zero_hit_queries": 0,
+    "ann_recall@10": 0.97,
+    "latency_ms": {
+      "n": 200,
+      "p50": 12.3,
+      "p95": 18.2,
+      "p99": 25.4,
+      "min": 11.3,
+      "max": 27.9,
+      "mean": 13.3
+    }
+  },
+  "kw_fts_multilingual_raw": {
+    "recall@10": 0.7893,
+    "mrr@10": 0.8985,
+    "zero_hit_queries": 0,
+    "latency_ms": {
+      "n": 200,
+      "p50": 11.2,
+      "p95": 15.0,
+      "p99": 17.8,
+      "min": 9.5,
+      "max": 19.4,
+      "mean": 11.7
+    }
+  },
+  "kw_fts_multilingual_jieba": {
+    "recall@10": 0.7611,
+    "mrr@10": 0.8798,
+    "zero_hit_queries": 0,
+    "latency_ms": {
+      "n": 200,
+      "p50": 10.7,
+      "p95": 15.9,
+      "p99": 19.6,
+      "min": 9.9,
+      "max": 20.1,
+      "mean": 11.4
+    }
+  },
+  "hybrid_rrf_vec+fts_raw": {
+    "recall@10": 0.8854,
+    "mrr@10": 0.9178,
+    "zero_hit_queries": 0,
+    "latency_ms": {
+      "n": 200,
+      "p50": 24.5,
+      "p95": 33.2,
+      "p99": 38.7,
+      "min": 21.4,
+      "max": 241.8,
+      "mean": 26.9
+    }
+  },
+  "hybrid_rrf_vec+fts_jieba": {
+    "recall@10": 0.8663,
+    "mrr@10": 0.9144,
+    "zero_hit_queries": 0,
+    "latency_ms": {
+      "n": 200,
+      "p50": 23.5,
+      "p95": 32.9,
+      "p99": 54.8,
+      "min": 21.2,
+      "max": 239.1,
+      "mean": 26.9
+    }
+  },
+  "explain_analyze_vector": [
+    "TopN_11 | 10.00 | 10 | root |  | time:4.24ms, loops:2, RU:0.00 | Column#8, offset:?, count:? | 452 Bytes | 0 Bytes",
+    "└─TableReader_32 | 10.00 | 10 | root |  | time:4.19ms, loops:2, cop_task: {num: 2, max: 0s, min: 0s, avg: 0s, p95: 0s, copr_cache_hit_ratio: 0.00} | MppVersion: 2, data:ExchangeSender_31 | 1.02 KB | N/A",
+    "  └─ExchangeSender_31 | 10.00 | 10 | mpp[tiflash] |  | tiflash_task:{time:143.6µs, loops:1, threads:1} | ExchangeType: PassThrough | N/A | N/A",
+    "    └─TopN_30 | 10.00 | 10 | mpp[tiflash] |  | tiflash_task:{time:143.6µs, loops:1, threads:1} | Column#8, offset:?, count:? | N/A | N/A",
+    "      └─TableFullScan_27 | 10.00 | 10 | mpp[tiflash] | table:docs, index:idx_docs_emb(embedding) | tiflash_task:{time:143.6µs, loops:1, threads:1} | keep order:false, annIndex:COSINE(embedding..[-0.016,0.053,0.018,-0.047,-0.035,(1019 more)...], limit:10)->Column#8 | N/A | N/A"
+  ],
+  "explain_analyze_fts": [
+    "TopN_12 | 10.00 | 10 | root |  | time:3.97ms, loops:2, RU:0.00 | _FTS_SCORE:desc, offset:?, count:? | 452 Bytes | 0 Bytes",
+    "└─TableReader_23 | 10.00 | 10 | root |  | time:3.92ms, loops:2, cop_task: {num: 2, max: 0s, min: 0s, avg: 0s, p95: 0s, copr_cache_hit_ratio: 0.00} | MppVersion: 2, data:ExchangeSender_22 | 1.02 KB | N/A",
+    "  └─ExchangeSender_22 | 10.00 | 10 | mpp[tiflash] |  | tiflash_task:{time:10.1ms, loops:1, threads:1} | ExchangeType: PassThrough | N/A | N/A",
+    "    └─TopN_21 | 10.00 | 10 | mpp[tiflash] |  | tiflash_task:{time:10.1ms, loops:1, threads:1} | _FTS_SCORE:desc, offset:?, count:? | N/A | N/A",
+    "      └─TableFullScan_20 | 10000.00 | 10 | mpp[tiflash] | table:docs | tiflash_task:{time:10.1ms, loops:1, threads:1} | textSearch:(top10 青海省三支一扶期满后会转编嘛 IN exp3.docs.body)->_FTS_SCORE, columns: [id, _FTS_SCORE], keep order:false | N/A | N/A"
+  ],
+  "n_queries": 200
+}

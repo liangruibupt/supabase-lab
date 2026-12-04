@@ -1,0 +1,96 @@
+{
+  "victim_id": 10000,
+  "plan": [
+    "TopN_11 | 10.00 | root |  | Column#8, offset:?, count:?",
+    "└─TableReader_32 | 10.00 | root |  | MppVersion: 2, data:ExchangeSender_31",
+    "  └─ExchangeSender_31 | 10.00 | mpp[tiflash] |  | ExchangeType: PassThrough",
+    "    └─TopN_30 | 10.00 | mpp[tiflash] |  | Column#8, offset:?, count:?",
+    "      └─TableFullScan_27 | 10.00 | mpp[tiflash] | table:docs, index:idx_docs_emb(embedding) | keep order:false, annIndex:COSINE(embedding..[-0.016,0.053,0.018,-0.047,-0.035,(1019 more)...], limit:10)-"
+  ],
+  "before": [
+    {
+      "ok": true,
+      "n": 10,
+      "ms": 48.9
+    },
+    {
+      "ok": true,
+      "n": 10,
+      "ms": 12.6
+    }
+  ],
+  "after_delete": [
+    {
+      "ok": false,
+      "error": "OperationalError(1105, 'other error for mpp stream: Code: 49, e.displayText() = DB::Exception: read_block failed in columnar, e.what() = DB::Exception,')",
+      "ms": 12.4
+    },
+    {
+      "ok": false,
+      "error": "OperationalError(1105, 'other error for mpp stream: Code: 49, e.displayText() = DB::Exception: read_block failed in columnar, e.what() = DB::Exception,')",
+      "ms": 12.2
+    }
+  ],
+  "recovery_trace": [
+    {
+      "ok": false,
+      "error": "OperationalError(1105, 'other error for mpp stream: Code: 49, e.displayText() = DB::Exception: read_block failed in columnar, e.what() = DB::Exception,')",
+      "ms": 12.4,
+      "t_s": 30
+    },
+    {
+      "ok": false,
+      "error": "OperationalError(1105, 'other error for mpp stream: Code: 49, e.displayText() = DB::Exception: read_block failed in columnar, e.what() = DB::Exception,')",
+      "ms": 12.2,
+      "t_s": 60
+    },
+    {
+      "ok": false,
+      "error": "OperationalError(1105, 'other error for mpp stream: Code: 49, e.displayText() = DB::Exception: read_block failed in columnar, e.what() = DB::Exception,')",
+      "ms": 12.5,
+      "t_s": 90
+    },
+    {
+      "ok": false,
+      "error": "OperationalError(1105, 'other error for mpp stream: Code: 49, e.displayText() = DB::Exception: read_block failed in columnar, e.what() = DB::Exception,')",
+      "ms": 12.2,
+      "t_s": 120
+    },
+    {
+      "ok": false,
+      "error": "OperationalError(1105, 'other error for mpp stream: Code: 49, e.displayText() = DB::Exception: read_block failed in columnar, e.what() = DB::Exception,')",
+      "ms": 12.7,
+      "t_s": 150
+    },
+    {
+      "ok": false,
+      "error": "OperationalError(1105, 'other error for mpp stream: Code: 49, e.displayText() = DB::Exception: read_block failed in columnar, e.what() = DB::Exception,')",
+      "ms": 12.2,
+      "t_s": 180
+    },
+    {
+      "ok": false,
+      "error": "OperationalError(1105, 'other error for mpp stream: Code: 49, e.displayText() = DB::Exception: read_block failed in columnar, e.what() = DB::Exception,')",
+      "ms": 13.1,
+      "t_s": 210
+    },
+    {
+      "ok": false,
+      "error": "OperationalError(1105, 'other error for mpp stream: Code: 49, e.displayText() = DB::Exception: read_block failed in columnar, e.what() = DB::Exception,')",
+      "ms": 12.4,
+      "t_s": 240
+    },
+    {
+      "ok": false,
+      "error": "OperationalError(1105, 'other error for mpp stream: Code: 49, e.displayText() = DB::Exception: read_block failed in columnar, e.what() = DB::Exception,')",
+      "ms": 16.0,
+      "t_s": 270
+    },
+    {
+      "ok": false,
+      "error": "OperationalError(1105, 'other error for mpp stream: Code: 49, e.displayText() = DB::Exception: read_block failed in columnar, e.what() = DB::Exception,')",
+      "ms": 12.4,
+      "t_s": 300
+    }
+  ]
+}

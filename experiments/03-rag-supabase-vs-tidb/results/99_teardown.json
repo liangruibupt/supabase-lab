@@ -1,0 +1,52 @@
+{
+  "supabase": [
+    {
+      "sql": "drop schema if exists exp3 cascade",
+      "ok": true
+    },
+    {
+      "sql": "drop extension if exists pgroonga",
+      "ok": true
+    },
+    {
+      "sql": "drop extension if exists pg_trgm",
+      "ok": true
+    },
+    {
+      "sql": "drop extension if exists vector",
+      "ok": false,
+      "error": "SQL HTTP 400: {\"message\":\"Failed to run sql query: ERROR:  2BP01: cannot drop extension vector because other objects depend on it\\nDETAIL:  column embedding of table intel.readme_chunks depends on type vector\\ncolumn embedding of table intel.memories depends on type vector\\nHINT:  Use DROP ... CASCA"
+    }
+  ],
+  "tidb": [
+    {
+      "sql": "DROP DATABASE IF EXISTS exp3",
+      "ok": true
+    }
+  ],
+  "supabase_left": {
+    "exp3_objects": [
+      {
+        "n": 0
+      }
+    ],
+    "exp3_schema": [
+      {
+        "n": 0
+      }
+    ],
+    "extensions": [
+      {
+        "extname": "vector"
+      }
+    ]
+  },
+  "tidb_left_databases": [
+    "INFORMATION_SCHEMA",
+    "PERFORMANCE_SCHEMA",
+    "intel",
+    "mysql",
+    "sys",
+    "test"
+  ]
+}
