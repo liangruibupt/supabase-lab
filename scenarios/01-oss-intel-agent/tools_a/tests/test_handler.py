@@ -121,20 +121,20 @@ def test_boundary_values_accepted(fakes):
 def test_top_repos_sql_with_category():
     sql, params = handler.sql_top_repos("WatchEvent", "vector-db", 7, 5)
     assert "JOIN intel.repo_catalog" in sql and "c.category = %s" in sql
-    assert params == ("WatchEvent", datetime(2026, 11, 20), datetime(2026, 11, 27), "vector-db", 5)
+    assert params == ("WatchEvent", datetime(2026, 10, 13), datetime(2026, 10, 20), "vector-db", 5)
     assert "ORDER BY cnt DESC" in sql
 
 
 def test_top_repos_sql_without_category_counts_all_repos():
     sql, params = handler.sql_top_repos("ForkEvent", None, 1, 20)
     assert "LEFT JOIN intel.repo_catalog" in sql and "category = %s" not in sql
-    assert params == ("ForkEvent", datetime(2026, 11, 26), datetime(2026, 11, 27), 20)
+    assert params == ("ForkEvent", datetime(2026, 10, 19), datetime(2026, 10, 20), 20)
 
 
 def test_repo_activity_sql_and_params():
     sql, params = handler.sql_repo_activity("pgvector/pgvector", 3)
     assert "action = 'opened'" in sql and "repo_name = %s" in sql
-    assert params == ("pgvector/pgvector", datetime(2026, 11, 24), datetime(2026, 11, 27))
+    assert params == ("pgvector/pgvector", datetime(2026, 10, 17), datetime(2026, 10, 20))
 
 
 def test_user_values_never_in_sql_text(fakes):
@@ -182,11 +182,11 @@ def test_list_categories(fakes):
 
 def test_repo_activity_fills_missing_days(fakes):
     fakes.tidb.results = lambda sql, p: [
-        {"day": date(2026, 11, 25), "stars": 4, "forks": 1, "prs_opened": 0, "issues_opened": 2}]
+        {"day": date(2026, 10, 18), "stars": 4, "forks": 1, "prs_opened": 0, "issues_opened": 2}]
     out = call("repo_activity", {"repo_name": "PGVector/PGVector", "days": 3})
     assert out["repo_name"] == "pgvector/pgvector"
-    assert [d["day"] for d in out["by_day"]] == ["2026-11-24", "2026-11-25", "2026-11-26"]
-    assert out["by_day"][1] == {"day": "2026-11-25", "stars": 4, "forks": 1,
+    assert [d["day"] for d in out["by_day"]] == ["2026-10-17", "2026-10-18", "2026-10-19"]
+    assert out["by_day"][1] == {"day": "2026-10-18", "stars": 4, "forks": 1,
                                 "prs_opened": 0, "issues_opened": 2}
     assert out["by_day"][0]["stars"] == 0
 

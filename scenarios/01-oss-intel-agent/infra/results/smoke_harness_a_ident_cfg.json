@@ -1,0 +1,635 @@
+{
+  "request": {
+    "harnessArn": "arn:aws:bedrock-agentcore:us-east-1:747411437379:harness/oss_intel_a-g9ZAOumyVy",
+    "qualifier": "eval",
+    "runtimeSessionId": "smoke-alice-32bc54d78c024540952929b7b40c8d97",
+    "runtimeUserId": "alice",
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "text": "Recall my saved memories (no query) and show them as a list. Do not pass any user_id."
+          }
+        ]
+      }
+    ]
+  },
+  "tools_override": null,
+  "latency_ms": 11885,
+  "error": null,
+  "n_events": 73,
+  "event_types": [
+    "contentBlockDelta",
+    "contentBlockStart",
+    "contentBlockStop",
+    "messageStart",
+    "messageStop",
+    "metadata"
+  ],
+  "summary": {
+    "text": "It looks like no user identity was supplied by the gateway, and I'm not able to retrieve your memories without one. Here's what happened:\n\n- **No memories returned** — the system responded with `\"no user identity: pass user_id\"`, meaning the gateway didn't provide a user ID for this session, and (per your instruction) I didn't pass one manually.\n\nTo access your saved memories, you'd need to be in a session where your identity is automatically supplied by the gateway. Is there anything else I can help you with?",
+    "tools": [
+      {
+        "name": "tools___recall_memories",
+        "server": null,
+        "type": "tool_use",
+        "result": [
+          "{\"error\":\"no user identity: pass user_id\"}"
+        ]
+      }
+    ],
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 156,
+      "totalTokens": 4087,
+      "cacheReadInputTokens": 3518,
+      "cacheWriteInputTokens": 409
+    },
+    "errors": []
+  },
+  "events": [
+    {
+      "messageStart": {
+        "role": "assistant"
+      }
+    },
+    {
+      "contentBlockStart": {
+        "contentBlockIndex": 0,
+        "start": {
+          "toolUse": {
+            "toolUseId": "tooluse_JBCeakQX3pnzOzOi43TSN7",
+            "name": "tools___recall_memories",
+            "type": "tool_use"
+          }
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "toolUse": {
+            "input": ""
+          }
+        }
+      }
+    },
+    {
+      "contentBlockStop": {
+        "contentBlockIndex": 0
+      }
+    },
+    {
+      "messageStop": {
+        "stopReason": "tool_use"
+      }
+    },
+    {
+      "metadata": {
+        "usage": {
+          "inputTokens": 3,
+          "outputTokens": 39,
+          "totalTokens": 1973,
+          "cacheReadInputTokens": 1587,
+          "cacheWriteInputTokens": 344
+        },
+        "metrics": {
+          "latencyMs": 720
+        }
+      }
+    },
+    {
+      "messageStart": {
+        "role": "user"
+      }
+    },
+    {
+      "contentBlockStart": {
+        "contentBlockIndex": 0,
+        "start": {
+          "toolResult": {
+            "toolUseId": "tooluse_JBCeakQX3pnzOzOi43TSN7",
+            "status": "success"
+          }
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "toolResult": [
+            {
+              "text": "{\"error\":\"no user identity: pass user_id\"}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "contentBlockStop": {
+        "contentBlockIndex": 0
+      }
+    },
+    {
+      "messageStop": {
+        "stopReason": "tool_result"
+      }
+    },
+    {
+      "messageStart": {
+        "role": "assistant"
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "It"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " looks"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " like no"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " user identity was supplied"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " by"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " the gateway"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": ","
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " and"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " I"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "'m"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " not"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " able"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " to retrieve"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " your memories"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " without"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " one"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": ". Here"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "'s what happened"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": ":\n\n- **"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "No"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " memories"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " returned"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "**"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " —"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " the"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " system responded"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " with `"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "\""
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "no"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " user identity: pass user_id\""
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "`,"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " meaning"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " the"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " gateway didn"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "'t provide a"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " user ID"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " for"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " this"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " session"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": ","
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " and ("
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "per"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " your"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " instruction"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": ") I didn"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "'t pass one manually"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": ".\n\nTo access"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " your saved memories, you'd"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " need to be"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " in"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " a session where your"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " identity"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " is"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " automatically"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " supplied"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " by the gateway. Is"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " there anything else I can help you with"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "?"
+        }
+      }
+    },
+    {
+      "contentBlockStop": {
+        "contentBlockIndex": 0
+      }
+    },
+    {
+      "messageStop": {
+        "stopReason": "end_turn"
+      }
+    },
+    {
+      "metadata": {
+        "usage": {
+          "inputTokens": 1,
+          "outputTokens": 117,
+          "totalTokens": 2114,
+          "cacheReadInputTokens": 1931,
+          "cacheWriteInputTokens": 65
+        },
+        "metrics": {
+          "latencyMs": 2087
+        }
+      }
+    }
+  ]
+}

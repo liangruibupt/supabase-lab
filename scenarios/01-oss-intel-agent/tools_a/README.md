@@ -70,7 +70,7 @@ claims 作为绑定参数传入（`json.dumps`），不拼接。记忆 SQL 里**
 ## 其他设计
 
 - **校验**：每个工具只接受 schema 里列出的参数，多余参数报错；整数拒绝 bool、字符串和非整数浮点（`7.0` 接受）；`repo_name` 小写后匹配 `owner/name` 正则；`category`、`event_type`、`kind` 走受控词表；文本参数去首尾空白后检查长度。默认值：`days=7`、`limit=10`（两处）、`k=5`。
-- **SQL**：所有值都是绑定参数（PyMySQL `%s`、psycopg `%s`），SQL 文本是固定常量；单元测试检查注入形状的输入只出现在参数里、不出现在 SQL 文本里。时间窗口：`[2026-11-27 00:00 − days, 2026-11-27 00:00)`，即以 2026-11-26 为最后一天往回数。
+- **SQL**：所有值都是绑定参数（PyMySQL `%s`、psycopg `%s`），SQL 文本是固定常量；单元测试检查注入形状的输入只出现在参数里、不出现在 SQL 文本里。时间窗口：`[2026-10-20 00:00 − days, 2026-10-20 00:00)`，即以 2026-10-19 为最后一天往回数。
 - **top_repos_by_events**：给了 `category` 时 JOIN `repo_catalog` 只统计目录内仓库；没给时统计全部仓库，目录外仓库的 `category` 为 `null`。同票按 `repo_name` 升序。
 - **repo_activity**：按天补零，窗口内每天一条。
 - **search_readmes**：Titan v2（`dimensions=1024`、`normalize=true`）嵌入查询，`ORDER BY embedding <=> $q`，`score = 1 − cosine 距离`，`snippet = left(content, 400)`。带 `category` 过滤时事务内把 `hnsw.ef_search` 调到 200，避免 HNSW 先取候选再过滤导致不足 k 条。

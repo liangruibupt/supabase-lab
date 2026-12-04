@@ -1,0 +1,90 @@
+{
+  "runtime_arn": "arn:aws:bedrock-agentcore:us-east-1:747411437379:runtime/oss_intel_tidb_mcp-0h0C098gEg",
+  "initialize": {
+    "status": 200,
+    "result": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {
+          "experimental": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "serverInfo": {
+          "name": "tidb",
+          "version": "1.30.0"
+        },
+        "instructions": "You are a tidb database expert, you can help me query, create, and execute sql\nstatements on the tidb database.\n\nNotice:\n- use TiDB instead of MySQL syntax for sql statements\n- use `db_query(\"SHOW DATABASES()\")` to get the current database.\n- use switch_database tool only if there's explicit instruction, you can reference different databases\nvia the `<db_name>.<table_name>` syntax.\n- TiDB using VECTOR to store the vector data\n\n    ```sql\n    # Create a table with a vector column, HNSW index supports both `VEC_COSINE_DISTANCE` and `VEC_L2_DISTANCE` functions\n    CREATE TABLE documents (\n        id INT PRIMARY KEY,\n        embedding VECTOR(3),\n        VECTOR INDEX idx_embedding ((VEC_COSINE_DISTANCE(embedding)))\n    );\n\n    # Insert a vector into the table\n    INSERT INTO documents (id, embedding) VALUES (1, '[1,2,3]');\n\n    # Search for similar vectors using cosine similarity:\n\n    SELECT id, document, 1 - VEC_COSINE_DISTANCE(embedding, '[1,2,3]') AS similarity\n    FROM documents\n    ORDER BY similarity DESC\n    LIMIT 3;\n    ```\n\n    "
+      }
+    }
+  },
+  "tools_list": {
+    "status": 200,
+    "tools": [
+      "show_databases",
+      "show_tables",
+      "db_query"
+    ]
+  },
+  "aggregate": {
+    "status": 200,
+    "sql": "SELECT type, COUNT(*) AS n FROM intel.gh_events GROUP BY type ORDER BY n DESC",
+    "result": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"rows\": [\n    {\n      \"type\": \"PullRequestEvent\",\n      \"n\": 1294\n    },\n    {\n      \"type\": \"IssuesEvent\",\n      \"n\": 482\n    },\n    {\n      \"type\": \"WatchEvent\",\n      \"n\": 139\n    },\n    {\n      \"type\": \"ForkEvent\",\n      \"n\": 44\n    }\n  ],\n  \"truncated\": false\n}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  "write_refused": {
+    "status": 200,
+    "sql": "DELETE FROM intel.repo_catalog WHERE repo_name = 'x/y'",
+    "result": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Error executing tool db_query: read-only server: statements must start with one of ('select', 'with', 'show', 'describe', 'desc', 'explain')"
+          }
+        ],
+        "isError": true
+      }
+    }
+  },
+  "mysql_user": {
+    "status": 200,
+    "sql": "SELECT user FROM mysql.user LIMIT 1",
+    "result": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Error executing tool db_query: (pymysql.err.OperationalError) (1142, \"SELECT command denied to user '<cluster-prefix>.intel_ro'@'%' for table 'user'\")\n[SQL: SELECT user FROM mysql.user LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/21/e3q8)"
+          }
+        ],
+        "isError": true
+      }
+    }
+  }
+}
