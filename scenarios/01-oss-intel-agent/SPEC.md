@@ -151,7 +151,7 @@ grant select, insert, delete on intel.memories to authenticated;
 ## 8. 需要用户做的事
 
 1. 运行 `infra/grant_permissions.sh`（管理员权限，CloudShell 最简单），给 harness、Gateway、Lambda 的执行角色授权并允许本机角色 PassRole。
-2. 为方案 B 再建一个只读 Supabase 令牌：只授权 us-east-1 项目，权限 Database RO、Project settings RO，存到 `/home/ubuntu/.config/supabase-lab/supabase_pat_useast1_readonly`，键名 `kirocrew-test-useast1-readonly-token`。
+2. ✅ 方案 B 的只读 Supabase 令牌（只授权 us-east-1 项目，Database RO、Project settings RO）已就位：`/home/ubuntu/.config/supabase-lab/supabase_pat_mcp_readonly`，键名 `kirocrew-test-useast1-readonly-token`（同文件里的 `kirocrew-test-readonly-token` 是首尔项目的，方案 B 不用）。2026-12-04 实测：可 SELECT，CREATE TABLE 报 `25006`，`/api-keys` 403，首尔项目 403。
 3. 测试完成前不要删除 TiDB 集群。
 
 ## 9. 目录与所有权
