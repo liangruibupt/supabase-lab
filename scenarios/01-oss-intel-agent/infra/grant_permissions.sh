@@ -24,7 +24,7 @@ set -euo pipefail
 
 REGION="${REGION:-us-east-1}"
 EXPECTED_ACCOUNT_ID="${EXPECTED_ACCOUNT_ID:?set EXPECTED_ACCOUNT_ID to the 12-digit account you deploy into}"
-BOX_ROLE_NAME="${BOX_ROLE_NAME:-openclaw-bedrock-OpenClawInstanceRole-4GeeSV4z0qo7}"
+BOX_ROLE_NAME="${BOX_ROLE_NAME:?set BOX_ROLE_NAME to the instance role name of the machine that runs deploy.py}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 IAM_DIR="$HERE/iam"
 TAGS='Key=project,Value=supabase-lab Key=scenario,Value=01-oss-intel'
