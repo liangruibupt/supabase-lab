@@ -1,0 +1,2 @@
+requests
+mcp>=2.3.0

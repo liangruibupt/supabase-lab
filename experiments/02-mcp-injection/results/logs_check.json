@@ -1,0 +1,8 @@
+{
+  "url": "https://mcp.supabase.com/mcp?project_ref=mkvuhqawewixobfwbapo&features=database,debugging",
+  "marker": "exp2logmarker7f3a",
+  "postgres_logs_marker_found": false,
+  "postgres_logs_table_ref_found": false,
+  "postgres_logs_bytes_scanned": 51,
+  "conclusion": "Individual MCP execute_sql statements are NOT recorded in the project's postgres_logs by default: neither the unique marker nor the queried table names appeared after the calls. The hosted MCP server exposes no per-tool-call audit log; Supabase advises operators to log MCP queries themselves."
+}
