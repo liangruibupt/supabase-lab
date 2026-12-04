@@ -250,7 +250,16 @@ TiDB 默认计划下同连接读（13.5 ms）比另一连接读（8.0 ms）慢�
 | 5e | 同上，强制 TiKV 的向量查询 | 正常，但是全表暴力扫描，**362 ms** |
 | 5e | `ALTER TABLE docs COMPACT TIFLASH REPLICA` 之后 | 仍然报错 |
 
-结论：在这个 Starter 集群（v8.5.3-serverless）上，**带向量索引的表只要发生 `DELETE`，走向量索引的查询就会失败**，且不会在 10 分钟内自愈。Agent 记忆一定会有删除（过期、用户要求遗忘、去重），所以这是阻断问题。没有测 `UPDATE`。这是单个集群上的观察，没有和 PingCAP 确认是否已知问题；结果在 [05c](results/05c_tidb_delete_probe.json)、[05d](results/05d_tidb_docs_delete.json)、[05e](results/05e_tidb_after_delete.json)。
+结论：在这个 Starter 集群（v8.5.3-serverless）上，**带向量索引的表只要发生 `DELETE`，走向量索引的查询就会失败**，且不会在 10 分钟内自愈。Agent 记忆一定会有删除（过期、用户要求遗忘、去重），所以这是阻断问题。没有测 `UPDATE`。这是单个集群上的观察；结果在 [05c](results/05c_tidb_delete_probe.json)、[05d](results/05d_tidb_docs_delete.json)、[05e](results/05e_tidb_after_delete.json)。
+
+**查证（2026-12-04）：有一个报错相同的已修复 issue，但不能确定是同一个问题。**
+
+- [pingcap/tiflash#11064](https://github.com/pingcap/tiflash/issues/11064)（2026-08-28，`type/bug`、`severity/major`、`affects-26.3`）：标题就是"read_block failed in columnar for vector index file"，报错和触发查询（`ORDER BY vec_cosine_distance(...) LIMIT k`）都和本实验一样，版本写的是 "master next-gen"，日志里有 keyspace（多租户 serverless 架构才有）。
+- 修复：[PR #11065](https://github.com/pingcap/tiflash/pull/11065)「fix vector index load concurrently」，2026-08-31 合入 master，原因是并发加载同一个向量索引文件时的竞态；[PR #11066](https://github.com/pingcap/tiflash/pull/11066) 同日合入 `release-nextgen-202603`。
+- 不能确定是同一问题的原因：本实验在修复合入三个多月后（2026-12-04）仍能稳定复现；#11064 说的是并发加载的竞态，没有提到 `DELETE`，而本实验只插入一直正常、删 1 行就开始报错且不恢复。可能是 Starter 还没部署 #11065，也可能是另一个 bug。Starter 返回的版本 `8.0.11-TiDB-v8.5.3-serverless` 是兼容性字符串，看不出实际的 TiFlash 构建。按 "read_block failed"、"vector index + delete" 搜 pingcap 各仓库，没有找到专门讲"DELETE 之后报错"的 issue。
+- 非 Starter 版本：报错里的 "columnar" 和 #11064 的 "next-gen" 指 Starter / Essential 使用的新一代存算分离架构；#11064 只标了 `affects-26.3`，没有标 `may-affects-8.5` 这类传统版本标签。所以 TiDB Cloud Dedicated 和自建 TiDB（传统 TiFlash）**大概率不走这段代码**，但本仓库没有在传统版本上实测。
+- 已向 PingCAP 报告本实验的最小复现：[pingcap/tiflash#11414](https://github.com/pingcap/tiflash/issues/11414)（2026-12-04 提交），问三件事：是否和 #11064 同一根因、#11065 是否已部署到 Starter、传统 TiFlash 是否有同样问题。官方回复后再更新这里。
+- 在 PingCAP 确认修复前，如果要在 Starter 上用向量索引做 agent 记忆：不要物理 `DELETE` 带向量索引的表，改用软删除（例如 `is_active` 标记列，查询时过滤），或者像[场景 01](../../scenarios/01-oss-intel-agent/README.md) 那样把向量放在别的库里。
 
 ## 结果 6：TiDB Starter 冷启动
 
