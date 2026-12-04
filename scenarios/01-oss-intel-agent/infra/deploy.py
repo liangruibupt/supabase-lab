@@ -385,7 +385,7 @@ def main(argv=None):
     ap.add_argument("--dry-run", action="store_true", help="assemble and print redacted requests only")
     ap.add_argument("--update", action="store_true", help="push new config to existing target/harnesses")
     ap.add_argument("--lambda-zip", help="path to the Lambda zip (default: newest tools_a/dist/*.zip)")
-    ap.add_argument("--account-id", help="account id for --dry-run (default 747411437379)")
+    ap.add_argument("--account-id", help="account id for --dry-run (default: placeholder 123456789012 from config.py)")
     ap.add_argument("--set", action="append", metavar="KEY=VALUE",
                     help="override a non-secret harness_b.json placeholder (e.g. TIDB_MCP_RUNTIME_URL)")
     args = ap.parse_args(argv)

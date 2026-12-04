@@ -1,5 +1,5 @@
 {
-  "runtime_arn": "arn:aws:bedrock-agentcore:us-east-1:747411437379:runtime/oss_intel_tidb_mcp-0h0C098gEg",
+  "runtime_arn": "arn:aws:bedrock-agentcore:us-east-1:<aws-account-id>:runtime/oss_intel_tidb_mcp-0h0C098gEg",
   "initialize": {
     "status": 200,
     "result": {

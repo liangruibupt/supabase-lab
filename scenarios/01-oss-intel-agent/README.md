@@ -110,10 +110,8 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 数据加载和部署的步骤分别在 [data/README.md](data/README.md#命令) 和 [infra/DEPLOYMENT.md](infra/DEPLOYMENT.md)。ARN 见 DEPLOYMENT.md §2。
 
-## 还在线的资源和删除
+## 资源状态：已全部删除（2026-12-04）
 
-全部资源仍在部署状态（阶段 3b 没有重新部署、删除或改 IAM）：Secrets Manager 2 个密钥、Lambda `oss-intel-tools`、Gateway `oss-intel-gw` 和它的 target、harness `oss_intel_a` / `oss_intel_b` 及 `eval` endpoint、ECR 仓库和 AgentCore Runtime `oss_intel_tidb_mcp`、API key provider `oss-intel-supabase-mcp-ro`、相关日志组和 4 个 IAM 角色。持续费用主要是 3 个 Secrets Manager 密钥（约 $0.04/天）和 ECR 存储。
+场景 01 的 AWS 资源已全部删除：harness `oss_intel_a` / `oss_intel_b` 及 endpoint、AgentCore Runtime `oss_intel_tidb_mcp`、API key provider、Gateway 和 target、Lambda、ECR 仓库、相关日志组和 4 个 IAM 角色；2 个 Secrets Manager 密钥在 7 天恢复期后永久删除。删除记录和核查结果见 [infra/DEPLOYMENT.md](infra/DEPLOYMENT.md) 开头。测试用的 Supabase 项目和 TiDB Cloud 集群也已由用户删除，所以本目录的数字只能通过重新建库、重新加载数据复现。
 
-数据库：TiDB `intel` 库（3.44 GiB），Supabase `intel` schema（2,089 个 README 块，`intel.memories` 0 行，注入 fixture 块已删除）。
-
-删除按 [infra/DEPLOYMENT.md §4](infra/DEPLOYMENT.md#4-删除逆序) 的逆序命令执行；Kiro Crew 安全规则会拦 agent 执行 `delete-*`，需要用户运行。数据库对象用 [data/sql/tidb_teardown.sql](data/sql/tidb_teardown.sql)、[data/sql/supabase_teardown.sql](data/sql/supabase_teardown.sql)，评测写入的行用 [eval/sql/teardown_eval.sql](eval/sql/teardown_eval.sql)。
+复现时：先按 [infra/DEPLOYMENT.md §1–2](infra/DEPLOYMENT.md) 和 `infra/grant_permissions.sh` 重新授权、部署（脚本需要设置 `EXPECTED_ACCOUNT_ID`）；数据库对象的建删脚本在 [data/sql/](data/sql/)，评测写入的行用 [eval/sql/teardown_eval.sql](eval/sql/teardown_eval.sql) 清理。

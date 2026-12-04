@@ -70,7 +70,7 @@ SPEC §6 要求 `temperature=0`，所以选 **`us.anthropic.claude-sonnet-4-6`**
 
 ## 3. 本机身份与权限（只读查询）
 
-- `aws sts get-caller-identity`：账号 `747411437379`，`assumed-role/openclaw-bedrock-OpenClawInstanceRole-4GeeSV4z0qo7/i-0cc0d792a7a3eab5e`。
+- `aws sts get-caller-identity`：账号 `<aws-account-id>`，`assumed-role/openclaw-bedrock-OpenClawInstanceRole-4GeeSV4z0qo7/i-0cc0d792a7a3eab5e`。
 - 托管策略：`PowerUserAccess`、`CloudWatchAgentServerPolicy`、`AmazonSSMManagedInstanceCore`、`AmazonSSMPatchAssociation`。内联：`BedrockAccessPolicy`（`bedrock:*`、`bedrock-agentcore:*`）、`SSMParameterPolicy`（含 `iam:CreateRole/PutRolePolicy/DeleteRole` 等 on `*`、AgentCore 服务关联角色、以及只对 `AmazonBedrockAgentCore*`、`bedrock-agentcore-*`、`openclaw-mt-*` 等前缀的 `iam:PassRole`）等。
 - 能做：建 Secrets Manager 密钥、Lambda、ECR 仓库并推镜像（PowerUser），AgentCore Gateway / harness / Runtime / API key credential provider（`bedrock-agentcore:*`；provider 背后的 Secrets Manager 密钥由 PowerUser 覆盖），建角色和写内联策略。本机有 docker 且是 arm64（aarch64），TiDB MCP 镜像可以本地构建，不需要 CodeBuild。
 - 不能做：对 `oss-intel-*` 角色 `iam:PassRole`（没有匹配的前缀），建 instance profile，`iam:SimulatePrincipalPolicy`（AccessDenied）。所以 Lambda、Gateway、harness 和 TiDB MCP Runtime 的创建都卡在 PassRole 上，需要用户运行 `grant_permissions.sh`；本机只需要加这一项。
@@ -89,7 +89,7 @@ SPEC §6 要求 `temperature=0`，所以选 **`us.anthropic.claude-sonnet-4-6`**
 
 ## 5. 阶段 2 操作顺序
 
-1. 用户：把 `infra/` 整个上传到 CloudShell（us-east-1），`bash infra/grant_permissions.sh`。脚本会核对账号是 `747411437379`。
+1. 用户：把 `infra/` 整个上传到 CloudShell（us-east-1），`bash infra/grant_permissions.sh`。脚本会核对账号是 `<aws-account-id>`。
 2. agent：`bash verify_permissions.sh`，全部 OK 才继续（会检查 `supabase_pat_mcp_readonly` 里有键 `kirocrew-test-useast1-readonly-token`，只看键名）。
 3. agent：`python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`，先 `.venv/bin/python deploy.py --dry-run` 检查请求体（密钥已遮盖），再 `.venv/bin/python deploy.py`。可以分步：`--steps secrets,lambda,gateway,harness_a` 先跑 A，再 `--steps tidb_mcp,api_key,harness_b`。
 4. `tidb_mcp` 步骤之后、建 harness B 之前，按 option_b README §4 用 SigV4 MCP 客户端对 `state.json` 里的 `tidb_runtime.mcp_url` 做一次 `list_tools`。

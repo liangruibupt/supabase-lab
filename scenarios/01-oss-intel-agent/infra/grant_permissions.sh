@@ -23,7 +23,7 @@
 set -euo pipefail
 
 REGION="${REGION:-us-east-1}"
-EXPECTED_ACCOUNT_ID="${EXPECTED_ACCOUNT_ID:-747411437379}"
+EXPECTED_ACCOUNT_ID="${EXPECTED_ACCOUNT_ID:?set EXPECTED_ACCOUNT_ID to the 12-digit account you deploy into}"
 BOX_ROLE_NAME="${BOX_ROLE_NAME:-openclaw-bedrock-OpenClawInstanceRole-4GeeSV4z0qo7}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 IAM_DIR="$HERE/iam"

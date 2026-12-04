@@ -9,7 +9,7 @@
     "harness": "oss_intel_b",
     "status": "READY",
     "remote_mcp_headers": {
-      "supabase.Authorization": "${arn:aws:bedrock-agentcore:us-east-1:747411437379:token-vault/default/apikeycredentialprovider/oss-intel-supabase-mcp-ro}"
+      "supabase.Authorization": "${arn:aws:bedrock-agentcore:us-east-1:<aws-account-id>:token-vault/default/apikeycredentialprovider/oss-intel-supabase-mcp-ro}"
     },
     "token_in_response": false
   },

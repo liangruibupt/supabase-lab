@@ -71,7 +71,7 @@ flowchart LR
 
 ```text
 AccessDeniedException ... is not authorized to perform: iam:PassRole on resource:
-arn:aws:iam::747411437379:role/basic-execution-role because no identity-based policy allows the iam:PassRole action
+arn:aws:iam::<aws-account-id>:role/basic-execution-role because no identity-based policy allows the iam:PassRole action
 ```
 
 本机实例角色没有 `iam:PassRole`，所以跳过，没有改 IAM、没有开 EC2。脚本保留，有权限时可按"命令"一节补测。
