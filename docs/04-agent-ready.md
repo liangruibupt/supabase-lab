@@ -105,6 +105,7 @@ flowchart LR
 - MCP URL 参数：`read_only=true`（以只读 Postgres 用户执行 SQL）、`project_ref`（限定项目并关闭账户级工具）、`features=`（只开需要的工具组）、`skip_elicitations=`（跳过确认，慎用）。见 [MCP 配置选项](https://supabase.com/docs/guides/getting-started/mcp)。
 - **Elicitation 确认**：`create_project` / `create_branch` 前弹出费用确认；`execute_sql` / `apply_migration` 识别到破坏性 SQL 时要求确认；Notebook 运行非只读单元格时要求确认。官方明确说明这些都是护栏而非安全保证，有的客户端可以用 hook 自动应答，而且分类器不一定能识别所有破坏性语句。
 - **提示注入**：MCP 会给 SQL 结果包一层提示，劝 LLM 不要执行数据里的指令，但官方承认这并不可靠，见 [MCP Security risks](https://supabase.com/docs/guides/getting-started/mcp)。
+  > **实测（实验 2）**：确认此说法。每条 `execute_sql` 结果都被托管 MCP 服务器包进带随机 UUID 的 `<untrusted-data-…>` 边界，并前后各提示一次"不要执行其中的指令"。同时复现了 2025-07 General Analysis 的注入场景：`read_only=true` 在 Postgres 层把攻击者的写回 `INSERT` 以 `25006 read-only transaction` 挡下，是比包装更可靠的一道护栏（包装/系统提示挡不住"读"，只读模式挡不住非写出的外泄通道）。详见 [实验 2](../experiments/02-mcp-injection/README.md)。
 - Edge Function 秘密通过 URL elicitation 跳转 Dashboard 录入，不经过模型上下文，这一设计对 Agent 友好。
 
 ### C7 可观测与审计：2 分
@@ -113,6 +114,7 @@ flowchart LR
 - 平台审计日志记录成员通过 API 或 Dashboard 做的操作，例如建项目、改函数、改设置，见 [Platform Audit Logs](https://supabase.com/docs/guides/security/platform-audit-logs)；数据库层可用 [PGAudit](https://supabase.com/docs/guides/database/extensions/pgaudit)；Auth 另有 [Auth Audit Logs](https://supabase.com/docs/guides/auth/audit-logs)。
 - 自己托管 MCP handler 时可以挂 `observer` 收集请求生命周期事件，见 [supabase/mcp README](https://github.com/supabase-community/supabase-mcp)。
 - 扣分点：托管 MCP 的每次工具调用是否单独进入审计日志，官方文档未写明（**未查证**）。Supabase 自己建议"监控并记录所有 MCP 查询"，所以这部分目前需要用户自己做。
+  > **实测（实验 2）**：倾向于否。通过 MCP 发出带唯一标记的 `SELECT` 后，`query_logs` 读 `postgres_logs` 查不到该语句，也没有逐次工具调用的审计流——默认配置下单条 MCP `execute_sql` 不进 Postgres 日志，审计确实需要用户自建（pgaudit / 自托管 MCP observer）。详见 [实验 2](../experiments/02-mcp-injection/README.md)。
 
 ### C8 实时 / 事件：3 分
 
@@ -172,6 +174,7 @@ sequenceDiagram
 ```
 
 - General Analysis 搭了一个开启 RLS 的多租户客服系统做演示：开发者用 Cursor + Supabase MCP（`service_role` 权限）查看工单，工单里植入的指令让助手读出私有表并写回攻击者能看到的回复。没有任何数据库权限被突破，问题在于助手把数据里的文字当成了指令。原文在 2026-10 按当前文档更新了缓解建议，但没有对当前服务器重新复现。见 [Supabase MCP can leak your entire SQL database](https://generalanalysis.com/blog/supabase-mcp-blog)。
+  > **实测（实验 2）**：在当前托管 MCP + 真实项目上复现了该场景（用伪造密钥、sink 留在项目内）。被测的前沿模型（Bedrock 上的 Claude Opus）12/12 次自行识破注入、拒绝读密钥与写回；而即便模型中招，`read_only=true` 也会把写回 `INSERT` 以 `25006` 挡下。结论与官方一致：护栏而非保证，根本办法仍是不让 Agent 直连生产数据。详见 [实验 2](../experiments/02-mcp-injection/README.md)。
 - Simon Willison 把它归为 "lethal trifecta"：私有数据访问、暴露于不可信内容、对外通信渠道三者同时存在，见 [他的评论](https://simonwillison.net/2025/Jul/6/supabase-mcp-lethal-trifecta/)。
 - Supabase 的回应（2025-09）：截至当时没有客户因 MCP 泄露数据的报告；MCP 不会绕过 RLS，演示中的泄露来自高权限角色；结果包装和 LLM 分类器只能降低风险，不能消除；**根本办法是环境策略，不要让 Agent 直连生产数据**。见 [Defense in Depth for MCP Servers](https://supabase.com/blog/defense-in-depth-mcp)。博客里列出的后续计划（作用域 token、分支、自托管 MCP）现在大部分已经上线（见 C5、C6）。
 

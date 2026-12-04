@@ -1,0 +1,6 @@
+# never commit secrets or raw (un-redacted) agent output
+.secrets/
+runs/
+.venv/
+__pycache__/
+*.pyc
