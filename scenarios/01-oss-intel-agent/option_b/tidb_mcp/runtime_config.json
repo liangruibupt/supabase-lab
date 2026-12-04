@@ -1,0 +1,21 @@
+{
+  "agentRuntimeName": "oss_intel_tidb_mcp",
+  "description": "Read-only TiDB MCP server for harness oss_intel_b (intel_ro, SELECT ON intel.* only)",
+  "agentRuntimeArtifact": {
+    "containerConfiguration": {
+      "containerUri": "${TIDB_MCP_IMAGE_URI}"
+    }
+  },
+  "roleArn": "${TIDB_MCP_RUNTIME_ROLE_ARN}",
+  "networkConfiguration": {
+    "networkMode": "PUBLIC"
+  },
+  "protocolConfiguration": {
+    "serverProtocol": "MCP"
+  },
+  "environmentVariables": {
+    "TIDB_SECRET_ID": "oss-intel/tidb-ro",
+    "TIDB_MCP_MAX_ROWS": "200",
+    "TIDB_MCP_MAX_EXECUTION_MS": "15000"
+  }
+}

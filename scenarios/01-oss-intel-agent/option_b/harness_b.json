@@ -1,0 +1,82 @@
+{
+  "harnessName": "oss_intel_b",
+  "executionRoleArn": "${HARNESS_ROLE_ARN}",
+  "model": {
+    "bedrockModelConfig": {
+      "modelId": "${MODEL_ID}",
+      "temperature": 0.0,
+      "maxTokens": 4096
+    }
+  },
+  "systemPrompt": [
+    {
+      "text": "${SYSTEM_PROMPT_B}"
+    }
+  ],
+  "tools": [
+    {
+      "type": "remote_mcp",
+      "name": "supabase",
+      "config": {
+        "remoteMcp": {
+          "url": "https://mcp.supabase.com/mcp?project_ref=olwygcmeondftyadcqzl&read_only=true&features=database",
+          "headers": {
+            "Authorization": "${arn:aws:bedrock-agentcore:us-east-1:${ACCOUNT_ID}:token-vault/default/apikeycredentialprovider/oss-intel-supabase-mcp-ro}"
+          }
+        }
+      }
+    },
+    {
+      "type": "remote_mcp",
+      "name": "tidb",
+      "config": {
+        "remoteMcp": {
+          "url": "${TIDB_MCP_RUNTIME_URL}",
+          "outboundAuth": {
+            "awsIam": {
+              "service": "bedrock-agentcore",
+              "region": "us-east-1"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "agentcore_gateway",
+      "name": "gw",
+      "config": {
+        "agentCoreGateway": {
+          "gatewayArn": "${GATEWAY_ARN}",
+          "outboundAuth": {
+            "awsIam": {}
+          }
+        }
+      }
+    }
+  ],
+  "allowedTools": [
+    "@supabase/execute_sql",
+    "@supabase/list_tables",
+    "@tidb/db_query",
+    "@tidb/show_tables",
+    "@gw/${MEMORY_TARGET_NAME}___save_memory",
+    "@gw/${MEMORY_TARGET_NAME}___recall_memories"
+  ],
+  "memory": {
+    "disabled": {}
+  },
+  "environment": {
+    "agentCoreRuntimeEnvironment": {
+      "networkConfiguration": {
+        "networkMode": "PUBLIC"
+      }
+    }
+  },
+  "maxIterations": 12,
+  "timeoutSeconds": 120,
+  "tags": {
+    "project": "supabase-lab",
+    "scenario": "01-oss-intel",
+    "option": "b"
+  }
+}
