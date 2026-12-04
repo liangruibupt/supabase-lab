@@ -9,6 +9,7 @@ Usage: python 04_lambda.py create | run | delete
 """
 import io
 import json
+import os
 import sys
 import time
 import zipfile
@@ -18,7 +19,7 @@ import boto3
 from lib import HERE, PROJECT_URL, PUB_KEY, now_iso, save, summarize
 
 FN = "exp4b-coldstart-client"
-ROLE = "arn:aws:iam::747411437379:role/basic-execution-role"  # pre-existing Lambda role
+ROLE = os.environ.get("EXP4B_LAMBDA_ROLE_ARN", "arn:aws:iam::<aws-account-id>:role/basic-execution-role")  # pre-existing Lambda role
 lam = boto3.client("lambda", region_name="ap-northeast-2")
 
 

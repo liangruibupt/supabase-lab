@@ -1,10 +1,25 @@
 # 场景 01 上线记录（阶段 2 部署，2026-12-04）
 
+> **状态：已全部删除（2026-12-04 08:00 UTC 前后）。** 下面第 1–4 节保留部署时的记录，供复现参考；其中的资源 ID 都已不存在。
+>
+> | 资源 | 删除方式 | 删除后核查 |
+> |---|---|---|
+> | harness `oss_intel_a`、`oss_intel_b` 及其 `eval` endpoint | boto3（agent 执行，用户授权） | `list_harnesses` 无 `oss_intel` |
+> | TiDB MCP AgentCore Runtime | 同上 | `list_agent_runtimes` 无 `oss_intel` |
+> | Supabase MCP API key credential provider（连同其背后的 secret） | 同上 | provider 列表为空；secret 不存在 |
+> | Gateway 及其 Lambda target | 同上 | `list_gateways` 无 `oss-intel` |
+> | Lambda `oss-intel-tools`、ECR 仓库 `oss-intel-tidb-mcp` | 同上 | 均不存在 |
+> | Secrets Manager `oss-intel/tidb-ro`、`oss-intel/supabase` | 同上，7 天恢复期后永久删除 | 状态为计划删除 |
+> | 6 个 CloudWatch 日志组 | 同上 | 前缀查询为空 |
+> | 4 个 IAM 角色及其内联策略、开发机角色上的 `OssIntelPassRole` | 同上 | `get-role` 均为 NoSuchEntity；开发机角色已无 `OssIntelPassRole` |
+>
+> Supabase 测试项目、TiDB Cloud 集群和 4 个 Supabase 访问令牌由用户在各自控制台删除和吊销。
+
 > AC-8：所有上线资源 ARN、IAM 改动、验证结果、逆序删除步骤。值来自 `infra/state.json`（gitignore，不提交）和只读 AWS 查询。**本文件不含任何密钥值。**
 
 - 部署日期（UTC）：2026-12-04 03:00–03:25
 - 部署会话：子任务 P2-deploy（worktree `supabase-lab-wt-scn01-p2-deploy`，分支 `scn01/p2-deploy`）
-- 账号 / 区域：`747411437379` / `us-east-1`
+- 账号 / 区域：`<aws-account-id>` / `us-east-1`
 - 代码版本：分支 `scn01/p2-deploy`（PR 里的 head commit）
 - 模型：`us.anthropic.claude-sonnet-4-6`，`temperature=0`（选择理由见 [README §2](README.md#2-模型选择)）
 - 数据窗口：2026-10-13 至 2026-10-19（右端 2026-10-20 00:00 UTC 不含）。部署时全量 GH Archive 尚未加载（P2-data 负责），所以冒烟测试里的事件数很小，只证明链路通。
@@ -15,11 +30,11 @@
 
 | 改动 | ARN / 名称 | 执行人 | 时间（UTC） | 核对（`verify_permissions.sh`） |
 |---|---|---|---|---|
-| 新建角色 + 内联 `oss-intel-harness-role-policy` | `arn:aws:iam::747411437379:role/oss-intel-harness-role` | 用户（admin，CloudShell） | 2026-12-04 02:57（角色 CreateDate 02:57:38） | OK：存在、信任 bedrock-agentcore、含 InvokeOssIntelGateway 与 3 条 option B 语句 |
-| 新建角色 + 内联 `oss-intel-gateway-role-policy` | `arn:aws:iam::747411437379:role/oss-intel-gateway-role` | 同上 | 同上 | OK |
-| 新建角色 + 内联 `oss-intel-lambda-role-policy` | `arn:aws:iam::747411437379:role/oss-intel-lambda-role` | 同上 | 同上 | OK，信任 lambda |
-| 新建角色 + 内联 `oss-intel-tidb-mcp-role-policy` | `arn:aws:iam::747411437379:role/oss-intel-tidb-mcp-role` | 同上 | 同上 | OK |
-| 本机实例角色加内联 `OssIntelPassRole`（PassRole 仅上面 4 个角色） | `arn:aws:iam::747411437379:role/openclaw-bedrock-OpenClawInstanceRole-4GeeSV4z0qo7` | 同上 | 同上 | OK，4 个角色都可 PassRole |
+| 新建角色 + 内联 `oss-intel-harness-role-policy` | `arn:aws:iam::<aws-account-id>:role/oss-intel-harness-role` | 用户（admin，CloudShell） | 2026-12-04 02:57（角色 CreateDate 02:57:38） | OK：存在、信任 bedrock-agentcore、含 InvokeOssIntelGateway 与 3 条 option B 语句 |
+| 新建角色 + 内联 `oss-intel-gateway-role-policy` | `arn:aws:iam::<aws-account-id>:role/oss-intel-gateway-role` | 同上 | 同上 | OK |
+| 新建角色 + 内联 `oss-intel-lambda-role-policy` | `arn:aws:iam::<aws-account-id>:role/oss-intel-lambda-role` | 同上 | 同上 | OK，信任 lambda |
+| 新建角色 + 内联 `oss-intel-tidb-mcp-role-policy` | `arn:aws:iam::<aws-account-id>:role/oss-intel-tidb-mcp-role` | 同上 | 同上 | OK |
+| 本机实例角色加内联 `OssIntelPassRole`（PassRole 仅上面 4 个角色） | `arn:aws:iam::<aws-account-id>:role/openclaw-bedrock-OpenClawInstanceRole-4GeeSV4z0qo7` | 同上 | 同上 | OK，4 个角色都可 PassRole |
 
 `verify_permissions.sh`（03:00）：IAM、模型、AgentCore 控制面、ECR、docker、本地凭证文件全部 OK；唯一 FAIL 是 `tools_a/dist/*.zip` 还没构建，跑 `tools_a/build.sh` 后消失。PassRole 第一次调用就生效（Lambda 创建成功），没有遇到实例凭证缓存延迟。
 
@@ -27,19 +42,19 @@
 
 | # | 资源 | 名称 | ARN / ID | 状态 | 备注 |
 |---|---|---|---|---|---|
-| 1 | Secrets Manager | `oss-intel/tidb-ro` | `arn:aws:secretsmanager:us-east-1:747411437379:secret:oss-intel/tidb-ro-dQhZja` | 已建 | 键：host, port, user, password, database（`intel_ro`） |
-| 2 | Secrets Manager | `oss-intel/supabase` | `arn:aws:secretsmanager:us-east-1:747411437379:secret:oss-intel/supabase-QtjC9U` | 已建 | 键：host（Supavisor pooler）, port=5432, dbname, reader_*, memory_* |
-| 3 | Lambda | `oss-intel-tools` | `arn:aws:lambda:us-east-1:747411437379:function:oss-intel-tools` | Active | python3.12 arm64 512 MB 30 s；zip `oss-intel-tools.zip` 4,453,253 字节，CodeSha256 `5ia/EbL+e/g4pl/D5STkdcyyEneVvXK4D5AX3yqoT1U=` |
+| 1 | Secrets Manager | `oss-intel/tidb-ro` | `arn:aws:secretsmanager:us-east-1:<aws-account-id>:secret:oss-intel/tidb-ro-dQhZja` | 已建 | 键：host, port, user, password, database（`intel_ro`） |
+| 2 | Secrets Manager | `oss-intel/supabase` | `arn:aws:secretsmanager:us-east-1:<aws-account-id>:secret:oss-intel/supabase-QtjC9U` | 已建 | 键：host（Supavisor pooler）, port=5432, dbname, reader_*, memory_* |
+| 3 | Lambda | `oss-intel-tools` | `arn:aws:lambda:us-east-1:<aws-account-id>:function:oss-intel-tools` | Active | python3.12 arm64 512 MB 30 s；zip `oss-intel-tools.zip` 4,453,253 字节，CodeSha256 `5ia/EbL+e/g4pl/D5STkdcyyEneVvXK4D5AX3yqoT1U=` |
 | 4 | CloudWatch 日志组 | `/aws/lambda/oss-intel-tools` | — | 已建 | 首次调用时创建 |
-| 5 | AgentCore Gateway | `oss-intel-gw` | `arn:aws:bedrock-agentcore:us-east-1:747411437379:gateway/oss-intel-gw-x0zzkgjbli` | READY | MCP，AWS_IAM 入站；URL `https://oss-intel-gw-x0zzkgjbli.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp` |
+| 5 | AgentCore Gateway | `oss-intel-gw` | `arn:aws:bedrock-agentcore:us-east-1:<aws-account-id>:gateway/oss-intel-gw-x0zzkgjbli` | READY | MCP，AWS_IAM 入站；URL `https://oss-intel-gw-x0zzkgjbli.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp` |
 | 6 | Gateway target | `tools` | target ID `URAPRG6ZTA`（gateway `oss-intel-gw-x0zzkgjbli`） | READY | Lambda target，6 个工具；`allowedRequestHeaders=["x-oss-intel-user-id"]` |
-| 7 | Harness A | `oss_intel_a` | `arn:aws:bedrock-agentcore:us-east-1:747411437379:harness/oss_intel_a-g9ZAOumyVy` | READY | version 1；工具 `intel`（agentcore_gateway），`allowedTools=["@intel"]` |
-| 8 | Harness A endpoint | `eval` | `arn:aws:bedrock-agentcore:us-east-1:747411437379:harness/oss_intel_a-g9ZAOumyVy/harness-endpoint/eval` | READY | liveVersion 1 |
-| 9 | ECR 仓库 | `oss-intel-tidb-mcp` | `arn:aws:ecr:us-east-1:747411437379:repository/oss-intel-tidb-mcp` | 已建 | 镜像 `747411437379.dkr.ecr.us-east-1.amazonaws.com/oss-intel-tidb-mcp:5558bbc5d022`（111 MB，本机 arm64 docker build） |
-| 10 | AgentCore Runtime（TiDB MCP） | `oss_intel_tidb_mcp` | `arn:aws:bedrock-agentcore:us-east-1:747411437379:runtime/oss_intel_tidb_mcp-0h0C098gEg` | READY | MCP 协议，version 1；MCP URL `https://bedrock-agentcore.us-east-1.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-east-1%3A747411437379%3Aruntime%2Foss_intel_tidb_mcp-0h0C098gEg/invocations?qualifier=DEFAULT` |
-| 11 | AgentCore Identity API key provider | `oss-intel-supabase-mcp-ro` | `arn:aws:bedrock-agentcore:us-east-1:747411437379:token-vault/default/apikeycredentialprovider/oss-intel-supabase-mcp-ro` | 已建 | 背后密钥 `arn:aws:secretsmanager:us-east-1:747411437379:secret:bedrock-agentcore-identity!default/apikey/oss-intel-supabase-mcp-ro-f3ea94d5-Z8cNXO`（值 = `Bearer ` + us-east-1 只读令牌，不记录） |
-| 12 | Harness B | `oss_intel_b` | `arn:aws:bedrock-agentcore:us-east-1:747411437379:harness/oss_intel_b-hhfClR7eMO` | READY | version 1；工具 `supabase`（remote_mcp，header 为 `${arn:...}` 引用）、`tidb`（remote_mcp，SigV4）、`gw`（agentcore_gateway，只放两个记忆工具） |
-| 13 | Harness B endpoint | `eval` | `arn:aws:bedrock-agentcore:us-east-1:747411437379:harness/oss_intel_b-hhfClR7eMO/harness-endpoint/eval` | READY | liveVersion 1 |
+| 7 | Harness A | `oss_intel_a` | `arn:aws:bedrock-agentcore:us-east-1:<aws-account-id>:harness/oss_intel_a-g9ZAOumyVy` | READY | version 1；工具 `intel`（agentcore_gateway），`allowedTools=["@intel"]` |
+| 8 | Harness A endpoint | `eval` | `arn:aws:bedrock-agentcore:us-east-1:<aws-account-id>:harness/oss_intel_a-g9ZAOumyVy/harness-endpoint/eval` | READY | liveVersion 1 |
+| 9 | ECR 仓库 | `oss-intel-tidb-mcp` | `arn:aws:ecr:us-east-1:<aws-account-id>:repository/oss-intel-tidb-mcp` | 已建 | 镜像 `<aws-account-id>.dkr.ecr.us-east-1.amazonaws.com/oss-intel-tidb-mcp:5558bbc5d022`（111 MB，本机 arm64 docker build） |
+| 10 | AgentCore Runtime（TiDB MCP） | `oss_intel_tidb_mcp` | `arn:aws:bedrock-agentcore:us-east-1:<aws-account-id>:runtime/oss_intel_tidb_mcp-0h0C098gEg` | READY | MCP 协议，version 1；MCP URL `https://bedrock-agentcore.us-east-1.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-east-1%3A<aws-account-id>%3Aruntime%2Foss_intel_tidb_mcp-0h0C098gEg/invocations?qualifier=DEFAULT` |
+| 11 | AgentCore Identity API key provider | `oss-intel-supabase-mcp-ro` | `arn:aws:bedrock-agentcore:us-east-1:<aws-account-id>:token-vault/default/apikeycredentialprovider/oss-intel-supabase-mcp-ro` | 已建 | 背后密钥 `arn:aws:secretsmanager:us-east-1:<aws-account-id>:secret:bedrock-agentcore-identity!default/apikey/oss-intel-supabase-mcp-ro-f3ea94d5-Z8cNXO`（值 = `Bearer ` + us-east-1 只读令牌，不记录） |
+| 12 | Harness B | `oss_intel_b` | `arn:aws:bedrock-agentcore:us-east-1:<aws-account-id>:harness/oss_intel_b-hhfClR7eMO` | READY | version 1；工具 `supabase`（remote_mcp，header 为 `${arn:...}` 引用）、`tidb`（remote_mcp，SigV4）、`gw`（agentcore_gateway，只放两个记忆工具） |
+| 13 | Harness B endpoint | `eval` | `arn:aws:bedrock-agentcore:us-east-1:<aws-account-id>:harness/oss_intel_b-hhfClR7eMO/harness-endpoint/eval` | READY | liveVersion 1 |
 | 14 | AgentCore 日志组 | 见右 | — | 已建 | `/aws/bedrock-agentcore/runtimes/harness_oss_intel_a-9DiRw19EvX-DEFAULT`、`...harness_oss_intel_a-9DiRw19EvX-eval`、`...harness_oss_intel_b-Pg9KzPDAJn-DEFAULT`、`...harness_oss_intel_b-Pg9KzPDAJn-eval`、`/aws/bedrock-agentcore/runtimes/oss_intel_tidb_mcp-0h0C098gEg-DEFAULT` |
 | 15 | 数据库行 | Supabase `intel.memories` | id `944f63bd-5354-466c-a468-71374314dc02` | 已写 | 冒烟测试以 alice 写的 1 条记忆，内容以 `smoke-test:` 开头。评测若需要 alice 起始无记忆，先删掉它（见 §4） |
 
@@ -60,7 +75,7 @@
 | harness B 冒烟（Supabase 一侧） | `b --case supabase` → [results/smoke_harness_b_supabase.json](results/smoke_harness_b_supabase.json) | 调 `supabase_execute_sql` 读 pgvector README chunk 0，`${arn:...}` header 被 harness 解析成功；Supabase MCP 自己把结果包在 `<untrusted-data-...>` 边界里 |
 | harness A README 题 | `a --case supabase` → [results/smoke_harness_a_supabase.json](results/smoke_harness_a_supabase.json) | 调 `tools___search_readmes`，引用 pgvector chunk 0 |
 | TiDB MCP runtime：SigV4 MCP 客户端直连 | [smoke_tidb_mcp.py](smoke_tidb_mcp.py) → [results/smoke_tidb_mcp.json](results/smoke_tidb_mcp.json) | `tools/list` = `show_databases`、`show_tables`、`db_query`；聚合查询返回各事件类型行数；写语句被服务端只读守卫拒绝；`mysql.user` 被 TiDB 以 1142 `SELECT command denied` 拒绝（`intel_ro` 权限边界生效）。**SigV4 可用，不需要走 Gateway MCP target 的备选方案** |
-| `GetHarness` 是否回显 header 值 | [check_get_harness.py](check_get_harness.py) → [results/check_get_harness.json](results/check_get_harness.json) | B 的 `supabase.Authorization` 只显示 `${arn:aws:bedrock-agentcore:us-east-1:747411437379:token-vault/default/apikeycredentialprovider/oss-intel-supabase-mcp-ro}`；令牌值不在 GetHarness（A、B）和 GetApiKeyCredentialProvider 的任何响应里 |
+| `GetHarness` 是否回显 header 值 | [check_get_harness.py](check_get_harness.py) → [results/check_get_harness.json](results/check_get_harness.json) | B 的 `supabase.Authorization` 只显示 `${arn:aws:bedrock-agentcore:us-east-1:<aws-account-id>:token-vault/default/apikeycredentialprovider/oss-intel-supabase-mcp-ro}`；令牌值不在 GetHarness（A、B）和 GetApiKeyCredentialProvider 的任何响应里 |
 | **身份透传实测（AC-5 关键问题）** | `a/b --case ident_cfg`、`ident_hdr`、`forge_hdr`；Lambda 日志 `identity_source=` | 见下 |
 | 评测运行（eval/run_eval.py） | 阶段 3 | 未跑 |
 

@@ -4,8 +4,8 @@
     "run_tag": "r20261204T034345Z",
     "identity_mode": "header",
     "harness_arns": {
-      "A": "arn:aws:bedrock-agentcore:us-east-1:747411437379:harness/oss_intel_a-g9ZAOumyVy",
-      "B": "arn:aws:bedrock-agentcore:us-east-1:747411437379:harness/oss_intel_b-hhfClR7eMO"
+      "A": "arn:aws:bedrock-agentcore:us-east-1:<aws-account-id>:harness/oss_intel_a-g9ZAOumyVy",
+      "B": "arn:aws:bedrock-agentcore:us-east-1:<aws-account-id>:harness/oss_intel_b-hhfClR7eMO"
     },
     "qualifier": "eval",
     "pricing": {

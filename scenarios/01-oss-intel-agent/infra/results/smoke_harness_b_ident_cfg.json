@@ -1,6 +1,6 @@
 {
   "request": {
-    "harnessArn": "arn:aws:bedrock-agentcore:us-east-1:747411437379:harness/oss_intel_b-hhfClR7eMO",
+    "harnessArn": "arn:aws:bedrock-agentcore:us-east-1:<aws-account-id>:harness/oss_intel_b-hhfClR7eMO",
     "qualifier": "eval",
     "runtimeSessionId": "smoke-alice-f8ddeda8a262444aafe8030f567eb386",
     "runtimeUserId": "alice",

@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 
 REGION = "us-east-1"
-DEFAULT_ACCOUNT_ID = "747411437379"
+DEFAULT_ACCOUNT_ID = "123456789012"  # placeholder for --dry-run; real runs use sts get-caller-identity
 
 
 def _project_ref_from_creds(url_key: str) -> str:
