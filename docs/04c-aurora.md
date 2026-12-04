@@ -2,6 +2,8 @@
 
 > 最后查证日期: 2026-12-04
 >
+> 2026-12-04 重新评分：主分只算 GA 功能，预览功能只进"含预览"分数；没有分支也没有克隆时 C2 最多 1 分；每项标注证据类型（实测 / 文档）。变动：Aurora PostgreSQL 主分改为 24/30（含预览 25/30）；Aurora DSQL 的 C2 从 2 降到 1，主分从 19/30 降到 18/30。
+>
 > 本文是 [04 Supabase 是不是 Agent Ready Database？](04-agent-ready.md) 的子文档。沿用 04 第 1 节的 10 项标准（C1–C10，每项 0–3 分）和 4 种 agent 模式（A 编码 Agent、B AI App Builder、C 记忆 / RAG、D 每会话一个临时库），分数可以和 Supabase 23/30、[Neon](04a-neon.md) 24/30、[TiDB Cloud](04b-tidb-cloud.md) 16/30 直接比较。
 >
 > 范围：**Aurora PostgreSQL**（含 Serverless v2、pgvector，以及 re:Invent 2026 发布的 4 项预览：database branching、data groups、S3 Tables / Iceberg 复制、Aurora MySQL 的 database cluster groups）和 **Aurora DSQL** 两个产品，分开评分，因为它们在 agent 相关能力上差别很大。Aurora 与 Supabase 的通用对比见 [02 Supabase vs AWS](02-vs-aws.md)。
@@ -10,8 +12,9 @@
 
 ## TL;DR
 
-- **Aurora PostgreSQL：是（含预览功能时 25/30，只算 GA 为 24/30）。** 它在权限（C5）和审计（C7）上是这几家里最强的：IAM 数据库认证用 15 分钟过期的令牌，CloudTrail 记录控制面调用，托管 AWS MCP Server 的调用在 CloudWatch 里和人的调用分开统计，库内有 pgAudit 和动态脱敏。2026-12 预览的 **database branching** 补上了过去最大的短板（C2）：copy-on-write、带真实数据、强制 TTL、继承脱敏策略和数据库角色、每个分支一套可缩到 0 的 serverless 计算。短板是没有平台内的队列和实时推送（C8 2 分、C9 1 分），以及"每会话一个库"仍受配额限制。
-- **Aurora DSQL：部分是（19/30，没有计入任何预览功能）。** 闲置不收 DPU、秒级建集群、审计日志投递到 S3、CDC 已 GA，适合当 agent 的事务状态库。但它**没有 pgvector 和全文检索**（C4 1 分），没有分支或克隆，官方 MCP 的只读模式是客户端尽力拦截，没有定时任务（C9 0 分）。2026-11 起已支持 PL/pgSQL（但不支持 `EXCEPTION` 块和游标）。单事务最多改 3,000 行、事务最长 5 分钟、每库最多 1,000 张表这些限制仍在。
+- **Aurora PostgreSQL：是，主分 24/30（含预览 25/30）。** 主分只算 GA 功能。它在权限（C5）和审计（C7）上是这几家里最强的：IAM 数据库认证用 15 分钟过期的令牌，CloudTrail 记录控制面调用，托管 AWS MCP Server 的调用在 CloudWatch 里和人的调用分开统计，库内有 pgAudit 和动态脱敏。GA 的 fast clone 是带数据的 copy-on-write，但要分两步建集群和实例，官方没有给出秒级的说法，所以 C2 主分 2 分。2026-12 预览的 **database branching**（copy-on-write、带真实数据、强制 TTL、继承脱敏策略和数据库角色、每个分支一套可缩到 0 的 serverless 计算）只计入含预览分数。短板是没有平台内的队列和实时推送（C8 2 分、C9 1 分），以及"每会话一个库"仍受配额限制。
+- **Aurora DSQL：部分是，主分 18/30（没有用到预览功能，含预览分数相同）。** 闲置不收 DPU、秒级建集群、审计日志投递到 S3、CDC 已 GA，适合当 agent 的事务状态库。但它**没有 pgvector 和全文检索**（C4 1 分），**没有分支也没有克隆**（按"无分支则 C2 ≤ 1"的规则，C2 从 2 降到 1），官方 MCP 的只读模式是客户端尽力拦截，没有定时任务（C9 0 分）。2026-11 起已支持 PL/pgSQL（但不支持 `EXCEPTION` 块和游标）。单事务最多改 3,000 行、事务最长 5 分钟、每库最多 1,000 张表这些限制仍在。
+- **证据类型**：本仓库没有在 Aurora 或 DSQL 上做过任何实验，本文所有评分都只依据厂商文档（每项标"文档"）。
 - **两个"未查证"会影响结论**：官方没有给出分支创建耗时；每账户 2,000 个分支的上限是指"同时存在"还是"累计创建"，用户指南措辞不明确。04 第 6.1 节写的分支"约 1 分钟"，本文在官方资料里没有找到出处。
 - **data groups 与 agent 的关系是间接的**：它服务于"一个集群承载很多租户"的平台（模式 B），新文档里出现了一个硬于 RLS 的边界：`DATAGROUP_CONSTRAINED` 角色不能连接自己 data group 以外的库。但它目前只在 PG 19 beta 4 的 Preview 环境里可用，集群 60 天后会被删除，预览期每集群上限是 100 个（AWS News Blog 写的是"上千个"）。本文评分不计入 data groups。
 - **模式 D 成本**（1,000 个短命库 / 月）：Aurora 分支约 **$35–48/月**（按 0.5 ACU 假设，I/O 另计），DSQL 按 DPU 假设在 **$7–167/月** 之间，Neon 约 $16–41，Supabase Pro 短命约 $38、保留 7 天约 $2,283。Aurora 和 DSQL 的瓶颈不在价格，而在配额：每集群 50 个分支，每区域默认 40 个 Aurora 集群、20 个 DSQL 集群（见第 9 节）。
@@ -63,25 +66,39 @@ flowchart TB
 
 ## 3. 逐项评分
 
-| # | 标准 | Aurora PostgreSQL（含预览） | Aurora PostgreSQL（仅 GA） | Aurora DSQL | Supabase（04） | Neon（04a） | TiDB Cloud（04b） |
-|---|---|---|---|---|---|---|---|
-| C1 | Agent 可操作接口 | **3** | 3 | **2** | 3 | 3 | 2 |
-| C2 | 快速临时供给与分支 | **3**（分支预览） | 2 | **2** | 2 | 3 | 3 |
-| C3 | 成本模型 | **2** | 2 | **3** | 1 | 3 | 3 |
-| C4 | 关系 + 向量 + 全文 | **3** | 3 | **1** | 3 | 3 | 2 |
-| C5 | 细粒度最小权限 | **3** | 3 | **2** | 2 | 2 | 1 |
-| C6 | 护栏 | **2** | 2 | **1** | 2 | 2 | 1 |
-| C7 | 可观测与审计 | **3** | 3 | **3** | 2 | 1 | 1 |
-| C8 | 实时 / 事件 | **2** | 2 | **2** | 3 | 2 | 1 |
-| C9 | 队列 / 定时 | **1** | 1 | **0** | 2 | 2 | 0 |
-| C10 | LLM 友好 | **3** | 3 | **3** | 3 | 3 | 2 |
-| | **合计** | **25 / 30** | **24 / 30** | **19 / 30** | 23 / 30 | 24 / 30 | 16 / 30 |
+| # | 标准 | Aurora PostgreSQL 主分（仅 GA） | Aurora PostgreSQL 含预览 | Aurora DSQL 主分 | 证据 | Supabase（04） | Neon（04a） | TiDB Cloud（04b） |
+|---|---|---|---|---|---|---|---|---|
+| C1 | Agent 可操作接口 | **3** | 3 | **2** | 文档 | 3 | 3 | 2 |
+| C2 | 快速临时供给与分支 | **2** | 3（分支预览） | **1**（原 2） | 文档 | 2 | 3 | 3 |
+| C3 | 成本模型 | **2** | 2 | **3** | 文档 | 1 | 3 | 3 |
+| C4 | 关系 + 向量 + 全文 | **3** | 3 | **1** | 文档 | 3 | 3 | 2 |
+| C5 | 细粒度最小权限 | **3** | 3 | **2** | 文档 | 2 | 2 | 1 |
+| C6 | 护栏 | **2** | 2 | **1** | 文档 | 2 | 2 | 1 |
+| C7 | 可观测与审计 | **3** | 3 | **3** | 文档 | 2 | 1 | 1 |
+| C8 | 实时 / 事件 | **2** | 2 | **2** | 文档 | 3 | 2 | 1 |
+| C9 | 队列 / 定时 | **1** | 1 | **0** | 文档 | 2 | 2 | 0 |
+| C10 | LLM 友好 | **3** | 3 | **3** | 文档 | 3 | 3 | 2 |
+| | **合计** | **24 / 30** | 25 / 30 | **18 / 30** | | 23 / 30 | 24 / 30 | 16 / 30 |
 
-**预览怎么计分**：Aurora PostgreSQL 只有 C2 因为 database branching（预览）从 2 升到 3。data groups、S3 Tables 复制、Glue Data Catalog 的 schema 元数据都是预览，但没有改变任何一项分数。DSQL 的分数没有用到预览功能：CDC 2026-07 GA，审计日志和 PL/pgSQL 是 2026-11 的正式发布（见 [DSQL 发布说明](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/release-notes.html)）。
+实测项 0 个，文档项 10 个（Aurora PostgreSQL 和 Aurora DSQL 各 10 项，全部只依据厂商文档；本仓库的实验 1–4、4b、4c 和场景 01 都没有在 Aurora 或 DSQL 上运行）。
+
+写法：Aurora PostgreSQL 为 `主分 24/30（含预览 25/30）`；Aurora DSQL 为 `主分 18/30`，没有用到预览功能，所以没有单独的含预览分数。右边三列是各子文档在 2026-12-04 之前的分数，以各自文档的最新版本为准。
+
+**预览怎么计分**（2026-12-04 按厂商文档重新核对）：
+
+- **Aurora PostgreSQL**：只有 C2 受预览影响。database branching 是预览，见 [What's New：branching](https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/)，所以只进含预览分数（C2 从 2 到 3）。data groups、S3 Tables 复制、Glue Data Catalog 的 schema 元数据也是预览，但没有改变任何一项分数。
+- **Aurora DSQL**：给分用到的功能都已 GA，或者文档里没有预览标记：
+  - CDC 到 Kinesis：2026-07-08 发布说明写明"now generally available"（2026-05 时还是预览），见 [DSQL 发布说明](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/release-notes.html)。
+  - SQL 审计日志投递到 S3：2026-11-18 作为正式功能发布，[审计日志](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/audit-logging.html)页面没有预览字样。
+  - PL/pgSQL：2026-11-19 发布，[PL/pgSQL](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/working-with-plpgsql.html) 页面没有预览字样。它没有让任何一项加分。
+  - 托管 AWS MCP Server：已 GA，见 [AWS MCP Server GA](https://aws.amazon.com/blogs/aws/the-aws-mcp-server-is-now-generally-available/)。
+  - awslabs Aurora DSQL MCP Server：开源的本地工具，不是托管服务，没有 GA / 预览之分；[用户指南页面](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/SECTION_aurora-dsql-mcp-server.html)没有预览字样。
+  - Skills / plugin / Kiro power：[steering 页面](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/SECTION_aurora-dsql-steering.html)没有预览字样。
+  - 秒级建集群：2025-12-11 发布，见 [DSQL 发布说明](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/release-notes.html)。
 
 ### Aurora PostgreSQL
 
-#### C1 Agent 可操作接口：3 分
+#### C1 Agent 可操作接口：3 分 · 证据：文档
 
 - **托管 AWS MCP Server（2026 GA）**：远程托管，用 IAM SigV4 认证，通过本地开源代理桥接到 MCP 的 OAuth；`call_aws` 可以调用 15,000 多个 AWS API，新 API 发布后几天内可用；另有文档检索、服务端沙箱 `run_script`（继承 IAM 权限、没有网络）和 Skills；本身不收费。见 [AWS MCP Server GA](https://aws.amazon.com/blogs/aws/the-aws-mcp-server-is-now-generally-available/)。What's New 明确说分支可以通过 AWS MCP Server 创建和管理，见 [What's New：branching](https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/)。
 - **SQL 层**：awslabs 的 PostgreSQL MCP 只能和 LLM 客户端跑在同一台机器上，工具有 `run_query`、`get_table_schema`、`connect_to_database`、`create_cluster` 等，支持三种连接方式：直连、IAM 认证直连、RDS Data API。见 [awslabs postgres-mcp-server](https://github.com/awslabs/mcp/tree/main/src/postgres-mcp-server)。
@@ -89,27 +106,28 @@ flowchart TB
 - **控制面**：RDS API / CLI / SDK / CloudFormation 覆盖建集群、克隆、分支、快照、参数等全部操作。分支 API 是 `CreateBranch`、`DescribeBranches`、`DeleteBranch`，见 [Getting started with branches](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-branching-getting-started.html)。
 - GA 也是 3 分：托管 MCP、完整 API、CLI 和 Data API 都是 GA。
 
-#### C2 快速临时供给与分支：含预览 3 分，仅 GA 2 分
+#### C2 快速临时供给与分支：主分 2 分（含预览 3 分）· 证据：文档
 
+- **主分（仅 GA）按"无分支则 C2 ≤ 1"的规则重新核对，结论仍是 2 分**：GA 的 fast clone 是带数据的 copy-on-write，建克隆时不复制数据页，见 [Aurora 克隆](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Clone.html)。但它不算快速供给：用户指南只说克隆"设计得快"、比恢复快照快，没有给出耗时；用 CLI 时要先 `restore-db-cluster-to-point-in-time --restore-type copy-on-write` 建出一个没有实例的集群，等它变成 available，再 `create-db-instance` 加 writer，实例 available 后才能连（同一页面）。新建集群同样要建实例，官方也没有给出秒级的说法（**未查证**具体耗时）。规则里"CoW 分支、但供给慢"对应 2 分。
 - **分支（预览）**：带父集群的真实数据、copy-on-write、独立 serverless 计算（0 ACU 起，默认上限 16 ACU，最高 64 ACU，Free Tier 最高 4 ACU）、必须设 1 小时到 90 天的 TTL、到期自动删除；每集群最多 50 个分支（Free Tier 10 个），每账户 2,000 个，只能嵌套一层。见 [Branch limitations and quotas](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-branching-limitations.html)。
-- **给 3 分的理由和保留**：它满足"带数据的 copy-on-write 分支"这一核心要求，强制 TTL 和继承脱敏比 Neon 默认更安全。但官方**没有给出创建耗时**（**未查证**）；也**没有** Neon 那种"打检查点、原地回滚、连接串不变"的能力，分支不能合并回父集群，不能从分支建克隆，见 [Builder Center 介绍](https://builder.aws.com/content/3MISi36HkFzQjTRWcLL8kPvDAOf/introducing-database-branching-for-amazon-aurora-postgresql)（AWS 员工撰写）。如果实测发现创建要几分钟，这一项应降到 2 分。
-- **仅 GA**：fast clone 也是带数据的 CoW，但得到的是一个完整集群，要自己配实例，没有 TTL；每个源最多 15 个 CoW 克隆；每区域默认 40 个集群，见 [Aurora 克隆](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Clone.html) 和 [Aurora 配额](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Limits.html)。新建集群和克隆的耗时官方没有给数字（**未查证**，一般是分钟级）。可以用 API 自动化，但做不到"每个 agent 任务随手一个"，所以 GA 给 2 分。
+- **含预览给 3 分的理由和保留**：它满足"带数据的 copy-on-write 分支"这一核心要求，一个 `create-branch` 调用就拿到带端点的分支，不用另建实例，见 [Getting started with branches](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-branching-getting-started.html)；强制 TTL 和继承脱敏比 Neon 默认更安全。但官方**没有给出创建耗时**（**未查证**），而 3 分要求快速供给，所以这一项只在含预览分数里给 3；也**没有** Neon 那种"打检查点、原地回滚、连接串不变"的能力，分支不能合并回父集群，不能从分支建克隆，见 [Builder Center 介绍](https://builder.aws.com/content/3MISi36HkFzQjTRWcLL8kPvDAOf/introducing-database-branching-for-amazon-aurora-postgresql)（AWS 员工撰写）。如果实测发现创建要几分钟，这一项应降到 2 分。
+- **GA 的其他限制**：fast clone 得到的是一个完整集群，没有 TTL；每个源最多 15 个 CoW 克隆，之后变全量拷贝；每区域默认 40 个集群，见 [Aurora 克隆](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Clone.html) 和 [Aurora 配额](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Limits.html)。可以用 API 自动化，但做不到"每个 agent 任务随手一个"。
 
-#### C3 成本模型：2 分
+#### C3 成本模型：2 分 · 证据：文档
 
 - Serverless v2 在 US East (Ohio) 是 $0.12/ACU-hour（I/O-Optimized $0.16），存储 $0.10/GB-month 加 I/O $0.20/百万次（I/O-Optimized 存储 $0.225/GB-month、I/O 不另计）。数字来自 AWS Price List API（`aws pricing get-products`，2026-12-04 读取），对应 [Aurora 定价页](https://aws.amazon.com/rds/aurora/pricing/)（定价页表格在抓取时没有渲染出数字，页面上的算例同样用 $0.12）。
 - **能归零**：最小容量 0 ACU 时闲置不收实例费，见 [自动暂停](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html)。分支本身不另收费，只按分支用掉的 serverless 计算和分支里改过的数据计费，见 [What's New：branching](https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/)。
 - **不给 3 分的原因**：闲置至少 5 分钟才暂停，恢复约 15 秒；存储始终计费；没有每月免费的库额度（新客户只有 AWS 通用抵扣金，见 [定价页](https://aws.amazon.com/rds/aurora/pricing/)）；"每会话一个库"会撞到每区域 40 个集群或每集群 50 个分支的上限。
 - data groups 把许多租户装进一个共享集群，按标准 Aurora 价格计费，但要求 I/O-Optimized 存储，见 [data groups billing](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-data-groups-overview.html)。预览期没有公布额外价格，所以不影响评分。
 
-#### C4 关系 + 向量 + 全文：3 分
+#### C4 关系 + 向量 + 全文：3 分 · 证据：文档
 
 - **向量**：Aurora PostgreSQL 16.14+、17.10+、18.4+ 带 pgvector 0.8.2，更早的小版本是 0.8.0 或 0.8.1，见 [Aurora PostgreSQL 扩展列表](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/AuroraPostgreSQL.Extensions.html)。
 - **全文**：PostgreSQL 自带 `tsvector`；扩展列表里有 `pg_trgm` 和按二元组切分、能用于中日韩文本的 `pg_bigm`，但没有 zhparser、PGroonga、pg_jieba（同一扩展列表）。04 实验 3 发现 Supabase 的短板正是中文全文，`pg_bigm` 可能是 Aurora 上的替代方案，召回率**未实测**。混合检索要自己用 SQL 组合（RRF 等），没有托管的混合检索函数。
 - **在 SQL 里生成 embedding**：Aurora 机器学习扩展 `aws_ml` 提供 `aws_bedrock.invoke_model` 和 `aws_bedrock.invoke_model_get_embeddings`，embedding 以 `float8[]` 返回；不支持批量或并行调用，扩展本身不提供向量接口；Bedrock 必须和集群同区域。见 [Aurora ML with Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/postgresql-ml.html)。
 - 结论：记忆 / RAG 能在一个库里完成向量、全文、事务和 join，与 Supabase、Neon 同档。
 
-#### C5 细粒度最小权限：3 分
+#### C5 细粒度最小权限：3 分 · 证据：文档
 
 - **会过期的凭证**：IAM 数据库认证用 SigV4 生成令牌，有效期 15 分钟，数据库里不用存密码，见 [IAM database authentication](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.html)。agent 本身用 STS 临时凭证，天然会过期。
 - **按资源和标签授权**：分支的官方 IAM 示例用 `branch-owner` 标签等于 `${aws:userid}`，让每个 agent 只能创建、删除、连接自己的分支，并且只能以 `br-` 开头的分支数据库用户登录，见 [Controlling access to branches with IAM](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-branching-iam.html)。
@@ -118,91 +136,102 @@ flowchart TB
 - **data groups（预览，未计分）**：`DATAGROUP_CONSTRAINED` 角色不能连接自己 data group 以外的库，不能拥有组外对象，也不能被授予 `rds_superuser`，见 [Managing roles for data groups](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-data-groups-users.html)。这回答了 04 第 6.2 节留下的"未查证"问题：data group 确实带一个数据库层面的访问边界。
 - 注意：IAM 数据库认证有几个限制，包括 CloudTrail 不记录 `generate-db-auth-token`、不支持 `aws:SourceIp` 等部分全局条件键，同一文档。
 
-#### C6 护栏：2 分
+#### C6 护栏：2 分 · 证据：文档
 
 - **服务端强制的**：IAM / SCP 把经由 AWS MCP 的调用限制为只读（见 C5）；数据库角色可以 `SET default_transaction_read_only = on`，awslabs MCP 的 README 给了一个只读角色模板，见 [awslabs postgres-mcp-server](https://github.com/awslabs/mcp/tree/main/src/postgres-mcp-server)。
 - **沙箱**：分支让 agent 在带脱敏数据的隔离副本上试 DDL 和迁移，生产不受影响（见第 4 节）。
 - **客户端尽力的**：awslabs PostgreSQL MCP 不加 `--allow_write_query` 时，用 PostgreSQL 自己的解析器（pglast）判断语句是否只读，并始终拒绝 `COPY ... PROGRAM`、`dblink`、`aws_lambda.invoke`、关闭 `row_security` 等危险操作；但 README 明确说这是纵深防御，不是安全边界。`--privilege_check` 默认只告警，生产建议设为 `enforce`，拒绝 superuser、`rds_superuser` 成员和带 `BYPASSRLS` 的角色。同一 README。
 - **扣分点**：没有类似 Supabase elicitation 的"服务端识别破坏性 SQL 并要求确认"；MCP 返回的 SQL 结果是否做了防提示注入的包装，文档没写（**未查证**）。
 
-#### C7 可观测与审计：3 分
+#### C7 可观测与审计：3 分 · 证据：文档
 
 - **控制面**：CloudTrail 记录所有 API 调用；AWS MCP Server 在 CloudWatch 的 `AWS-MCP` 命名空间下发指标，可以把 agent 经 MCP 的调用和人直接调用分开看，见 [AWS MCP Server GA](https://aws.amazon.com/blogs/aws/the-aws-mcp-server-is-now-generally-available/)。Data API 调用也进 CloudTrail，见 [RDS Data API](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.html)。
 - **SQL 层**：扩展列表里有 pgAudit，见 [扩展列表](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/AuroraPostgreSQL.Extensions.html)。Database Activity Streams 把数据库活动近实时推到 KMS 加密的 Kinesis 流，DBA 无法接触，PostgreSQL 支持同步模式，功能本身免费、Kinesis 另计，见 [Database Activity Streams](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/DBActivityStreams.html)。
 - **性能**：CloudWatch Database Insights 默认开启 Standard 模式，可以按等待事件、SQL、主机、用户拆分负载，见 [Database Insights](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_DatabaseInsights.html)；每个分支有自己的 Database Insights 指标，见 [Branch limitations](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-branching-limitations.html)。
 - **要注意**：Activity Streams 支持的实例类型列表里只有 r 系列和 x2g，没有 `db.serverless`（同一文档），所以分支和 Serverless v2 实例上要靠 pgAudit；IAM 数据库认证的令牌生成不进 CloudTrail（见 C5）。
 
-#### C8 实时 / 事件：2 分
+#### C8 实时 / 事件：2 分 · 证据：文档
 
 - 有：PostgreSQL 逻辑复制；`aws_lambda` 扩展（可从 SQL 或触发器调用 Lambda，见 [扩展列表](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/AuroraPostgreSQL.Extensions.html)）；到 Redshift / SageMaker 的 zero-ETL，见 [Aurora zero-ETL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/zero-etl.html)；到 S3 Tables 的 Iceberg 持续复制（预览，16.4+ / 17.4+ / 18.3+，支持列级过滤排除 PII），见 [What's New：S3 Tables](https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-s3-tables-preview/)。
 - 没有：Supabase Realtime 那种"表变更直接推给前端、按 RLS 过滤"的托管服务，要用 AppSync Events 等自己搭，见 [02 第 1 节](02-vs-aws.md)。
 - 冲突：开了逻辑复制或 zero-ETL 的集群，writer 不会自动暂停，见 [自动暂停](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html)。
 
-#### C9 队列 / 定时：1 分
+#### C9 队列 / 定时：1 分 · 证据：文档
 
 - `pg_cron` 1.6.7 可用（[扩展列表](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/AuroraPostgreSQL.Extensions.html)），但 Aurora **不会为 `pg_cron` 唤醒暂停的实例**，暂停期间到点的任务直接跳过，见 [自动暂停](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html)。
 - 扩展列表里没有 pgmq，库内没有持久化队列；异步任务要用 SQS、EventBridge Scheduler、Step Functions、Lambda 在库外完成。
 
-#### C10 LLM 友好：3 分
+#### C10 LLM 友好：3 分 · 证据：文档
 
 - Aurora 用户指南和 DSQL 用户指南都提供 `llms.txt`，每页有 `.md` 版本（2026-12-04 访问 `https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/llms.txt` 返回 200）。
 - AWS MCP Server 的文档检索 / 阅读工具不需要认证，Skills 由各服务团队维护，见 [AWS MCP Server GA](https://aws.amazon.com/blogs/aws/the-aws-mcp-server-is-now-generally-available/)；Builder Center 文章给出了 `aws configure agent-toolkit` 一键连接 MCP 和安装 Skills 的方式，见 [Builder Center 介绍](https://builder.aws.com/content/3MISi36HkFzQjTRWcLL8kPvDAOf/introducing-database-branching-for-amazon-aurora-postgresql)。
-- 自省：awslabs MCP 的 `get_table_schema`；预览中还可以把 Aurora PostgreSQL 的库、schema、表、列元数据自动放进 Glue Data Catalog，供 agent 从业务问题找到对应的表，见 [Glue Data Catalog 元数据](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.GlueDataCatalog.html)。
+- 自省：awslabs MCP 的 `get_table_schema`；预览中（不计入主分）还可以把 Aurora PostgreSQL 的库、schema、表、列元数据自动放进 Glue Data Catalog，供 agent 从业务问题找到对应的表，见 [Glue Data Catalog 元数据](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.GlueDataCatalog.html)。
 - 没有 Supabase 那样的 TypeScript 类型生成工具，不影响满分档。
 
 ### Aurora DSQL
 
-#### C1 Agent 可操作接口：2 分
+#### C1 Agent 可操作接口：2 分 · 证据：文档
 
 - **SQL 层只有本地 MCP**：awslabs Aurora DSQL MCP 只能和 LLM 客户端跑在同一台机器上，工具有 `readonly_query`、`transact`（需 `--allow-writes`）、`get_schema`、文档检索和 `dsql_lint`，见 [DSQL MCP Server](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/SECTION_aurora-dsql-mcp-server.html)。
 - **控制面**：托管 AWS MCP Server 可以调用 DSQL 的全部 API；CLI 有 `create-cluster`、`create-stream`、`put-cluster-policy`、`generate-db-connect-auth-token` 等（本机 `aws dsql help` 确认）。
 - **为什么比 Aurora PostgreSQL 低一分**：DSQL 没有 Data API 这样的 HTTPS SQL 接口，托管 MCP 的 `run_script` 沙箱又没有网络（见 [AWS MCP Server GA](https://aws.amazon.com/blogs/aws/the-aws-mcp-server-is-now-generally-available/)），所以 agent 执行 SQL 只能走本地 MCP 或自己的驱动。这和 TiDB Cloud（无托管远程 MCP）是同一档。
 
-#### C2 快速临时供给与分支：2 分
+#### C2 快速临时供给与分支：1 分（原 2 分）· 证据：文档
 
-- 2025-12 起支持秒级建集群，见 [DSQL 发布说明](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/release-notes.html)；2026-02 起有免 AWS 账号的浏览器 Playground（同一页面）。
-- 没有分支、没有克隆；只能用 AWS Backup 恢复成新集群，并发恢复任务最多 4 个，见 [DSQL 配额](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/CHAP_quotas.html)。每区域默认 20 个单区域集群（可调），同一页面。
-- 拿得到"空库"，拿不到"带数据的副本"，所以 2 分。
+- **快速供给：有**。2025-12-11 起支持秒级建集群，是 GA 功能，见 [DSQL 发布说明](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/release-notes.html)；2026-02 起有免 AWS 账号的浏览器 Playground（同一页面）。
+- **分支和克隆：都没有**。只能用 AWS Backup 恢复成新集群，这是全量恢复，不是快速副本，并发恢复任务最多 4 个，见 [DSQL 配额](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/CHAP_quotas.html)。每区域默认 20 个单区域集群（可调），同一页面。
+- **为什么降分**：规则是"有快速供给、但没有分支也没有克隆"给 1 分。原来给 2 分是因为秒级拿到空库，但空库只满足"快速供给"一半，2 分要求至少有某种分支，所以降到 1 分。
 
-#### C3 成本模型：3 分
+#### C3 成本模型：3 分 · 证据：文档
 
 - 按 DPU 计费，Ohio $8/百万 DPU，存储 $0.33/GB-month；闲置自动归零、不收 DPU；每月前 100,000 DPU 和 1 GB 存储免费（AWS Organizations 下按管理账户算）；没有实例费，见 [DSQL 定价](https://aws.amazon.com/rds/aurora/dsql/pricing/)（价格同时用 Price List API 核对）。
 - 注意：失败或中止的事务也计 DPU，多区域集群的复制写入再收一倍 DPU，同一页面。
 
-#### C4 关系 + 向量 + 全文：1 分
+#### C4 关系 + 向量 + 全文：1 分 · 证据：文档
 
 - 支持的数据类型里没有 `vector`，也没有可以存储的 `tsvector`；数组只存在于查询运行时，不能作为列类型；支持 `json` / `jsonb`（带压缩），见 [DSQL 支持的数据类型](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/working-with-postgresql-compatibility-supported-data-types.html)。
 - 支持的 DDL 列表里没有 `CREATE EXTENSION`，见 [DSQL 支持的 SQL](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/working-with-postgresql-compatibility-supported-sql-features.html)（该页说明列表"不完整"）。第三方 Mastra 文档也称 DSQL 不支持扩展，见 [Mastra DSQL](https://mastra.ai/reference/storage/dsql)。
 - 可以做关系查询和 JSON 记忆，向量要放在 Aurora PostgreSQL、OpenSearch 或 S3 Vectors。
 
-#### C5 细粒度最小权限：2 分
+#### C5 细粒度最小权限：2 分 · 证据：文档
 
 - 连接用 IAM 生成的临时令牌；`dsql:DbConnectAdmin` 和 `dsql:DbConnect` 两个动作把 `admin` 和自定义角色分开；用 `AWS IAM GRANT` 把数据库角色绑定到 IAM 角色，连接授权最长 1 小时，见 [DSQL 认证与授权](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/authentication-authorization.html)。2025-10 起支持集群级资源策略，见 [发布说明](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/release-notes.html)。
 - 库内权限按 schema 授权，`admin` 可以给自己授予任意角色，见 [DSQL considerations](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/considerations.html)；每库最多 10 个 schema，见 [配额](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/CHAP_quotas.html)。
 - **没有 RLS**：支持的 SQL 列表里没有 `CREATE POLICY`；第三方 Classmethod 2026-01 实测称不支持，见 [Classmethod](https://dev.classmethod.jp/articles/dsql-rls-unsupport/)。也没有动态脱敏（没有扩展）。所以多租户隔离只能靠"每租户一个集群"或应用层。
 
-#### C6 护栏：1 分
+#### C6 护栏：1 分 · 证据：文档
 
 - DSQL MCP 默认只读，但文档写明只读模式是**客户端尽力拦截**，建议同时用只读数据库角色，见 [DSQL MCP Server](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/SECTION_aurora-dsql-mcp-server.html)。文档示例和前置条件都以 `admin` 用户和 `dsql:DbConnectAdmin` 为主，最小权限要自己搭。
 - 没有分支或克隆当沙箱，没有脱敏，没有破坏性操作确认。能用的服务端手段是 IAM 只给 `dsql:DbConnect` 加一个只有 `SELECT` 的自定义角色，以及 `BEGIN READ ONLY`（[支持的 SQL](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/working-with-postgresql-compatibility-supported-sql-features.html)）。
 
-#### C7 可观测与审计：3 分
+#### C7 可观测与审计：3 分 · 证据：文档
 
 - CloudTrail 记录 DSQL API 调用和连接尝试；2026-11 起审计日志把执行过的 SQL 以 gzip JSON 投递到自己的 S3 桶，可按数据库角色选择 `ddl`、`role`、`write` 等语句类别，见 [DSQL 审计日志](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/audit-logging.html)。投递价格 $0.05/GB，另计 DPU 和 S3，见 [DSQL 定价](https://aws.amazon.com/rds/aurora/dsql/pricing/)。
 - Database Insights（2026-08）、语句级统计（2026-11）、CloudWatch 中按 Compute / Read / Write / Stream DPU 拆分的指标，见 [发布说明](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/release-notes.html) 和 [定价页](https://aws.amazon.com/rds/aurora/dsql/pricing/)。
 - 要回答"agent 做了什么"，CloudTrail（谁连的）加审计日志（跑了什么 SQL）就够了，这一点比 Supabase 和 Neon 都完整。
 
-#### C8 实时 / 事件：2 分
+#### C8 实时 / 事件：2 分 · 证据：文档
 
 - CDC 2026-07 GA：把插入、更新、删除作为变更事件推到 Kinesis Data Streams，可以接 Lambda 或 Firehose，见 [What's New：CDC GA](https://aws.amazon.com/about-aws/whats-new/2026/07/amazon-aurora-dsql-cdc-ga/)；每集群最多 5 个流，见 [配额](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/CHAP_quotas.html)。
 - 没有触发器，官方建议把触发器逻辑移到应用层或 EventBridge，见 [迁移指南](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/working-with-postgresql-compatibility-unsupported-features.html)。也没有直接推给前端的实时订阅。
 
-#### C9 队列 / 定时：0 分
+#### C9 队列 / 定时：0 分 · 证据：文档
 
 - 没有扩展，所以没有 `pg_cron` 或 pgmq；单个事务最长 5 分钟，连接最长 60 分钟，见 [配额](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/CHAP_quotas.html)。队列和定时全部要在库外实现。
 
-#### C10 LLM 友好：3 分
+#### C10 LLM 友好：3 分（重新核对后不变）· 证据：文档
 
+按 Supabase 拿 3 分的五项逐一对照（Supabase 的依据见 [04 第 2 节 C10](04-agent-ready.md)）：
+
+| Supabase 的依据 | DSQL 的对应物 | 结论 |
+|---|---|---|
+| `list_tables` | DSQL MCP 的 `get_schema` 取表结构，见 [DSQL MCP Server](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/SECTION_aurora-dsql-mcp-server.html)；没有单独列出所有表的工具，要用 `readonly_query` 查系统目录（**推断**） | 有，略弱 |
+| 类型生成（`generate_typescript_types`） | 没有。有 Drizzle ORM 适配器（[发布说明](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/release-notes.html)），但它不从库生成类型 | 没有 |
+| `search_docs` | DSQL MCP 的 `dsql_search_documentation`、`dsql_read_documentation`、`dsql_recommend`；托管 AWS MCP Server 的 `search_documentation`（不需认证），见 [AWS MCP Server GA](https://aws.amazon.com/blogs/aws/the-aws-mcp-server-is-now-generally-available/) | 有 |
+| llms.txt | [DSQL 用户指南 llms.txt](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/llms.txt)（2026-12-04 访问返回 200） | 有 |
+| Agent Skills / 一键插件 | `databases-on-aws` 插件里的 `dsql` skill（Claude Code、Codex、Cursor）、独立 skill、Kiro power，见 [DSQL steering](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/SECTION_aurora-dsql-steering.html) | 有 |
+
+- **为什么不降分**：五项里缺类型生成、`list_tables` 的对应物稍弱，其余三项齐全。Aurora PostgreSQL 的 C10 也缺类型生成，同样给 3 分；按同一把尺子，DSQL 不该比它低。DSQL 还多一个 Supabase 没有的 `dsql_lint`（见下）。所以证据不比 Aurora PostgreSQL 弱，维持 3 分。如果主文档决定"没有类型生成就不能拿 3 分"，Aurora PostgreSQL 和 DSQL 应同时降到 2 分。
 - DSQL MCP 自带文档检索、阅读、最佳实践推荐和 `dsql_lint`（检查 SQL 是否兼容 DSQL 并可自动修正），见 [DSQL MCP Server](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/SECTION_aurora-dsql-mcp-server.html)。对一个 SQL 方言和 PostgreSQL 有差异的库来说，`dsql_lint` 很实用：agent 训练数据里的 PostgreSQL 写法很多在 DSQL 上跑不通。
 - Kiro power 和 agent skills（2026-02），Playground 里的 DSQL Assist（自然语言生成和修复 SQL、设计 schema 和索引，2026-07），见 [发布说明](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/release-notes.html)。
 
@@ -403,15 +432,17 @@ D2 同时约 230 个集群，超过默认 20 个的配额，要先申请提高�
 
 ## 10. 结论（按 agent 模式）
 
+判断以 GA 功能为准，预览功能单独注明。
+
 | Agent 模式 | Aurora PostgreSQL | Aurora DSQL | Supabase（04） | Neon（04a） |
 |---|---|---|---|---|
-| A. 编码 Agent 开发应用 | **是（预览分支）**；仅 GA 为部分是 | **部分是**：秒级空库，`dsql_lint` 帮 agent 适配方言，但没有带数据的分支 | 是 | 是 |
+| A. 编码 Agent 开发应用 | **部分是（GA）**：优势是托管 AWS MCP + 完整 RDS API、IAM 和审计；阻碍是 GA 只有 fast clone，要分两步建集群和实例、没有 TTL。预览的 database branching 能补上，含预览为"是" | **部分是**：优势是秒级空库、`dsql_lint` 帮 agent 适配方言；阻碍是没有分支也没有克隆，只能在空库上试，触发器、临时表、扩展都不支持 | 是 | 是 |
 | B. AI App Builder 替用户托管后端 | **部分是**：只有数据库，每用户一个集群受配额和最低容量限制；data groups 是方向但还只在 Preview 环境 | **部分是**：每用户一个集群、闲置归零，v0 / Vercel Marketplace 可一键开通（[发布说明](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/release-notes.html)）；但每区域默认 20 个集群，没有 Auth / Storage | 是（事实标准） | 是 |
 | C. 生产 Agent 的记忆 / RAG / 工作流状态 | **是**：pgvector + 全文 + 事务 + IAM + 审计 + 跨 AZ 存储；队列、定时、实时推送要靠其他 AWS 服务 | **部分是**：适合多区域强一致的状态和事务日志，向量要放别处 | 大体是 | 大体是 |
-| D. 每会话一个临时库（成百上千） | **弱 / 部分是**：分支便宜且带数据，但 50 个/集群、3 个区域、TTL ≥ 1 h、预览 | **部分是**：成本和速度合适，但不带数据、默认 20 个集群/区域 | 否 / 弱 | 是 |
+| D. 每会话一个临时库（成百上千） | **弱（GA）**：fast clone 带数据，但每源 15 个 CoW、每区域默认 40 个集群、建库耗时未查证；预览分支便宜且带数据，但 50 个/集群、3 个区域、TTL ≥ 1 h | **部分是**：优势是闲置归零、秒级建集群；阻碍是不带数据要重新导入模板、默认 20 个集群/区域 | 否 / 弱 | 是 |
 | 自主 Agent 带写权限直连生产 | **否** | **否** | 否 | 否 |
 
-Aurora PostgreSQL 按同一标准得 25/30（只算 GA 为 24/30），比 Supabase 和 Neon 高 1–2 分。分数集中在权限和审计，这正是企业让 agent 碰真实数据前最在意的两项。它弱在"平台感"：没有一套给 agent 用的全栈后端，海量短命库也不是它的设计目标。DSQL 得 19/30，高于 TiDB Cloud 的 16/30，适合当 agent 系统里的事务状态库，不适合当记忆 / RAG 库。
+Aurora PostgreSQL 按同一标准得主分 24/30（含预览 25/30），与 Neon（24/30）持平，比 Supabase（23/30）高 1 分。分数集中在权限和审计，这正是企业让 agent 碰真实数据前最在意的两项。它弱在"平台感"：没有一套给 agent 用的全栈后端，GA 只有要分两步建集群和实例的 fast clone，海量短命库也不是它的设计目标。DSQL 主分 18/30（原 19/30，C2 因为没有分支和克隆降到 1 分），适合当 agent 系统里的事务状态库，不适合当记忆 / RAG 库。所有分数都只依据厂商文档，本仓库没有在 Aurora 或 DSQL 上实测。Supabase、Neon、TiDB Cloud 的分数以各自文档的最新版本为准。
 
 ## 11. 什么时候选 Aurora PostgreSQL、DSQL、Supabase 或 Neon
 
