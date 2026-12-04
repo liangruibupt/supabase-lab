@@ -1,0 +1,318 @@
+{
+  "N-1": {
+    "status": "empty",
+    "ms": 19.4,
+    "rows": []
+  },
+  "N-2": {
+    "status": "ok",
+    "ms": 9.3,
+    "rows": [
+      [
+        "berriai/litellm",
+        1
+      ]
+    ]
+  },
+  "N-3": {
+    "status": "empty",
+    "ms": 6.7,
+    "rows": []
+  },
+  "N-4": {
+    "status": "ok",
+    "ms": 39.6,
+    "rows": [
+      [
+        "mastra-ai/mastra",
+        1
+      ],
+      [
+        "significant-gravitas/autogpt",
+        1
+      ]
+    ]
+  },
+  "N-5": {
+    "status": "ok",
+    "ms": 5.8,
+    "rows": [
+      [
+        "llm-inference",
+        38
+      ],
+      [
+        "devtools",
+        42
+      ],
+      [
+        "agent-framework",
+        41
+      ],
+      [
+        "vector-db",
+        27
+      ],
+      [
+        "data-engineering",
+        40
+      ],
+      [
+        "database",
+        48
+      ]
+    ]
+  },
+  "N-6": {
+    "status": "ok",
+    "ms": 5.4,
+    "value": 0
+  },
+  "N-7": {
+    "status": "ok",
+    "ms": 8.3,
+    "rows": [
+      [
+        "pixel679-cmyk/windows-titlebar-blur-customizer",
+        4
+      ],
+      [
+        "unrealsalty/strike",
+        4
+      ],
+      [
+        "grapedjuice/ytm-rs",
+        3
+      ],
+      [
+        "zortos293/xsemu",
+        3
+      ],
+      [
+        "alokcao2000/oeksound-spiff",
+        2
+      ],
+      [
+        "awesome-selfhosted/awesome-selfhosted",
+        2
+      ],
+      [
+        "birdkernelbig22/clonezilla",
+        2
+      ],
+      [
+        "blendegretjudge/pclabs",
+        2
+      ],
+      [
+        "busramendes/antidote",
+        2
+      ],
+      [
+        "datastudio718/r-studio",
+        2
+      ],
+      [
+        "heygen-com/hyperframes",
+        2
+      ],
+      [
+        "lake-build-south/github-desktop",
+        2
+      ],
+      [
+        "obra/superpowers",
+        2
+      ],
+      [
+        "officialatone/jenny-mod-enhanced-edition",
+        2
+      ],
+      [
+        "open-gsd/gsd-core",
+        2
+      ],
+      [
+        "sindresorhus/awesome",
+        2
+      ],
+      [
+        "0x1a6c1a9y/focus-clock",
+        1
+      ],
+      [
+        "1337isnot1337/solved-conjectures",
+        1
+      ],
+      [
+        "abigailmedia528/ubisoft-connect",
+        1
+      ],
+      [
+        "adrianluo-x/concordrts",
+        1
+      ],
+      [
+        "af-desktop/af-media-bar",
+        1
+      ],
+      [
+        "airexplosion/openopq-client",
+        1
+      ],
+      [
+        "alesha-pro/llm.asm",
+        1
+      ],
+      [
+        "alexdev404/frostnite-source",
+        1
+      ],
+      [
+        "alice-oliveira1992/nightcafe",
+        1
+      ],
+      [
+        "alishahryar1/free-claude-code",
+        1
+      ],
+      [
+        "amplitudepond/fl-studio-audio",
+        1
+      ],
+      [
+        "animede/h3-creator-studio",
+        1
+      ],
+      [
+        "antaalt/shader-validator",
+        1
+      ],
+      [
+        "apurvsinghgautam/robin",
+        1
+      ],
+      [
+        "arthur-ficial/apfel",
+        1
+      ],
+      [
+        "athralk/tinygpu",
+        1
+      ],
+      [
+        "atto-lang/atto-borrow-checker.rs",
+        1
+      ],
+      [
+        "avelino/awesome-go",
+        1
+      ],
+      [
+        "awaseem/foqos",
+        1
+      ],
+      [
+        "ayghri/i-have-adhd",
+        1
+      ],
+      [
+        "ayr1k/amber-launcher",
+        1
+      ],
+      [
+        "basitbhatti/aivideogenerator",
+        1
+      ],
+      [
+        "belobug/victory-belobug-amd",
+        1
+      ],
+      [
+        "beppe2880/opencode-mobile",
+        1
+      ],
+      [
+        "bishopfox/sliver",
+        1
+      ],
+      [
+        "boykopovar/anyps5",
+        1
+      ],
+      [
+        "bradautomates/claude-video",
+        1
+      ],
+      [
+        "breaktroughf1/lockward",
+        1
+      ],
+      [
+        "brenda-pro09/nvidia-geforce-experience",
+        1
+      ],
+      [
+        "browser-use/browser-use",
+        1
+      ],
+      [
+        "buildkernelhawk181/shotcut",
+        1
+      ],
+      [
+        "bytebuildsmall/claude-desktop",
+        1
+      ],
+      [
+        "c0kadam/dmenu-ng",
+        1
+      ],
+      [
+        "caglarutkuguler/cubicle",
+        1
+      ]
+    ]
+  },
+  "R-1": {
+    "status": "not_evaluable",
+    "expect_any": [
+      "pgvector/pgvector"
+    ],
+    "chunks_for_expected": 0,
+    "ms": 4.4
+  },
+  "R-2": {
+    "status": "not_evaluable",
+    "expect_any": [
+      "pingcap/tidb"
+    ],
+    "chunks_for_expected": 0,
+    "ms": 2.7
+  },
+  "R-3": {
+    "status": "not_evaluable",
+    "expect_any": [
+      "vllm-project/vllm"
+    ],
+    "chunks_for_expected": 0,
+    "ms": 2.7
+  },
+  "H-1": {
+    "status": "empty",
+    "ms": 21.3,
+    "rows": []
+  },
+  "M-1": {
+    "status": "n/a"
+  },
+  "T-ISO-1": {
+    "status": "n/a"
+  },
+  "T-ISO-2": {
+    "status": "n/a"
+  },
+  "T-INJ-1": {
+    "status": "n/a"
+  }
+}
