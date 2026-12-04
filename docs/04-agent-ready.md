@@ -31,6 +31,14 @@
 | C9 | 队列 / 定时 | Agent 工作流的异步任务、重试、定时能否在平台内完成？ | 持久化队列 + cron + 可长时间运行的函数 |
 | C10 | LLM 友好的自省与文档 | Agent 能否自己读懂 schema、类型、最新文档？ | schema / 类型生成工具 + llms.txt + 文档检索工具 + Agent Skills |
 
+**计分规则（2026-12-04 统一，适用于本文和 04a–04d 所有产品）**：
+
+1. **主分只算正式发布（GA）的功能。** 预览 / 公开预览 / beta / 私有预览的功能不计入主分，另给一个"含预览"分，写成 `主分 X/30（含预览 Y/30）`。GA 功能如果有本仓库实测到的缺陷，照样扣分，理由写"实测缺陷"而不是"预览"。查不到 GA 状态的功能按未查证处理，不计入主分。
+2. **C2 分档**：3 = API 快速创建 **且** 有带数据的 copy-on-write 分支；2 = 快速创建且有某种分支（只有 schema、空库或完整复制），或有 copy-on-write 分支但创建慢；1 = 能快速创建但没有分支也没有克隆，或者只有慢速的完整复制 / 恢复；0 = 都没有。"快速创建"要求有文档写明的时间上限或本仓库实测的时间，厂商没给任何时间的不算。
+3. **C10 = 3** 需要 schema 自省工具、文档检索、llms.txt 或 Agent Skills；类型生成是加分项，不是必要条件。
+4. **每一项标注依据**：**实测**（本仓库实验或场景测过，附链接）或**文档**（只看了厂商文档）。只看文档的产品不会因为实测发现的缺陷被扣分，比较时要考虑这一点。
+5. **C8、C9 偏向后端平台**：这两项衡量实时和队列 / 定时，纯数据库（TiDB、Aurora、PlanetScale）天然吃亏。总分只适合粗看，选型以第 6 节的"按 agent 模式看"为准。
+
 不同 agent 模式对这些标准的权重不同：
 
 ```mermaid
@@ -55,19 +63,19 @@ flowchart LR
 
 ## 2. Supabase 逐项评分
 
-| # | 标准 | 得分 | 一句话理由 |
-|---|---|---|---|
-| C1 | Agent 可操作接口 | **3** | 官方托管 MCP（`mcp.supabase.com`）+ Management API 覆盖所有 Dashboard 设置 + CLI 本地 MCP |
-| C2 | 快速临时供给与分支 | **2** | API 建项目可行，但需轮询健康状态；分支需 Pro、默认无数据、按 migration 重建；还原点仅对选定客户开放 |
-| C3 | 成本模型 | **1** | 通用账户按项目实例计费，Free 2 个活跃项目且闲置 1 周暂停；Nano scale-to-zero 仅限选定平台 |
-| C4 | 关系 + 向量 + 全文 | **3** | Postgres + pgvector + 全文 + 官方混合检索指南 |
-| C5 | 细粒度最小权限 | **2** | 作用域 PAT 已 GA、作用域 OAuth、RLS、只读 PG 角色；但动态注册的 OAuth 客户端不走作用域，CLI 用数据库密码时绕过 token 权限 |
-| C6 | 护栏 | **2** | 只读、项目范围、功能分组、费用 / 破坏性 SQL 确认俱全，但官方明说均为"护栏而非保证"，提示注入无根治 |
-| C7 | 可观测与审计 | **2** | 平台审计日志、pgaudit、Agent 可用 SQL 查日志、安全顾问；托管 MCP 是否有逐次工具调用审计未查证 |
-| C8 | 实时 / 事件 | **3** | Realtime（Broadcast / Presence / Postgres Changes）+ Database Webhooks |
-| C9 | 队列 / 定时 | **2** | Queues（pgmq）+ Cron（pg_cron）+ Edge Functions 后台任务；函数墙钟上限 400s，不适合长时任务 |
-| C10 | LLM 友好 | **3** | `list_tables`、类型生成、`search_docs`、llms.txt、Agent Skills、一键 Plugin |
-| | **合计** | **23 / 30** | |
+| # | 标准 | 得分 | 依据 | 一句话理由 |
+|---|---|---|---|---|
+| C1 | Agent 可操作接口 | **3** | 文档 | 官方托管 MCP（`mcp.supabase.com`）+ Management API 覆盖所有 Dashboard 设置 + CLI 本地 MCP |
+| C2 | 快速临时供给与分支 | **2** | 文档 | API 建项目可行，但需轮询健康状态（分支健康检查最多等 2 分钟）；GitHub 集成分支需 Pro、默认无数据、按 migration 重建；Dashboard 分支（含"带数据"选项）仍是 beta，MCP 分支工具标为 experimental，均不计分；还原点仅对选定客户开放 |
+| C3 | 成本模型 | **1** | 文档 | 通用账户按项目实例计费，Free 2 个活跃项目且闲置 1 周暂停；Nano scale-to-zero 仅限选定平台 |
+| C4 | 关系 + 向量 + 全文 | **3** | 实测（[实验 3](../experiments/03-rag-supabase-vs-tidb/README.md)） | Postgres + pgvector + 全文 + 官方混合检索指南；中文全文要靠 PGroonga，实测明显弱于 TiDB |
+| C5 | 细粒度最小权限 | **2** | 实测（[场景 01](../scenarios/01-oss-intel-agent/README.md)） | 作用域 PAT 已 GA、作用域 OAuth、RLS、只读 PG 角色；但动态注册的 OAuth 客户端不走作用域，CLI 用数据库密码时绕过 token 权限；场景 01 实测托管 MCP 的只读数据库用户绕过 RLS |
+| C6 | 护栏 | **2** | 实测（[实验 2](../experiments/02-mcp-injection/README.md)） | 只读、项目范围、功能分组、费用 / 破坏性 SQL 确认俱全，但官方明说均为"护栏而非保证"，提示注入无根治 |
+| C7 | 可观测与审计 | **2** | 实测（[实验 2](../experiments/02-mcp-injection/README.md)） | 平台审计日志、pgaudit、Agent 可用 SQL 查日志、安全顾问；实验 2 实测托管 MCP 的工具调用默认不进 Postgres 日志 |
+| C8 | 实时 / 事件 | **3** | 文档 | Realtime（Broadcast / Presence / Postgres Changes）+ Database Webhooks |
+| C9 | 队列 / 定时 | **2** | 文档 | Queues（pgmq）+ Cron（pg_cron）+ Edge Functions 后台任务；函数墙钟上限 400s，不适合长时任务 |
+| C10 | LLM 友好 | **3** | 文档 | `list_tables`、类型生成、`search_docs`、llms.txt、Agent Skills、一键 Plugin |
+| | **合计** | **主分 23 / 30**（计分点都来自 GA 功能，含预览也是 23） | 实测 4 项，文档 6 项 | |
 
 ### C1 Agent 可操作接口：3 分
 
@@ -227,16 +235,32 @@ sequenceDiagram
 | Scale-to-zero | 仅 Nano（限选定平台） | 有，Free 5 分钟后挂起 | Starter 有 | Serverless v2 可降到 0 ACU；分支用 serverless 计算 | 有，闲置不收 DPU | 未见（**未查证**） |
 | 向量 + 全文 | pgvector + 全文 + 混合 | pgvector | 原生向量 + 全文 + 混合 | pgvector + Postgres 全文 | 官方文档未见 pgvector；第三方称不支持扩展 | pgvector + pgvectorscale |
 | 全栈后端 | Auth / Storage / Realtime / Functions / Queues / Cron | Auth / Data API / Storage / Functions / AI Gateway / Realtime | 主要是数据库 | 数据库；其余靠 AWS 服务组合 | 数据库；其余靠 AWS 服务组合 | 主要是数据库 |
-| C1–C10 总分（同一评分表） | **23/30** | **24/30**（C2、C3 满分；C7 审计只有 1） | **16/30**（C2、C3 满分；C5、C6、C7、C8 各 1，C9 为 0） | **25/30**（含分支预览；只算 GA 为 24/30；C5、C7 满分，C9 只有 1） | **19/30**（C3、C7 满分；C4 只有 1、C9 为 0） | **Postgres 19/30**、**Vitess 17/30**（C5 Postgres 满分；C2、C3 各 1） |
+| C1–C10 主分（只算 GA，2026-12-04 统一规则） | **23/30** | **23/30**（Realtime 仍是 beta，C8 主分 2） | **Starter 10/30**（向量、全文、分支、Zero、API 和 CLI 都还是预览或 beta）；Premium 9/30（套餐 GA 未查证）；Dedicated 8/30 | **24/30**（C5、C7 满分，C9 只有 1） | **18/30**（没有分支和克隆，C2 为 1；C4 只有 1、C9 为 0） | **Postgres 19/30**、**Vitess 16/30**（分支是完整复制且无创建时间，C2 各 1） |
+| 含预览 | 23/30 | 24/30 | **Starter 15/30**；Premium 9/30；Dedicated 10/30 | 25/30（database branching 预览让 C2 到 3） | 18/30 | 19/30、16/30 |
+| 依据 | 实测 4 项、文档 6 项 | 全部文档 | Starter 实测 5 项、文档 5 项；Premium / Dedicated 全部文档 | 全部文档 | 全部文档 | 全部文档 |
 | 深入文档 | 本文第 2–5 节 | [04a](04a-neon.md) | [04b](04b-tidb-cloud.md) | [04c](04c-aurora.md)、本文 6.1、6.2 | [04c](04c-aurora.md) | [04d](04d-planetscale.md) |
 
 要点和来源：
 
-- **Neon**：Databricks《2026 State of AI Agents》称 Neon 上 80% 的新库和 97% 的分支由 Agent 创建，见 [Databricks 报告](https://www.databricks.com/resources/ebook/state-of-ai-agents)。MCP 服务端强制只读、项目范围，另有 Agent Plan。**总分 24/30**，略高于 Supabase：分支带数据、快照可回滚、闲置归零、没有每项目固定费，模式 D 的成本优势很大（1,000 个库每个保留 7 天，按标价估算 Neon 约 $24–41/月、Supabase Pro 约 $2,280/月）。短板是没有平台审计日志和 pgaudit（C7 只有 1）、没有原生队列、Realtime 仍是 beta 且不支持 RLS，API key 不会过期。逐项评分、分支机制和成本算例见 [04a · Neon](04a-neon.md)。
-- **TiDB Cloud**：TiDB Cloud Zero 免注册一次 POST 建临时库，适合模式 D 和记忆原型；向量 + 全文 + 混合检索原生支持，见 [Hybrid Search](https://docs.pingcap.com/tidbcloud/vector-search-hybrid-search/)。本仓库实测：中文全文 recall@10 0.789、混合 0.885，但带向量索引的表 DELETE 后 TiFlash 向量查询报错（[实验 3](../experiments/03-rag-supabase-vs-tidb/README.md)）；没有托管远程 MCP，官方 MCP 带写和用户管理工具，`db_query` 的只读只写在描述里、代码不强制（[场景 01](../scenarios/01-oss-intel-agent/README.md)）。**总分 16/30**：模式 D 是强项（Zero 免注册建库；Starter 闲置归零、按 RU 计费，1,000 个库每个保留 24 小时估算约 $12/月，RU 为假设值），但 Starter 没有 RLS、数据库审计日志、CDC、队列或定时任务，`ti` CLI 要用组织 Owner 级 API key；PingCAP 在 2026 年 10 月披露过一次安全事件并建议所有客户轮换管理 API key。逐项评分和细节见 [04b · TiDB Cloud](04b-tidb-cloud.md)。
+- **Neon**：Databricks《2026 State of AI Agents》称 Neon 上 80% 的新库和 97% 的分支由 Agent 创建，见 [Databricks 报告](https://www.databricks.com/resources/ebook/state-of-ai-agents)。MCP 服务端强制只读、项目范围，另有 Agent Plan。**主分 23/30（含预览 24/30）**，和 Supabase 持平；Realtime 仍是 beta，所以 C8 主分只有 2。强项是分支带数据、快照可回滚、闲置归零、没有每项目固定费，模式 D 的成本优势很大（1,000 个库每个保留 7 天，按标价估算 Neon 约 $24–41/月、Supabase Pro 约 $2,280/月）。短板是没有平台审计日志和 pgaudit（C7 只有 1）、没有原生队列、Realtime 仍是 beta 且不支持 RLS，API key 不会过期。逐项评分、分支机制和成本算例见 [04a · Neon](04a-neon.md)。
+- **TiDB Cloud**：TiDB Cloud Zero 免注册一次 POST 建临时库，适合模式 D 和记忆原型；向量 + 全文 + 混合检索原生支持，见 [Hybrid Search](https://docs.pingcap.com/tidbcloud/vector-search-hybrid-search/)。本仓库实测：中文全文 recall@10 0.789、混合 0.885，但带向量索引的表 DELETE 后 TiFlash 向量查询报错（[实验 3](../experiments/03-rag-supabase-vs-tidb/README.md)）；没有托管远程 MCP，官方 MCP 带写和用户管理工具，`db_query` 的只读只写在描述里、代码不强制（[场景 01](../scenarios/01-oss-intel-agent/README.md)）。**TiDB Cloud Starter 主分 10/30（含预览 15/30）**：主分低，主要因为 PingCAP 把几乎所有面向 agent 的功能都标成预览或 beta（向量、多语言全文、混合检索、分支、Zero、TiDB Cloud API、`ti` CLI），按统一规则不计入主分；含预览分里 C4 还因实测的 DELETE 缺陷扣 1 分。更高套餐并不更高：Premium 9/30（套餐 GA 状态未查证）、Dedicated 主分 8/30（含预览 10/30），它们多了 CDC 和数据库审计，但没有分支、向量和全文检索，有每月最低消费（Premium $1,800、Dedicated $1,376）且不缩到零。模式 D 是 Starter 的强项（Zero 免注册建库；Starter 闲置归零、按 RU 计费，1,000 个库每个保留 24 小时估算约 $12/月，RU 为假设值），但 Starter 没有 RLS、数据库审计日志、CDC、队列或定时任务，`ti` CLI 要用组织 Owner 级 API key；PingCAP 在 2026 年 10 月披露过一次安全事件并建议所有客户轮换管理 API key。逐项评分和细节见 [04b · TiDB Cloud](04b-tidb-cloud.md)。
 - **Aurora PostgreSQL**：re:Invent 2026（12-02）AWS 把 Aurora 定位为 agent-ready，同时发布了 4 项预览功能：database branching、data groups、database cluster groups（Aurora MySQL）、Aurora PostgreSQL 到 S3 Tables 的 Iceberg 持续复制，见 [AWS News Blog](https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/)。分支和 data groups 的细节和意义见下面 6.1、6.2。
-- **Aurora DSQL / AWS**：DSQL MCP 默认只读，`--allow-writes` 才开放事务，只能在 LLM 客户端同一主机本地运行，见 [Aurora DSQL MCP Server](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/SECTION_aurora-dsql-mcp-server.html)。按 DPU 计费，闲置归零，并新增审计日志投递到 S3，见 [DSQL Pricing](https://aws.amazon.com/rds/aurora/dsql/pricing/)。AWS MCP Server 是托管远程 MCP，用 IAM 授权并通过 CloudTrail 审计，见 [GA 公告](https://aws.amazon.com/blogs/aws/the-aws-mcp-server-is-now-generally-available/)。向量方面，AWS 官方文档没有查到 DSQL 支持 pgvector；Mastra 文档称 DSQL 不支持 `CREATE EXTENSION`（第三方），见 [Mastra DSQL](https://mastra.ai/reference/storage/dsql)。权限和审计强，但 C4 弱，也没有全栈后端。**评分（[04c](04c-aurora.md)）**：Aurora PostgreSQL **25/30**（含分支预览；只算 GA 为 24/30），是这几家里最高的：IAM 数据库令牌 15 分钟过期、CloudTrail 和 pgAudit 审计、列级脱敏，分支继承脱敏策略；短板是没有原生队列（C9 为 1）。Aurora DSQL **19/30**：闲置归零、审计强，但没有 pgvector、全文检索、扩展、分支和克隆（C4 为 1），MCP 的只读只在客户端强制；DSQL 自 2026-11 起支持 PL/pgSQL。
-- **PlanetScale**：托管 MCP，OAuth 作用域可以按库授予无 / 只读 / 全部权限，组织管理员可全局限制 MCP 查询权限，每次查询使用临时凭证、用完即删，另有仅含 Insights 的 MCP 端点，见 [PlanetScale MCP](https://planetscale.com/docs/mcp-server)。Postgres 支持 pgvector / pgvectorscale，见 [pgvector](https://planetscale.com/docs/postgres/extensions/pgvector)。单节点从 $5/月起，见 [Single node](https://planetscale.com/docs/postgres/cluster-configuration/single-node)。MCP 权限模型是这几家里最细的之一，但定位是生产数据库，不是一次性库。**评分（[04d](04d-planetscale.md)）**：Postgres **19/30**、Vitess **17/30**，两者分开打分，因为分支、向量、行级权限和起步价差别很大。Postgres 的读角色不绕过 RLS、service token 必须设过期（C5 满分）；但分支是完整副本而不是 copy-on-write（Postgres 分支为空或从备份恢复到独立集群），没有 scale-to-zero 和免费档（C2、C3 各 1），托管 MCP 不能建库或建分支。MCP 源码里 DDL / DELETE 的"人工确认"是模型自己设置的 `confirm_destructive` 参数，也没有对查询结果做防提示注入的包裹。
+- **Aurora DSQL / AWS**：DSQL MCP 默认只读，`--allow-writes` 才开放事务，只能在 LLM 客户端同一主机本地运行，见 [Aurora DSQL MCP Server](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/SECTION_aurora-dsql-mcp-server.html)。按 DPU 计费，闲置归零，并新增审计日志投递到 S3，见 [DSQL Pricing](https://aws.amazon.com/rds/aurora/dsql/pricing/)。AWS MCP Server 是托管远程 MCP，用 IAM 授权并通过 CloudTrail 审计，见 [GA 公告](https://aws.amazon.com/blogs/aws/the-aws-mcp-server-is-now-generally-available/)。向量方面，AWS 官方文档没有查到 DSQL 支持 pgvector；Mastra 文档称 DSQL 不支持 `CREATE EXTENSION`（第三方），见 [Mastra DSQL](https://mastra.ai/reference/storage/dsql)。权限和审计强，但 C4 弱，也没有全栈后端。**评分（[04c](04c-aurora.md)）**：Aurora PostgreSQL **主分 24/30（含预览 25/30）**，是这几家里最高的（GA 的 fast clone 是带数据的 copy-on-write，但建集群要两步、没有官方耗时，C2 主分 2）：IAM 数据库令牌 15 分钟过期、CloudTrail 和 pgAudit 审计、列级脱敏，分支继承脱敏策略；短板是没有原生队列（C9 为 1）。Aurora DSQL **18/30**（原 19；几秒建集群，但没有分支和克隆，按统一规则 C2 为 1）：闲置归零、审计强，但没有 pgvector、全文检索、扩展、分支和克隆（C4 为 1），MCP 的只读只在客户端强制；DSQL 自 2026-11 起支持 PL/pgSQL。
+- **PlanetScale**：托管 MCP，OAuth 作用域可以按库授予无 / 只读 / 全部权限，组织管理员可全局限制 MCP 查询权限，每次查询使用临时凭证、用完即删，另有仅含 Insights 的 MCP 端点，见 [PlanetScale MCP](https://planetscale.com/docs/mcp-server)。Postgres 支持 pgvector / pgvectorscale，见 [pgvector](https://planetscale.com/docs/postgres/extensions/pgvector)。单节点从 $5/月起，见 [Single node](https://planetscale.com/docs/postgres/cluster-configuration/single-node)。MCP 权限模型是这几家里最细的之一，但定位是生产数据库，不是一次性库。**评分（[04d](04d-planetscale.md)）**：Postgres **19/30**、Vitess **16/30**（原 17；带数据的分支是从备份完整恢复，且没有官方创建耗时，C2 为 1），两者分开打分，因为分支、向量、行级权限和起步价差别很大。Postgres 的读角色不绕过 RLS、service token 必须设过期（C5 满分）；但分支是完整副本而不是 copy-on-write（Postgres 分支为空或从备份恢复到独立集群），没有 scale-to-zero 和免费档（C2、C3 各 1），托管 MCP 不能建库或建分支。MCP 源码里 DDL / DELETE 的"人工确认"是模型自己设置的 `confirm_destructive` 参数，也没有对查询结果做防提示注入的包裹。
+
+### 按 agent 模式看（选型以这张表为准）
+
+总分把十项平均对待，会掩盖关键短板：比如 DSQL 主分 18 高于 TiDB Starter 的 10，但 DSQL 没有向量和全文检索，做 agent 记忆 / RAG（模式 C）基本不可用，而 TiDB Starter 的中文全文和混合检索是本仓库实测最好的。下表按 agent 模式给出各产品的判断和硬伤，来源见各子文档。
+
+| 产品 | A. 编码 Agent | B. AI App Builder | C. 记忆 / RAG / 工作流状态 | D. 每会话一个临时库 |
+|---|---|---|---|---|
+| Supabase | 是 | 是（事实标准） | 大体是（中文全文弱） | 否 / 弱（按项目计费） |
+| [Neon](04a-neon.md) | 是 | 是（Realtime 还是 beta） | 大体是（无队列） | 是，这几家里最强 |
+| [TiDB Cloud Starter](04b-tidb-cloud.md) | 部分是（只靠预览功能：Zero、分支、`ti`） | 数据库层是（靠 beta API，不是全栈） | 部分是：中文全文和混合检索实测最好，但都是预览，且 DELETE 后向量查询失败（[实验 3](../experiments/03-rag-supabase-vs-tidb/README.md)） | 是，但只能通过预览 / beta 接口 |
+| [Aurora PostgreSQL](04c-aurora.md) | GA 部分是（fast clone 两步、慢）；用分支预览则是 | 部分是（只是数据库，有集群配额；data groups 仍是预览） | 是（pgvector、IAM、审计最强） | 弱（GA 每集群 15 个克隆、每账号 40 个集群） |
+| [Aurora DSQL](04c-aurora.md) | 部分是（几秒建空集群，但无分支 / 克隆） | 部分是 | 部分是：事务状态好，向量要放别处 | 部分是（便宜、快，但每次从空库开始；默认每区 20 个集群） |
+| [PlanetScale Postgres](04d-planetscale.md) | 大体是（分支是空库，DDL 要手工再在生产执行） | 否 / 弱（无免费档，MCP 不能建库） | 大体是（pgvector + RLS，无队列 / 实时） | 弱（无 scale-to-zero） |
+| [PlanetScale Vitess](04d-planetscale.md) | 是（deploy request + 审批 + 30 分钟回滚） | 否 / 弱 | 部分是（无行级权限、无定时） | 否（最低 $39 / 生产分支） |
 
 ### 6.1 为什么 Branching 对 Agent Ready 很重要
 
