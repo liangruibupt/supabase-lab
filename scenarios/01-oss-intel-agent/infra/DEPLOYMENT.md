@@ -34,7 +34,7 @@
 | 新建角色 + 内联 `oss-intel-gateway-role-policy` | `arn:aws:iam::<aws-account-id>:role/oss-intel-gateway-role` | 同上 | 同上 | OK |
 | 新建角色 + 内联 `oss-intel-lambda-role-policy` | `arn:aws:iam::<aws-account-id>:role/oss-intel-lambda-role` | 同上 | 同上 | OK，信任 lambda |
 | 新建角色 + 内联 `oss-intel-tidb-mcp-role-policy` | `arn:aws:iam::<aws-account-id>:role/oss-intel-tidb-mcp-role` | 同上 | 同上 | OK |
-| 本机实例角色加内联 `OssIntelPassRole`（PassRole 仅上面 4 个角色） | `arn:aws:iam::<aws-account-id>:role/openclaw-bedrock-OpenClawInstanceRole-4GeeSV4z0qo7` | 同上 | 同上 | OK，4 个角色都可 PassRole |
+| 本机实例角色加内联 `OssIntelPassRole`（PassRole 仅上面 4 个角色） | `arn:aws:iam::<aws-account-id>:role/<box-instance-role>` | 同上 | 同上 | OK，4 个角色都可 PassRole |
 
 `verify_permissions.sh`（03:00）：IAM、模型、AgentCore 控制面、ECR、docker、本地凭证文件全部 OK；唯一 FAIL 是 `tools_a/dist/*.zip` 还没构建，跑 `tools_a/build.sh` 后消失。PassRole 第一次调用就生效（Lambda 创建成功），没有遇到实例凭证缓存延迟。
 
@@ -127,7 +127,7 @@ aws logs delete-log-group --region us-east-1 --log-group-name /aws/bedrock-agent
 用户（管理员）撤销 IAM 改动（以上全部删完之后）：
 
 ```text
-aws iam delete-role-policy --role-name openclaw-bedrock-OpenClawInstanceRole-4GeeSV4z0qo7 --policy-name OssIntelPassRole
+aws iam delete-role-policy --role-name <box-instance-role> --policy-name OssIntelPassRole
 aws iam delete-role-policy --role-name oss-intel-harness-role --policy-name oss-intel-harness-role-policy
 aws iam delete-role --role-name oss-intel-harness-role
 aws iam delete-role-policy --role-name oss-intel-gateway-role --policy-name oss-intel-gateway-role-policy

@@ -4,7 +4,7 @@
 set -uo pipefail
 
 REGION="${REGION:-us-east-1}"
-BOX_ROLE_NAME="${BOX_ROLE_NAME:-openclaw-bedrock-OpenClawInstanceRole-4GeeSV4z0qo7}"
+BOX_ROLE_NAME="${BOX_ROLE_NAME:?set BOX_ROLE_NAME to the instance role name of the machine that runs deploy.py}"
 MODEL_PROFILE="${MODEL_PROFILE:-us.anthropic.claude-sonnet-4-6}"
 CRED_DIR="${CRED_DIR:-/home/ubuntu/.config/supabase-lab}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

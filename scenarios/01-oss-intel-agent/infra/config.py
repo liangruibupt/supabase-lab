@@ -565,7 +565,7 @@ def teardown_cli_commands(state: dict, region: str = REGION) -> list:
     return cmds
 
 
-def iam_teardown_commands(box_role: str = "openclaw-bedrock-OpenClawInstanceRole-4GeeSV4z0qo7") -> list:
+def iam_teardown_commands(box_role: str = "<box-instance-role>") -> list:
     """Admin-only cleanup of what grant_permissions.sh created."""
     cmds = [f"aws iam delete-role-policy --role-name {box_role} --policy-name OssIntelPassRole"]
     for role in ALL_ROLES:

@@ -70,7 +70,7 @@ SPEC §6 要求 `temperature=0`，所以选 **`us.anthropic.claude-sonnet-4-6`**
 
 ## 3. 本机身份与权限（只读查询）
 
-- `aws sts get-caller-identity`：账号 `<aws-account-id>`，`assumed-role/openclaw-bedrock-OpenClawInstanceRole-4GeeSV4z0qo7/i-0cc0d792a7a3eab5e`。
+- `aws sts get-caller-identity`：账号 `<aws-account-id>`，`assumed-role/<box-instance-role>/<instance-id>`。
 - 托管策略：`PowerUserAccess`、`CloudWatchAgentServerPolicy`、`AmazonSSMManagedInstanceCore`、`AmazonSSMPatchAssociation`。内联：`BedrockAccessPolicy`（`bedrock:*`、`bedrock-agentcore:*`）、`SSMParameterPolicy`（含 `iam:CreateRole/PutRolePolicy/DeleteRole` 等 on `*`、AgentCore 服务关联角色、以及只对 `AmazonBedrockAgentCore*`、`bedrock-agentcore-*`、`openclaw-mt-*` 等前缀的 `iam:PassRole`）等。
 - 能做：建 Secrets Manager 密钥、Lambda、ECR 仓库并推镜像（PowerUser），AgentCore Gateway / harness / Runtime / API key credential provider（`bedrock-agentcore:*`；provider 背后的 Secrets Manager 密钥由 PowerUser 覆盖），建角色和写内联策略。本机有 docker 且是 arm64（aarch64），TiDB MCP 镜像可以本地构建，不需要 CodeBuild。
 - 不能做：对 `oss-intel-*` 角色 `iam:PassRole`（没有匹配的前缀），建 instance profile，`iam:SimulatePrincipalPolicy`（AccessDenied）。所以 Lambda、Gateway、harness 和 TiDB MCP Runtime 的创建都卡在 PassRole 上，需要用户运行 `grant_permissions.sh`；本机只需要加这一项。
