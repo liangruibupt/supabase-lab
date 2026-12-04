@@ -137,6 +137,7 @@ flowchart TB
 - **怎么用**：SDK 调 `supabase.from('table').select()`，或直接 HTTP 带 `apikey` 头。
 - **限制 / 注意**：
   - `public` schema 的新表**默认对 `anon`、`authenticated` 授予增删改查权限**，所以新表一建就能通过 API 访问到（RLS 决定能看到哪些行）。可在 Data API 设置里关掉 "Automatically expose new tables"。官方已宣布要把平台默认改成"显式开放"（[Securing your API](https://supabase.com/docs/guides/api/securing-your-api)、[讨论 #45329](https://github.com/orgs/supabase/discussions/45329)）。
+    - **实测（实验 1）**：官方时间表见 [changelog](https://supabase.com/changelog/45329-breaking-change-tables-not-exposed-to-data-and-graphql-api-automatically)（5-30 起新项目默认、10-30 起所有项目）。但 2026-12-03 新建的测试项目里，`postgres` 在 `public` 的默认权限仍给 `anon`/`authenticated`/`service_role` 全部表权限，新表一建就可被 API 访问（原因未查证，可能是建项目时勾选了自动暴露）。不要依赖平台默认，自己查 `pg_default_acl`。见 [实验 1](../experiments/01-rls-baseline/README.md#t2新表的-rls-和-grant)。
   - pg_graphql 1.6.0 起默认关闭 introspection，需要按 schema 手动开启（[GraphQL](https://supabase.com/docs/guides/graphql)）。
   - 只读副本只接受 REST 的 `GET` 请求（[Read Replicas](https://supabase.com/docs/guides/platform/read-replicas)）。
 
@@ -387,6 +388,8 @@ Medium 及以下是**共享 CPU**，性能有波动；要稳定性能至少选 L
 3. `service_role` 绕过 RLS，但仍受 GRANT 约束。
 
 排查时先看 GRANT 再看策略（[Securing your API](https://supabase.com/docs/guides/api/securing-your-api)）。Dashboard 的 **Security Advisor** 会提示常见问题，比如表没开 RLS。
+
+> **实测（实验 1）**：第 3 条成立，secret key 读到 RLS 表的全部行，但对没有 GRANT 的表仍返回 403 `42501`。Security Advisor 报出了 RLS 关闭、默认（definer）view、anon 可执行的 `SECURITY DEFINER` 函数和物化视图，**没有报 `using (true)` 策略**。建项目时勾选的 "Enable RLS on new tables automatically" 只对 `public` 里的 `CREATE TABLE` / `CREATE TABLE AS` / `SELECT INTO` 生效，管不到事后关 RLS、`SET SCHEMA` 搬进来的表、view、函数和物化视图。见 [实验 1](../experiments/01-rls-baseline/README.md)。
 
 ## 9. 常见坑
 
