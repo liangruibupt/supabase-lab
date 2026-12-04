@@ -12,6 +12,8 @@
 | 04 | Supabase 是不是 Agent Ready Database？ | [docs/04-agent-ready.md](docs/04-agent-ready.md) | 部分是（23/30）：适合 coding agent 与 AI app builder；"每会话一个临时库"偏弱；不建议让自主 agent 写生产库。新增 Aurora PostgreSQL（re:Invent 2026 预览：database branching、data groups）对比，以及 branching 为什么对 agent 重要 | ✅ 2026-12-04 |
 | 04a | Neon 是不是 Agent Ready Database？（04 子文档） | [docs/04a-neon.md](docs/04a-neon.md) | 24/30，略高于 Supabase：带数据的 copy-on-write 分支、快照回滚、闲置归零、无每项目固定费，"每会话一个临时库"成本优势大；短板是审计（无平台审计日志 / pgaudit）、无原生队列、API key 不过期 | ✅ 2026-12-04 |
 | 04b | TiDB Cloud 是不是 Agent Ready Database？（04 子文档） | [docs/04b-tidb-cloud.md](docs/04b-tidb-cloud.md) | 16/30：Zero 免注册建库、Starter 闲置归零，中文全文检索最好；但没有 RLS、数据库审计、CDC、队列和定时任务，官方 MCP 带写和用户管理工具，带向量索引的表 DELETE 后向量查询报错 | ✅ 2026-12-04 |
+| 04c | Aurora（PostgreSQL / DSQL）是不是 Agent Ready Database？（04 子文档） | [docs/04c-aurora.md](docs/04c-aurora.md) | Aurora PostgreSQL 25/30（含分支预览，GA 为 24/30），几家里最高：IAM 短期令牌、CloudTrail + pgAudit 审计、列级脱敏，分支 copy-on-write 带数据并继承脱敏（预览，每集群 50 个）；短板是没有原生队列。Aurora DSQL 19/30：闲置归零、审计强，但没有 pgvector、全文、扩展和分支 | ✅ 2026-12-04 |
+| 04d | PlanetScale 是不是 Agent Ready Database？（04 子文档） | [docs/04d-planetscale.md](docs/04d-planetscale.md) | Postgres 19/30、Vitess 17/30：MCP 权限模型最细（按库授权、组织级上限、每次查询临时凭证，Postgres 读角色不绕过 RLS）；但分支是完整副本不是 copy-on-write，没有 scale-to-zero 和免费档，托管 MCP 不能建库或建分支 | ✅ 2026-12-04 |
 
 ## 实验
 

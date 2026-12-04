@@ -4,14 +4,14 @@
 >
 > 范围：Supabase 托管平台（supabase.com），不含自托管。价格、配额、功能状态以文中官方链接为准，可能随时变化。第三方数据单独标注。
 >
-> 子文档：[04a · Neon 是不是 Agent Ready](04a-neon.md)、[04b · TiDB Cloud 是不是 Agent Ready](04b-tidb-cloud.md)。两篇用本文同一套 C1–C10 评分和 A–D agent 模式，本文第 6 节只保留对比结论，细节见子文档。
+> 子文档：[04a · Neon 是不是 Agent Ready](04a-neon.md)、[04b · TiDB Cloud 是不是 Agent Ready](04b-tidb-cloud.md)、[04c · Aurora 是不是 Agent Ready](04c-aurora.md)、[04d · PlanetScale 是不是 Agent Ready](04d-planetscale.md)。四篇用本文同一套 C1–C10 评分和 A–D agent 模式，本文第 6 节只保留对比结论，细节见子文档。
 
 ## TL;DR
 
 - **结论：部分是（Partly）。** Supabase 的 Agent 操作接口（托管 MCP、Management API、CLI、Agent Skills）和"一个库里同时有关系 + 向量 + 全文 + 实时 + 队列 + 定时"的能力，是目前同类产品里最完整的一档。最明显的证据是它已经是 Lovable、Bolt、v0 等 AI App Builder 的默认后端。
 - **短板在"海量、短命、按秒计费"的 agent 数据库模式**：通用账户下每个项目按实例计费（Micro 约 $10/月），免费版只能有 2 个活跃项目；Nano 实例的 scale-to-zero 只对选定的平台客户开放；Branching 需要 Pro，默认不带数据，按 migration 重建 schema，不是 copy-on-write。这一模式上 Neon、TiDB Cloud Zero、Aurora DSQL 更合适。
 - **安全上没有"开箱即安全"**：2025 年 7 月 General Analysis 演示了 MCP + `service_role` + 工单里的提示注入就能泄露整库。Supabase 此后补齐了只读模式、项目范围、功能分组、作用域 PAT、作用域 OAuth、破坏性 SQL 确认等护栏，但官方自己的结论仍是**不要把 Agent 直接接生产数据**。
-- **2026-12 新变化**：AWS 在 re:Invent 2026 把 Aurora 定位为 "agent-ready"，发布了 Aurora PostgreSQL 的 **database branching**（copy-on-write、约 1 分钟、带真实数据并继承脱敏策略）和 **data groups**（一个集群装上千个可单独加密、恢复、迁移的租户单元），两者都是预览。分支这一项 Aurora 从"无"变成了这几家里最适合"agent 改生产 schema 前先试"的方案之一，见[第 6.1 节](#61-为什么-branching-对-agent-ready-很重要)和[第 6.2 节](#62-data-groups-也是为-agent-ready-准备的吗)。
+- **2026-12 新变化**：AWS 在 re:Invent 2026 把 Aurora 定位为 "agent-ready"，发布了 Aurora PostgreSQL 的 **database branching**（copy-on-write、带真实数据并继承脱敏策略）和 **data groups**（一个集群装上千个可单独加密、恢复、迁移的租户单元），两者都是预览。分支这一项 Aurora 从"无"变成了这几家里最适合"agent 改生产 schema 前先试"的方案之一，见[第 6.1 节](#61-为什么-branching-对-agent-ready-很重要)和[第 6.2 节](#62-data-groups-也是为-agent-ready-准备的吗)。
 - **适合的 agent 模式**：(1) 编码 Agent 在开发库 / 分支上建表、写迁移、部署函数；(2) AI App Builder 平台替终端用户托管全栈后端；(3) 中低并发的 Agent 记忆 / RAG / 工作流状态库。**不适合**：每个 agent 会话一个临时库的大规模场景，以及让自主 Agent 带写权限直连生产。
 
 ## 1. 什么是 "Agent Ready Database"：评估框架
@@ -221,22 +221,22 @@ sequenceDiagram
 |---|---|---|---|---|---|---|
 | 官方 MCP | 托管远程，OAuth / PAT | 托管远程，OAuth / API key，Claude 官方连接器 | 开源本地 MCP（stdio / SSE），无托管远程 MCP；AWS Marketplace 有部署到自己账号 AgentCore Runtime 的容器；Zero 有演示 MCP | 托管 AWS MCP Server（IAM + CloudTrail），可直接管理分支 | awslabs 本地 MCP；另有托管 AWS MCP Server（2026-05 GA） | 托管远程，OAuth 作用域 / service token |
 | 服务端只读 / 范围 | `read_only`、`project_ref`、`features` | `readonly`、`projectId`、`category`、`roleName`、`secrets=none` | 工具层分 `db_query` 和 `db_execute`；服务端只读开关文档未提（**未查证**） | IAM 策略 + 数据库角色；分支继承父集群的用户、角色和动态脱敏 | 默认只读，`--allow-writes` 才能写 | OAuth 按库选无 / 只读 / 全部；组织级 MCP 查询权限开关 |
-| 分支 | 需 Pro，默认不带数据，按 migration 重建 | copy-on-write，带数据，秒级；快照可作回滚点 | Starter 有 copy-on-write 分支，带数据；2026-07-14 后新建的 Essential 不再支持分支 | **新（预览）**：copy-on-write，带真实数据，约 1 分钟，独立 serverless 计算和读写端点，继承加密、角色和动态脱敏；PG 17+，Ohio / Frankfurt / Mumbai | 无 | 有分支 |
-| 临时供给 | API 建项目，需等健康 | API 秒级建项目 / 分支 | Zero 免注册 API 秒级建库，30 天 TTL，可 Claim | 建集群较慢；分支约 1 分钟 | API 建集群 | $5 单节点 |
-| 多租户 / 海量小库 | 每用户一个项目（按项目计费） | 每用户一个项目，scale-to-zero | 每用户一个库 | **新（预览）**：data groups，一个集群上千个，每组独立 KMS 密钥、单独恢复、秒级迁到别的集群；仅 PG 19 beta 4、RDS Database Preview 环境（Ohio） | 每用户一个集群 | 每用户一个库 |
+| 分支 | 需 Pro，默认不带数据，按 migration 重建 | copy-on-write，带数据，秒级；快照可作回滚点 | Starter 有 copy-on-write 分支，带数据；2026-07-14 后新建的 Essential 不再支持分支 | **新（预览）**：copy-on-write，带真实数据，独立 serverless 计算和读写端点，不另收费，必须设 TTL，继承加密、角色和动态脱敏；PG 17+，Ohio / Frankfurt / Mumbai | 无 | 有分支 |
+| 临时供给 | API 建项目，需等健康 | API 秒级建项目 / 分支 | Zero 免注册 API 秒级建库，30 天 TTL，可 Claim | 建集群较慢；分支（预览）必须设 TTL（1 小时到 90 天），每集群最多 50 个、每账号 2,000 个，创建耗时官方未给（第三方报道约 1 分钟） | API 建集群；无分支、无克隆 | $5 单节点；分支是完整副本，不是 copy-on-write |
+| 多租户 / 海量小库 | 每用户一个项目（按项目计费） | 每用户一个项目，scale-to-zero | 每用户一个库 | **新（预览）**：data groups，每组独立 KMS 密钥、单独恢复、秒级迁到别的集群，限定在某个 data group 的角色连不上组外的库；AWS 博客称一个集群可装上千个，用户指南写预览期每集群最多 100 个；仅 PG 19 beta 4、RDS Database Preview 环境（Ohio） | 每用户一个集群 | 每用户一个库 |
 | Scale-to-zero | 仅 Nano（限选定平台） | 有，Free 5 分钟后挂起 | Starter 有 | Serverless v2 可降到 0 ACU；分支用 serverless 计算 | 有，闲置不收 DPU | 未见（**未查证**） |
 | 向量 + 全文 | pgvector + 全文 + 混合 | pgvector | 原生向量 + 全文 + 混合 | pgvector + Postgres 全文 | 官方文档未见 pgvector；第三方称不支持扩展 | pgvector + pgvectorscale |
 | 全栈后端 | Auth / Storage / Realtime / Functions / Queues / Cron | Auth / Data API / Storage / Functions / AI Gateway / Realtime | 主要是数据库 | 数据库；其余靠 AWS 服务组合 | 数据库；其余靠 AWS 服务组合 | 主要是数据库 |
-| C1–C10 总分（同一评分表） | **23/30** | **24/30**（C2、C3 满分；C7 审计只有 1） | **16/30**（C2、C3 满分；C5、C6、C7、C8 各 1，C9 为 0） | 未评分 | 未评分 | 未评分 |
-| 深入文档 | 本文第 2–5 节 | [04a](04a-neon.md) | [04b](04b-tidb-cloud.md) | 本文 6.1、6.2 | — | — |
+| C1–C10 总分（同一评分表） | **23/30** | **24/30**（C2、C3 满分；C7 审计只有 1） | **16/30**（C2、C3 满分；C5、C6、C7、C8 各 1，C9 为 0） | **25/30**（含分支预览；只算 GA 为 24/30；C5、C7 满分，C9 只有 1） | **19/30**（C3、C7 满分；C4 只有 1、C9 为 0） | **Postgres 19/30**、**Vitess 17/30**（C5 Postgres 满分；C2、C3 各 1） |
+| 深入文档 | 本文第 2–5 节 | [04a](04a-neon.md) | [04b](04b-tidb-cloud.md) | [04c](04c-aurora.md)、本文 6.1、6.2 | [04c](04c-aurora.md) | [04d](04d-planetscale.md) |
 
 要点和来源：
 
 - **Neon**：Databricks《2026 State of AI Agents》称 Neon 上 80% 的新库和 97% 的分支由 Agent 创建，见 [Databricks 报告](https://www.databricks.com/resources/ebook/state-of-ai-agents)。MCP 服务端强制只读、项目范围，另有 Agent Plan。**总分 24/30**，略高于 Supabase：分支带数据、快照可回滚、闲置归零、没有每项目固定费，模式 D 的成本优势很大（1,000 个库每个保留 7 天，按标价估算 Neon 约 $24–41/月、Supabase Pro 约 $2,280/月）。短板是没有平台审计日志和 pgaudit（C7 只有 1）、没有原生队列、Realtime 仍是 beta 且不支持 RLS，API key 不会过期。逐项评分、分支机制和成本算例见 [04a · Neon](04a-neon.md)。
 - **TiDB Cloud**：TiDB Cloud Zero 免注册一次 POST 建临时库，适合模式 D 和记忆原型；向量 + 全文 + 混合检索原生支持，见 [Hybrid Search](https://docs.pingcap.com/tidbcloud/vector-search-hybrid-search/)。本仓库实测：中文全文 recall@10 0.789、混合 0.885，但带向量索引的表 DELETE 后 TiFlash 向量查询报错（[实验 3](../experiments/03-rag-supabase-vs-tidb/README.md)）；没有托管远程 MCP，官方 MCP 带写和用户管理工具，`db_query` 的只读只写在描述里、代码不强制（[场景 01](../scenarios/01-oss-intel-agent/README.md)）。**总分 16/30**：模式 D 是强项（Zero 免注册建库；Starter 闲置归零、按 RU 计费，1,000 个库每个保留 24 小时估算约 $12/月，RU 为假设值），但 Starter 没有 RLS、数据库审计日志、CDC、队列或定时任务，`ti` CLI 要用组织 Owner 级 API key；PingCAP 在 2026 年 10 月披露过一次安全事件并建议所有客户轮换管理 API key。逐项评分和细节见 [04b · TiDB Cloud](04b-tidb-cloud.md)。
 - **Aurora PostgreSQL**：re:Invent 2026（12-02）AWS 把 Aurora 定位为 agent-ready，同时发布了 4 项预览功能：database branching、data groups、database cluster groups（Aurora MySQL）、Aurora PostgreSQL 到 S3 Tables 的 Iceberg 持续复制，见 [AWS News Blog](https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/)。分支和 data groups 的细节和意义见下面 6.1、6.2。
-- **Aurora DSQL / AWS**：DSQL MCP 默认只读，`--allow-writes` 才开放事务，只能在 LLM 客户端同一主机本地运行，见 [Aurora DSQL MCP Server](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/SECTION_aurora-dsql-mcp-server.html)。按 DPU 计费，闲置归零，并新增审计日志投递到 S3，见 [DSQL Pricing](https://aws.amazon.com/rds/aurora/dsql/pricing/)。AWS MCP Server 是托管远程 MCP，用 IAM 授权并通过 CloudTrail 审计，见 [GA 公告](https://aws.amazon.com/blogs/aws/the-aws-mcp-server-is-now-generally-available/)。向量方面，AWS 官方文档没有查到 DSQL 支持 pgvector；Mastra 文档称 DSQL 不支持 `CREATE EXTENSION`（第三方），见 [Mastra DSQL](https://mastra.ai/reference/storage/dsql)。权限和审计强，但 C4 弱，也没有全栈后端。
-- **PlanetScale**：托管 MCP，OAuth 作用域可以按库授予无 / 只读 / 全部权限，组织管理员可全局限制 MCP 查询权限，每次查询使用临时凭证、用完即删，另有仅含 Insights 的 MCP 端点，见 [PlanetScale MCP](https://planetscale.com/docs/mcp-server)。Postgres 支持 pgvector / pgvectorscale，见 [pgvector](https://planetscale.com/docs/postgres/extensions/pgvector)。单节点从 $5/月起，见 [Single node](https://planetscale.com/docs/postgres/cluster-configuration/single-node)。MCP 权限模型是这几家里最细的之一，但定位是生产数据库，不是一次性库。
+- **Aurora DSQL / AWS**：DSQL MCP 默认只读，`--allow-writes` 才开放事务，只能在 LLM 客户端同一主机本地运行，见 [Aurora DSQL MCP Server](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/SECTION_aurora-dsql-mcp-server.html)。按 DPU 计费，闲置归零，并新增审计日志投递到 S3，见 [DSQL Pricing](https://aws.amazon.com/rds/aurora/dsql/pricing/)。AWS MCP Server 是托管远程 MCP，用 IAM 授权并通过 CloudTrail 审计，见 [GA 公告](https://aws.amazon.com/blogs/aws/the-aws-mcp-server-is-now-generally-available/)。向量方面，AWS 官方文档没有查到 DSQL 支持 pgvector；Mastra 文档称 DSQL 不支持 `CREATE EXTENSION`（第三方），见 [Mastra DSQL](https://mastra.ai/reference/storage/dsql)。权限和审计强，但 C4 弱，也没有全栈后端。**评分（[04c](04c-aurora.md)）**：Aurora PostgreSQL **25/30**（含分支预览；只算 GA 为 24/30），是这几家里最高的：IAM 数据库令牌 15 分钟过期、CloudTrail 和 pgAudit 审计、列级脱敏，分支继承脱敏策略；短板是没有原生队列（C9 为 1）。Aurora DSQL **19/30**：闲置归零、审计强，但没有 pgvector、全文检索、扩展、分支和克隆（C4 为 1），MCP 的只读只在客户端强制；DSQL 自 2026-11 起支持 PL/pgSQL。
+- **PlanetScale**：托管 MCP，OAuth 作用域可以按库授予无 / 只读 / 全部权限，组织管理员可全局限制 MCP 查询权限，每次查询使用临时凭证、用完即删，另有仅含 Insights 的 MCP 端点，见 [PlanetScale MCP](https://planetscale.com/docs/mcp-server)。Postgres 支持 pgvector / pgvectorscale，见 [pgvector](https://planetscale.com/docs/postgres/extensions/pgvector)。单节点从 $5/月起，见 [Single node](https://planetscale.com/docs/postgres/cluster-configuration/single-node)。MCP 权限模型是这几家里最细的之一，但定位是生产数据库，不是一次性库。**评分（[04d](04d-planetscale.md)）**：Postgres **19/30**、Vitess **17/30**，两者分开打分，因为分支、向量、行级权限和起步价差别很大。Postgres 的读角色不绕过 RLS、service token 必须设过期（C5 满分）；但分支是完整副本而不是 copy-on-write（Postgres 分支为空或从备份恢复到独立集群），没有 scale-to-zero 和免费档（C2、C3 各 1），托管 MCP 不能建库或建分支。MCP 源码里 DDL / DELETE 的"人工确认"是模型自己设置的 `confirm_destructive` 参数，也没有对查询结果做防提示注入的包裹。
 
 ### 6.1 为什么 Branching 对 Agent Ready 很重要
 
@@ -249,7 +249,7 @@ AWS 在公告里把 agent 分成两类（[AWS News Blog](https://aws.amazon.com/
 
 ```mermaid
 flowchart LR
-  T[任务 / PR] --> B["开分支，约 1 分钟<br/>copy-on-write，带真实数据，继承脱敏"]
+  T[任务 / PR] --> B["开分支<br/>copy-on-write，带真实数据，继承脱敏"]
   B --> A[agent 改 schema、写数据、跑测试]
   A -->|通过| R[人工审核后再迁移生产]
   A -->|失败| D[直接丢弃分支]
@@ -293,17 +293,17 @@ flowchart TB
 - CoW 只覆盖数据库内部的数据。agent 在分支里触发的外部副作用不会被隔离，比如 webhook、写 S3、发邮件。
 - 分支里是生产数据的完整副本，包括 PII（个人敏感信息）。给 agent 用之前，应该先做脱敏，或者限制它的权限。Aurora 分支会继承父集群的动态数据脱敏策略，其他产品要自己处理。
 
-Aurora 分支的现状（预览）：Aurora PostgreSQL 17 及以上，Ohio、Frankfurt、Mumbai 三个区域，可以通过控制台、CLI、SDK 和 AWS MCP Server 创建和管理，每个分支有自己的 serverless 计算和读写端点（[What's New：branching](https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/)，[AWS Builder Center 介绍](https://builder.aws.com/content/3MISi36HkFzQjTRWcLL8kPvDAOf/introducing-database-branching-for-amazon-aurora-postgresql)）。分支的计费方式和单集群分支数上限，本文未查证。
+Aurora 分支的现状（预览）：Aurora PostgreSQL 17 及以上，Ohio、Frankfurt、Mumbai 三个区域，可以通过控制台、CLI、SDK 和 AWS MCP Server 创建和管理，每个分支有自己的 serverless 计算和读写端点（[What's New：branching](https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/)，[AWS Builder Center 介绍](https://builder.aws.com/content/3MISi36HkFzQjTRWcLL8kPvDAOf/introducing-database-branching-for-amazon-aurora-postgresql)）。按 [04c](04c-aurora.md) 查证的用户指南：分支本身不另收费（按它用的 serverless 计算和存储计费），每个分支必须设 TTL（1 小时到 90 天），每集群最多 50 个分支、每账号 2,000 个。官方没有给出创建一个分支要多久，"约 1 分钟"只见于第三方报道，未查证；分支是否会唤醒已暂停的父集群、2,000 个的上限是同时存在的数量还是累计数量，也未查证。
 
 ### 6.2 Data groups 也是为 Agent Ready 准备的吗？
 
 **部分是。**
 
 - AWS 把 data groups 放在"让 Aurora agent-ready"这一节里，列出三个用途：多租户应用、AI 服务、大量小实验（[AWS News Blog](https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/)）。
-- 但 What's New 和用户指南只讲多租户：过去要么每个租户一个集群（可控但贵），要么共享集群（便宜但失去单租户控制），data groups 让共享集群里的每个租户都能单独加密（自己的 KMS 密钥）、单独从备份恢复、秒级迁到另一个集群，应用不用改（[What's New：data groups](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-aurora-data-groups/)）。一个集群可以装上千个 data group。
+- 但 What's New 和用户指南只讲多租户：过去要么每个租户一个集群（可控但贵），要么共享集群（便宜但失去单租户控制），data groups 让共享集群里的每个租户都能单独加密（自己的 KMS 密钥）、单独从备份恢复、秒级迁到另一个集群，应用不用改（[What's New：data groups](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-aurora-data-groups/)）。AWS 博客说一个集群可以装上千个 data group，但用户指南写预览期每集群最多 100 个（见 [04c](04c-aurora.md)）；预览环境里的集群 60 天后会被删除。
 - 它和 agent 的关系是间接的，对应本文的模式 B 和 D：
   1. **AI App Builder 平台**（Lovable、v0 一类）给每个终端用户或每个生成的应用一个库：上千个装进一个集群省钱，每个仍能单独恢复、单独加密、长大后迁到独立集群。这正是 Supabase 用"每用户一个项目"解决、Neon 用"每用户一个项目 + scale-to-zero"解决的问题。
-  2. **按用户隔离的 agent 记忆**：每个用户或 agent 的记忆放在自己的 data group、用自己的密钥，比 RLS 的边界更硬。[场景 01](../scenarios/01-oss-intel-agent/README.md) 测到 Supabase 托管 MCP 的数据库用户绕过 RLS、能用 SQL 读到所有用户的记忆；按库或按 data group 隔离可以避免这类"一条 SQL 读全表"的问题（data group 能否在访问控制上做到这一点，公告没写，本文未查证）。
+  2. **按用户隔离的 agent 记忆**：每个用户或 agent 的记忆放在自己的 data group、用自己的密钥，比 RLS 的边界更硬。[场景 01](../scenarios/01-oss-intel-agent/README.md) 测到 Supabase 托管 MCP 的数据库用户绕过 RLS、能用 SQL 读到所有用户的记忆；按库或按 data group 隔离可以避免这类"一条 SQL 读全表"的问题。用户指南里有库级的访问边界：限定在某个 data group 的角色连不上组外的库（见 [04c](04c-aurora.md)）；本仓库没有实测。
 - 它**不**解决建造型 agent 的需求：不是"复制一份用完就扔"，也不是从零秒级建库，那是分支做的事。
 - 成熟度很早：目前只支持 Aurora PostgreSQL 19 beta 4，只能在 Ohio 的 RDS Database Preview 环境里用，不能用于生产。
 
@@ -417,3 +417,5 @@ Aurora（re:Invent 2026）：
 
 - [04a · Neon 是不是 Agent Ready](04a-neon.md)
 - [04b · TiDB Cloud 是不是 Agent Ready](04b-tidb-cloud.md)
+- [04c · Aurora（PostgreSQL / DSQL）是不是 Agent Ready](04c-aurora.md)
+- [04d · PlanetScale 是不是 Agent Ready](04d-planetscale.md)
