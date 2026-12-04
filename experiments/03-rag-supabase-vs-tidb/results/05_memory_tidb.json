@@ -1,0 +1,52 @@
+{
+  "iterations": 100,
+  "visible_top1": {
+    "same_conn": 100,
+    "other_conn": 100
+  },
+  "latency_ms": {
+    "insert": {
+      "n": 100,
+      "p50": 10.2,
+      "p95": 17.0,
+      "p99": 20.0,
+      "min": 8.1,
+      "max": 25.6,
+      "mean": 10.9
+    },
+    "read_same_conn": {
+      "n": 100,
+      "p50": 13.5,
+      "p95": 24.1,
+      "p99": 35.9,
+      "min": 12.0,
+      "max": 78.1,
+      "mean": 16.0
+    },
+    "read_other_conn": {
+      "n": 100,
+      "p50": 8.0,
+      "p95": 13.3,
+      "p99": 26.7,
+      "min": 6.9,
+      "max": 58.0,
+      "mean": 9.3
+    },
+    "write_to_visible_other": {
+      "n": 100,
+      "p50": 33.0,
+      "p95": 46.4,
+      "p99": 98.7,
+      "min": 27.9,
+      "max": 101.2,
+      "mean": 36.2
+    }
+  },
+  "explain": [
+    "TopN_8 | 1.00 | root |  | Column#7, offset:?, count:?",
+    "└─TableReader_17 | 1.00 | root |  | data:TopN_16",
+    "  └─TopN_16 | 1.00 | cop[tikv] |  | Column#7, offset:?, count:?",
+    "    └─Projection_15 | 1.00 | cop[tikv] |  | exp3.memory.id, vec_cosine_distance(exp3.memory.embedding, ?)->Column#7",
+    "      └─TableFullScan_12 | 2000.00 | cop[tikv] | table:memory | keep order:false"
+  ]
+}

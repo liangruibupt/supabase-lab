@@ -1,0 +1,44 @@
+{
+  "tidb_ru_per_statement": {
+    "vector_top10": {
+      "n": 20,
+      "ru_mean": 0.001,
+      "ru_max": 0.001,
+      "error": null
+    },
+    "fts_top10": {
+      "n": 20,
+      "ru_mean": 0.168,
+      "ru_max": 3.335,
+      "error": null
+    },
+    "vector_top50": {
+      "n": 20,
+      "ru_mean": 0.007,
+      "ru_max": 0.007,
+      "error": null
+    },
+    "memory_insert": {
+      "n": 20,
+      "ru_mean": 11.284,
+      "ru_max": 11.317,
+      "error": null
+    },
+    "batch_insert_200_rows": {
+      "n": 1,
+      "ru": 1773.2598104399997
+    }
+  },
+  "tidb_statement_tally": {
+    "vector_top10": 1000,
+    "fts_top10": 1600,
+    "vector_top50": 800,
+    "memory_insert": 300,
+    "batch_insert_200_rows": 50
+  },
+  "tidb_est_total_ru_measured_steps": 92323.6,
+  "supabase_sizes": {
+    "database": "456 MB",
+    "schema_exp3": "249 MB"
+  }
+}
