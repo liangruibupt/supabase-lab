@@ -1,0 +1,10 @@
+delete function exp4c-hello: HTTP 200 
+delete function exp4c-db: HTTP 200 
+delete function exp4c-probe: HTTP 200 
+delete secret EXP4C_PROBE_TOKEN: HTTP 200 
+removed local .env (probe token)
+exp4c schema left: [{'count': 1}]
+exp4c_* tables left: [{'schemaname': 'public', 'tablename': 'exp4c_items'}]
+exp4c-* functions left: []
+EXP4C secrets left: []
+[]

@@ -1,0 +1,1262 @@
+{
+  "points": [
+    {
+      "fn": "exp4c-hello",
+      "phase": "after_deploy",
+      "status": 200,
+      "client_ms": 334.6,
+      "server_exec_ms": 227.0,
+      "boot_ms": 30.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": null,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-hello",
+      "phase": "after_deploy_followup",
+      "status": 200,
+      "client_ms": 54.8,
+      "server_exec_ms": 35.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": null,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "after_deploy",
+      "status": 200,
+      "client_ms": 1646.1,
+      "server_exec_ms": 1631.0,
+      "boot_ms": 32.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": 1472.4,
+      "round": null,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "after_deploy_followup",
+      "status": 200,
+      "client_ms": 261.6,
+      "server_exec_ms": 243.0,
+      "boot_ms": 32.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": 69.6,
+      "round": null,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-hello",
+      "phase": "idle_30s",
+      "status": 200,
+      "client_ms": 94.3,
+      "server_exec_ms": 47.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": 1,
+      "idle_s": 34.0
+    },
+    {
+      "fn": "exp4c-hello",
+      "phase": "idle_30s_followup",
+      "status": 200,
+      "client_ms": 40.6,
+      "server_exec_ms": 21.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": 1,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "idle_30s",
+      "status": 200,
+      "client_ms": 361.4,
+      "server_exec_ms": 320.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": 237.7,
+      "round": 1,
+      "idle_s": 30.1
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "idle_30s_followup",
+      "status": 200,
+      "client_ms": 162.4,
+      "server_exec_ms": 146.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": 55.2,
+      "round": 1,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-hello",
+      "phase": "idle_60s",
+      "status": 200,
+      "client_ms": 158.4,
+      "server_exec_ms": 108.0,
+      "boot_ms": 30.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": 1,
+      "idle_s": 60.5
+    },
+    {
+      "fn": "exp4c-hello",
+      "phase": "idle_60s_followup",
+      "status": 200,
+      "client_ms": 30.9,
+      "server_exec_ms": 16.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": 1,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "idle_60s",
+      "status": 200,
+      "client_ms": 360.4,
+      "server_exec_ms": 299.0,
+      "boot_ms": 30.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": 124.7,
+      "round": 1,
+      "idle_s": 60.2
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "idle_60s_followup",
+      "status": 200,
+      "client_ms": 235.6,
+      "server_exec_ms": 217.0,
+      "boot_ms": 31.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": 50.2,
+      "round": 1,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-hello",
+      "phase": "idle_300s",
+      "status": 200,
+      "client_ms": 118.3,
+      "server_exec_ms": 70.0,
+      "boot_ms": 19.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": 1,
+      "idle_s": 300.6
+    },
+    {
+      "fn": "exp4c-hello",
+      "phase": "idle_300s_followup",
+      "status": 200,
+      "client_ms": 39.0,
+      "server_exec_ms": 19.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": 1,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "idle_300s",
+      "status": 200,
+      "client_ms": 530.5,
+      "server_exec_ms": 485.0,
+      "boot_ms": 31.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": 265.8,
+      "round": 1,
+      "idle_s": 300.2
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "idle_300s_followup",
+      "status": 200,
+      "client_ms": 82.3,
+      "server_exec_ms": 62.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": 45.3,
+      "round": 1,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-hello",
+      "phase": "idle_900s",
+      "status": 200,
+      "client_ms": 359.3,
+      "server_exec_ms": 308.0,
+      "boot_ms": 30.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": 1,
+      "idle_s": 900.6
+    },
+    {
+      "fn": "exp4c-hello",
+      "phase": "idle_900s_followup",
+      "status": 200,
+      "client_ms": 35.9,
+      "server_exec_ms": 18.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": 1,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "idle_900s",
+      "status": 200,
+      "client_ms": 753.8,
+      "server_exec_ms": 603.0,
+      "boot_ms": 33.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": 310.7,
+      "round": 1,
+      "idle_s": 900.4
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "idle_900s_followup",
+      "status": 200,
+      "client_ms": 362.2,
+      "server_exec_ms": 266.0,
+      "boot_ms": 41.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": 87.8,
+      "round": 1,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-hello",
+      "phase": "idle_60s",
+      "status": 200,
+      "client_ms": 98.0,
+      "server_exec_ms": 48.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": 2,
+      "idle_s": 61.1
+    },
+    {
+      "fn": "exp4c-hello",
+      "phase": "idle_60s_followup",
+      "status": 200,
+      "client_ms": 36.7,
+      "server_exec_ms": 18.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": 2,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "idle_60s",
+      "status": 200,
+      "client_ms": 365.1,
+      "server_exec_ms": 325.0,
+      "boot_ms": 31.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": 119.7,
+      "round": 2,
+      "idle_s": 60.1
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "idle_60s_followup",
+      "status": 200,
+      "client_ms": 89.9,
+      "server_exec_ms": 70.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": 51.4,
+      "round": 2,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-hello",
+      "phase": "idle_300s",
+      "status": 200,
+      "client_ms": 357.6,
+      "server_exec_ms": 310.0,
+      "boot_ms": 31.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": 2,
+      "idle_s": 300.5
+    },
+    {
+      "fn": "exp4c-hello",
+      "phase": "idle_300s_followup",
+      "status": 200,
+      "client_ms": 143.3,
+      "server_exec_ms": 98.0,
+      "boot_ms": 30.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": 2,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "idle_300s",
+      "status": 200,
+      "client_ms": 436.0,
+      "server_exec_ms": 382.0,
+      "boot_ms": 33.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": 110.2,
+      "round": 2,
+      "idle_s": 300.5
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "idle_300s_followup",
+      "status": 200,
+      "client_ms": 96.8,
+      "server_exec_ms": 72.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": 54.2,
+      "round": 2,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-hello",
+      "phase": "idle_900s",
+      "status": 200,
+      "client_ms": 321.0,
+      "server_exec_ms": 278.0,
+      "boot_ms": 29.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": 2,
+      "idle_s": 900.5
+    },
+    {
+      "fn": "exp4c-hello",
+      "phase": "idle_900s_followup",
+      "status": 200,
+      "client_ms": 33.6,
+      "server_exec_ms": 19.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": 2,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "idle_900s",
+      "status": 200,
+      "client_ms": 568.2,
+      "server_exec_ms": 527.0,
+      "boot_ms": 31.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": 298.4,
+      "round": 2,
+      "idle_s": 900.4
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "idle_900s_followup",
+      "status": 200,
+      "client_ms": 82.8,
+      "server_exec_ms": 65.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": 46.0,
+      "round": 2,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-hello",
+      "phase": "idle_30s",
+      "status": 200,
+      "client_ms": 100.0,
+      "server_exec_ms": 54.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": 2,
+      "idle_s": 30.7
+    },
+    {
+      "fn": "exp4c-hello",
+      "phase": "idle_30s_followup",
+      "status": 200,
+      "client_ms": 53.8,
+      "server_exec_ms": 28.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": 2,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "idle_30s",
+      "status": 200,
+      "client_ms": 223.8,
+      "server_exec_ms": 180.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": 71.4,
+      "round": 2,
+      "idle_s": 30.2
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "idle_30s_followup",
+      "status": 200,
+      "client_ms": 103.8,
+      "server_exec_ms": 83.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": 50.9,
+      "round": 2,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-hello",
+      "phase": "idle_300s",
+      "status": 200,
+      "client_ms": 344.8,
+      "server_exec_ms": 299.0,
+      "boot_ms": 30.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": 3,
+      "idle_s": 300.3
+    },
+    {
+      "fn": "exp4c-hello",
+      "phase": "idle_300s_followup",
+      "status": 200,
+      "client_ms": 36.8,
+      "server_exec_ms": 20.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": 3,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "idle_300s",
+      "status": 200,
+      "client_ms": 360.3,
+      "server_exec_ms": 320.0,
+      "boot_ms": 32.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": 93.6,
+      "round": 3,
+      "idle_s": 300.4
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "idle_300s_followup",
+      "status": 200,
+      "client_ms": 289.2,
+      "server_exec_ms": 278.0,
+      "boot_ms": 35.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": 99.9,
+      "round": 3,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-hello",
+      "phase": "idle_900s",
+      "status": 200,
+      "client_ms": 350.1,
+      "server_exec_ms": 302.0,
+      "boot_ms": 30.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": 3,
+      "idle_s": 900.7
+    },
+    {
+      "fn": "exp4c-hello",
+      "phase": "idle_900s_followup",
+      "status": 200,
+      "client_ms": 41.6,
+      "server_exec_ms": 22.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": 3,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "idle_900s",
+      "status": 200,
+      "client_ms": 556.3,
+      "server_exec_ms": 514.0,
+      "boot_ms": 33.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": 282.4,
+      "round": 3,
+      "idle_s": 900.4
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "idle_900s_followup",
+      "status": 200,
+      "client_ms": 194.3,
+      "server_exec_ms": 177.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": 55.1,
+      "round": 3,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-hello",
+      "phase": "idle_30s",
+      "status": 200,
+      "client_ms": 117.7,
+      "server_exec_ms": 60.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": 3,
+      "idle_s": 30.8
+    },
+    {
+      "fn": "exp4c-hello",
+      "phase": "idle_30s_followup",
+      "status": 200,
+      "client_ms": 45.2,
+      "server_exec_ms": 19.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": 3,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "idle_30s",
+      "status": 200,
+      "client_ms": 270.7,
+      "server_exec_ms": 206.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": 66.7,
+      "round": 3,
+      "idle_s": 30.2
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "idle_30s_followup",
+      "status": 200,
+      "client_ms": 95.5,
+      "server_exec_ms": 75.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": 58.0,
+      "round": 3,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-hello",
+      "phase": "idle_60s",
+      "status": 200,
+      "client_ms": 151.1,
+      "server_exec_ms": 103.0,
+      "boot_ms": 29.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": 3,
+      "idle_s": 60.4
+    },
+    {
+      "fn": "exp4c-hello",
+      "phase": "idle_60s_followup",
+      "status": 200,
+      "client_ms": 39.4,
+      "server_exec_ms": 19.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": null,
+      "round": 3,
+      "idle_s": null
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "idle_60s",
+      "status": 200,
+      "client_ms": 425.4,
+      "server_exec_ms": 361.0,
+      "boot_ms": 32.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": 87.4,
+      "round": 3,
+      "idle_s": 60.2
+    },
+    {
+      "fn": "exp4c-db",
+      "phase": "idle_60s_followup",
+      "status": 200,
+      "client_ms": 91.4,
+      "server_exec_ms": 73.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": 55.1,
+      "round": 3,
+      "idle_s": null
+    }
+  ],
+  "warm": {
+    "exp4c-hello": {
+      "n": 50,
+      "errors": 0,
+      "client_ms": {
+        "n": 50,
+        "p50": 30.0,
+        "p95": 57.7,
+        "p99": 62.1,
+        "min": 22.7,
+        "max": 64.3,
+        "mean": 33.2
+      },
+      "server_exec_ms": {
+        "n": 50,
+        "p50": 16.0,
+        "p95": 25.6,
+        "p99": 36.1,
+        "min": 12.0,
+        "max": 41.0,
+        "mean": 17.5
+      },
+      "query_ms": {
+        "n": 0
+      },
+      "new_isolates": 0,
+      "boot_ms": []
+    },
+    "exp4c-db": {
+      "n": 50,
+      "errors": 0,
+      "client_ms": {
+        "n": 50,
+        "p50": 69.2,
+        "p95": 146.7,
+        "p99": 295.1,
+        "min": 46.5,
+        "max": 353.2,
+        "mean": 80.7
+      },
+      "server_exec_ms": {
+        "n": 50,
+        "p50": 54.5,
+        "p95": 134.7,
+        "p99": 273.4,
+        "min": 34.0,
+        "max": 342.0,
+        "mean": 67.1
+      },
+      "query_ms": {
+        "n": 50,
+        "p50": 38.2,
+        "p95": 93.1,
+        "p99": 155.2,
+        "min": 19.5,
+        "max": 178.2,
+        "mean": 44.0
+      },
+      "new_isolates": 1,
+      "boot_ms": [
+        32.0
+      ]
+    }
+  },
+  "per_gap": {
+    "exp4c-hello@30": {
+      "n": 3,
+      "new_isolate": 0,
+      "idle_s": [
+        34.0,
+        30.7,
+        30.8
+      ],
+      "client_ms": [
+        94.3,
+        100.0,
+        117.7
+      ],
+      "server_exec_ms": [
+        47.0,
+        54.0,
+        60.0
+      ],
+      "boot_ms": [
+        null,
+        null,
+        null
+      ],
+      "query_ms": [
+        null,
+        null,
+        null
+      ],
+      "client_ms_new_isolate": {
+        "n": 0
+      },
+      "server_exec_ms_new_isolate": {
+        "n": 0
+      },
+      "follow_client_ms": [
+        40.6,
+        53.8,
+        45.2
+      ],
+      "follow_server_exec_ms": [
+        21.0,
+        28.0,
+        19.0
+      ],
+      "follow_new_isolate": 0
+    },
+    "exp4c-hello@60": {
+      "n": 3,
+      "new_isolate": 2,
+      "idle_s": [
+        60.5,
+        61.1,
+        60.4
+      ],
+      "client_ms": [
+        158.4,
+        98.0,
+        151.1
+      ],
+      "server_exec_ms": [
+        108.0,
+        48.0,
+        103.0
+      ],
+      "boot_ms": [
+        30.0,
+        null,
+        29.0
+      ],
+      "query_ms": [
+        null,
+        null,
+        null
+      ],
+      "client_ms_new_isolate": {
+        "n": 2,
+        "p50": 154.8,
+        "p95": 158.0,
+        "p99": 158.3,
+        "min": 151.1,
+        "max": 158.4,
+        "mean": 154.8
+      },
+      "server_exec_ms_new_isolate": {
+        "n": 2,
+        "p50": 105.5,
+        "p95": 107.8,
+        "p99": 108.0,
+        "min": 103.0,
+        "max": 108.0,
+        "mean": 105.5
+      },
+      "follow_client_ms": [
+        30.9,
+        36.7,
+        39.4
+      ],
+      "follow_server_exec_ms": [
+        16.0,
+        18.0,
+        19.0
+      ],
+      "follow_new_isolate": 0
+    },
+    "exp4c-hello@300": {
+      "n": 3,
+      "new_isolate": 3,
+      "idle_s": [
+        300.6,
+        300.5,
+        300.3
+      ],
+      "client_ms": [
+        118.3,
+        357.6,
+        344.8
+      ],
+      "server_exec_ms": [
+        70.0,
+        310.0,
+        299.0
+      ],
+      "boot_ms": [
+        19.0,
+        31.0,
+        30.0
+      ],
+      "query_ms": [
+        null,
+        null,
+        null
+      ],
+      "client_ms_new_isolate": {
+        "n": 3,
+        "p50": 344.8,
+        "p95": 356.3,
+        "p99": 357.3,
+        "min": 118.3,
+        "max": 357.6,
+        "mean": 273.6
+      },
+      "server_exec_ms_new_isolate": {
+        "n": 3,
+        "p50": 299.0,
+        "p95": 308.9,
+        "p99": 309.8,
+        "min": 70.0,
+        "max": 310.0,
+        "mean": 226.3
+      },
+      "follow_client_ms": [
+        39.0,
+        143.3,
+        36.8
+      ],
+      "follow_server_exec_ms": [
+        19.0,
+        98.0,
+        20.0
+      ],
+      "follow_new_isolate": 1
+    },
+    "exp4c-hello@900": {
+      "n": 3,
+      "new_isolate": 3,
+      "idle_s": [
+        900.6,
+        900.5,
+        900.7
+      ],
+      "client_ms": [
+        359.3,
+        321.0,
+        350.1
+      ],
+      "server_exec_ms": [
+        308.0,
+        278.0,
+        302.0
+      ],
+      "boot_ms": [
+        30.0,
+        29.0,
+        30.0
+      ],
+      "query_ms": [
+        null,
+        null,
+        null
+      ],
+      "client_ms_new_isolate": {
+        "n": 3,
+        "p50": 350.1,
+        "p95": 358.4,
+        "p99": 359.1,
+        "min": 321.0,
+        "max": 359.3,
+        "mean": 343.5
+      },
+      "server_exec_ms_new_isolate": {
+        "n": 3,
+        "p50": 302.0,
+        "p95": 307.4,
+        "p99": 307.9,
+        "min": 278.0,
+        "max": 308.0,
+        "mean": 296.0
+      },
+      "follow_client_ms": [
+        35.9,
+        33.6,
+        41.6
+      ],
+      "follow_server_exec_ms": [
+        18.0,
+        19.0,
+        22.0
+      ],
+      "follow_new_isolate": 0
+    },
+    "exp4c-db@30": {
+      "n": 3,
+      "new_isolate": 0,
+      "idle_s": [
+        30.1,
+        30.2,
+        30.2
+      ],
+      "client_ms": [
+        361.4,
+        223.8,
+        270.7
+      ],
+      "server_exec_ms": [
+        320.0,
+        180.0,
+        206.0
+      ],
+      "boot_ms": [
+        null,
+        null,
+        null
+      ],
+      "query_ms": [
+        237.7,
+        71.4,
+        66.7
+      ],
+      "client_ms_new_isolate": {
+        "n": 0
+      },
+      "server_exec_ms_new_isolate": {
+        "n": 0
+      },
+      "follow_client_ms": [
+        162.4,
+        103.8,
+        95.5
+      ],
+      "follow_server_exec_ms": [
+        146.0,
+        83.0,
+        75.0
+      ],
+      "follow_new_isolate": 0
+    },
+    "exp4c-db@60": {
+      "n": 3,
+      "new_isolate": 3,
+      "idle_s": [
+        60.2,
+        60.1,
+        60.2
+      ],
+      "client_ms": [
+        360.4,
+        365.1,
+        425.4
+      ],
+      "server_exec_ms": [
+        299.0,
+        325.0,
+        361.0
+      ],
+      "boot_ms": [
+        30.0,
+        31.0,
+        32.0
+      ],
+      "query_ms": [
+        124.7,
+        119.7,
+        87.4
+      ],
+      "client_ms_new_isolate": {
+        "n": 3,
+        "p50": 365.1,
+        "p95": 419.4,
+        "p99": 424.2,
+        "min": 360.4,
+        "max": 425.4,
+        "mean": 383.6
+      },
+      "server_exec_ms_new_isolate": {
+        "n": 3,
+        "p50": 325.0,
+        "p95": 357.4,
+        "p99": 360.3,
+        "min": 299.0,
+        "max": 361.0,
+        "mean": 328.3
+      },
+      "follow_client_ms": [
+        235.6,
+        89.9,
+        91.4
+      ],
+      "follow_server_exec_ms": [
+        217.0,
+        70.0,
+        73.0
+      ],
+      "follow_new_isolate": 1
+    },
+    "exp4c-db@300": {
+      "n": 3,
+      "new_isolate": 3,
+      "idle_s": [
+        300.2,
+        300.5,
+        300.4
+      ],
+      "client_ms": [
+        530.5,
+        436.0,
+        360.3
+      ],
+      "server_exec_ms": [
+        485.0,
+        382.0,
+        320.0
+      ],
+      "boot_ms": [
+        31.0,
+        33.0,
+        32.0
+      ],
+      "query_ms": [
+        265.8,
+        110.2,
+        93.6
+      ],
+      "client_ms_new_isolate": {
+        "n": 3,
+        "p50": 436.0,
+        "p95": 521.0,
+        "p99": 528.6,
+        "min": 360.3,
+        "max": 530.5,
+        "mean": 442.3
+      },
+      "server_exec_ms_new_isolate": {
+        "n": 3,
+        "p50": 382.0,
+        "p95": 474.7,
+        "p99": 482.9,
+        "min": 320.0,
+        "max": 485.0,
+        "mean": 395.7
+      },
+      "follow_client_ms": [
+        82.3,
+        96.8,
+        289.2
+      ],
+      "follow_server_exec_ms": [
+        62.0,
+        72.0,
+        278.0
+      ],
+      "follow_new_isolate": 1
+    },
+    "exp4c-db@900": {
+      "n": 3,
+      "new_isolate": 3,
+      "idle_s": [
+        900.4,
+        900.4,
+        900.4
+      ],
+      "client_ms": [
+        753.8,
+        568.2,
+        556.3
+      ],
+      "server_exec_ms": [
+        603.0,
+        527.0,
+        514.0
+      ],
+      "boot_ms": [
+        33.0,
+        31.0,
+        33.0
+      ],
+      "query_ms": [
+        310.7,
+        298.4,
+        282.4
+      ],
+      "client_ms_new_isolate": {
+        "n": 3,
+        "p50": 568.2,
+        "p95": 735.2,
+        "p99": 750.1,
+        "min": 556.3,
+        "max": 753.8,
+        "mean": 626.1
+      },
+      "server_exec_ms_new_isolate": {
+        "n": 3,
+        "p50": 527.0,
+        "p95": 595.4,
+        "p99": 601.5,
+        "min": 514.0,
+        "max": 603.0,
+        "mean": 548.0
+      },
+      "follow_client_ms": [
+        362.2,
+        82.8,
+        194.3
+      ],
+      "follow_server_exec_ms": [
+        266.0,
+        65.0,
+        177.0
+      ],
+      "follow_new_isolate": 1
+    }
+  },
+  "cold_all_gaps": {
+    "exp4c-hello": {
+      "client_ms": {
+        "n": 8,
+        "p50": 332.9,
+        "p95": 358.7,
+        "p99": 359.2,
+        "min": 118.3,
+        "max": 359.3,
+        "mean": 270.1
+      },
+      "server_exec_ms": {
+        "n": 8,
+        "p50": 288.5,
+        "p95": 309.3,
+        "p99": 309.9,
+        "min": 70.0,
+        "max": 310.0,
+        "mean": 222.2
+      },
+      "boot_ms": {
+        "n": 8,
+        "p50": 30.0,
+        "p95": 30.6,
+        "p99": 30.9,
+        "min": 19.0,
+        "max": 31.0,
+        "mean": 28.5
+      },
+      "query_ms": {
+        "n": 0
+      }
+    },
+    "exp4c-db": {
+      "client_ms": {
+        "n": 9,
+        "p50": 436.0,
+        "p95": 679.6,
+        "p99": 739.0,
+        "min": 360.3,
+        "max": 753.8,
+        "mean": 484.0
+      },
+      "server_exec_ms": {
+        "n": 9,
+        "p50": 382.0,
+        "p95": 572.6,
+        "p99": 596.9,
+        "min": 299.0,
+        "max": 603.0,
+        "mean": 424.0
+      },
+      "boot_ms": {
+        "n": 9,
+        "p50": 32.0,
+        "p95": 33.0,
+        "p99": 33.0,
+        "min": 30.0,
+        "max": 33.0,
+        "mean": 31.8
+      },
+      "query_ms": {
+        "n": 9,
+        "p50": 124.7,
+        "p95": 305.8,
+        "p99": 309.7,
+        "min": 87.4,
+        "max": 310.7,
+        "mean": 188.1
+      }
+    }
+  },
+  "log_rows": {
+    "edge": 152,
+    "boot": 25
+  }
+}
