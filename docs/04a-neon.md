@@ -8,7 +8,7 @@
 
 ## TL;DR
 
-- **结论：是（Yes），在 4 种模式里有 3 种强于 Supabase。** Neon 按 04 的标准得 **24/30**，比 Supabase 高 1 分。分差集中在 C2（copy-on-write 分支 + 快照检查点）和 C3（按 CU-hour 计费、闲置归零、无单项目费用），这两项正是模式 D 和模式 A 最看重的。
+- **结论：是（Yes），在 4 种模式里有 3 种强于 Supabase。** Neon 按 04 的标准得 **主分 23/30（含预览 24/30）**，主分与 Supabase 持平。主分只算 GA 功能：Realtime 仍是 beta，所以 C8 主分从 2 降到 1（2026-12-04 重评，见第 3 节）。Neon 领先在 C2（copy-on-write 分支 + 快照检查点）和 C3（按 CU-hour 计费、闲置归零、无单项目费用），这两项正是模式 D 和模式 A 最看重的；落后在 C7（审计）和 C8（实时）。所有 Neon 分项都来自文档，本仓库没有实测 Neon。
 - **短板在审计与异步任务**：没有查到 Neon 的平台审计日志文档，扩展列表里也没有 pgaudit；没有原生队列（官方说是"即将推出"）；`pg_cron` 要求关闭 scale-to-zero。Realtime 还在 beta，只支持 Postgres 18、4 个区域，且不支持 RLS。Neon 上的计算高可用仍是"Coming soon"。
 - **安全模型比 Supabase 更"服务端强制"**：MCP 的只读模式让 SQL 跑在 `READ ONLY` 事务里，`roleName` 可以把 Agent 钉到一个受限 Postgres 角色，`secrets=none` 不让密钥进入模型上下文。但 API key 永不过期，项目级 key 仍有该项目的 Editor 权限，官方同样只建议 MCP 用于开发测试。
 - **模式 D 成本**：1,000 个短命（1 小时、实际活跃 30 分钟）会话库，Neon Launch 约 **$16–18/月**，Supabase Pro 约 **$38/月**，差距不大。如果会话库要保留 7 天，Supabase 涨到约 **$2,280/月**，Neon 按项目保留约 **$24–41/月**。真正的差距在保留期成本、开库速度和分支是否带数据（见第 7 节）。
@@ -68,19 +68,25 @@ flowchart LR
 
 ## 3. 逐项评分
 
-| # | 标准 | Neon | Supabase（04） | 一句话理由 |
-|---|---|---|---|---|
-| C1 | Agent 可操作接口 | **3** | 3 | 托管 MCP（OAuth / API key，Claude 官方连接器）+ 所有能力都有 API + CLI + Terraform；MCP 有通用 `call_api` 兜底 |
-| C2 | 快速临时供给与分支 | **3** | 2 | 秒级建项目 / 分支，copy-on-write 默认带数据；快照检查点、即时恢复、reset、TTL、仅结构分支、脱敏分支；免注册的 Claimable Neon |
-| C3 | 成本模型 | **3** | 1 | 按 CU-hour 计费，闲置归零；无单项目费用；Free 100 个项目且不因闲置暂停；Agent Plan 赞助平台的免费层 |
-| C4 | 关系 + 向量 + 全文 | **3** | 3 | pgvector 0.8.7 + Lakebase Search（存储侧向量索引、BM25、RRF 混合检索、CJK 分词器） |
-| C5 | 细粒度最小权限 | **2** | 2 | 项目级 API key、Collaborator 角色 + 单项目授权、MCP OAuth 只读作用域、`roleName` 钉角色；但 API key 永不过期，项目级 key 就是 Editor，没有只读 key |
-| C6 | 护栏 | **2** | 2 | 只读在 Postgres 层强制、项目范围、工具分类、`secrets=none`、保护分支、单项目消费上限；没有服务端的破坏性 SQL 确认，提示注入无专门缓解（未查证） |
-| C7 | 可观测与审计 | **1** | 2 | 有 Operations 记录、监控面板、`inspect_database`、Scale 计划可导出日志；未查到平台审计日志，扩展列表里没有 pgaudit |
-| C8 | 实时 / 事件 | **2** | 3 | Realtime 能把任意 SQL 变成 live query，但处于 beta（仅 PG18、4 个区域、不支持 RLS）；另有逻辑复制 |
-| C9 | 队列 / 定时 | **2** | 2 | Function Triggers 定时 + 可运行 15 分钟以上的 Functions；无原生队列（官方称即将推出）；`pg_cron` 与 scale-to-zero 冲突 |
-| C10 | LLM 友好 | **3** | 3 | 每页 `.md` + llms.txt、Agent Skills、Plugin、MCP 文档工具与 `search_api`、`auth.md` 供 Agent 自助开户、`list_incidents` |
-| | **合计** | **24 / 30** | 23 / 30 | |
+**评分规则（2026-12-04 重评）**：主分只算 GA 功能，preview / beta 功能另算"含预览"分；C2 = 3 要求快速 API 供给 + 带数据的 copy-on-write 分支；每行标注证据来源（**实测** = 本仓库实验测过，**文档** = 只看了厂商文档）。功能状态按 2026-12-04 的 Neon 文档和 [Neon Roadmap](https://neon.com/docs/introduction/roadmap.md) 查证：Realtime、仅结构分支、脱敏分支是 beta；分支、快照、Functions、Function Triggers、Lakebase Search、Claimable Neon、项目级权限、Managed Better Auth 页面上没有 beta 标记（Roadmap 写明 Managed Better Auth 已 GA、项目级权限已对所有组织开放），按 GA 计。
+
+| # | 标准 | Neon 主分 | 含预览 | Supabase（04） | 证据 | 一句话理由 |
+|---|---|---|---|---|---|---|
+| C1 | Agent 可操作接口 | **3** | 3 | 3 | 文档 | 托管 MCP（OAuth / API key，Claude 官方连接器）+ 所有能力都有 API + CLI；MCP 有通用 `call_api` 兜底。官方 Terraform provider 仍是 beta，不影响本项得分 |
+| C2 | 快速临时供给与分支 | **3** | 3 | 2 | 文档 | 秒级建项目 / 分支，copy-on-write 默认带数据；快照检查点、即时恢复、reset、TTL（均为 GA）；仅结构分支、脱敏分支是 beta，不计入主分也不影响满分；免注册的 Claimable Neon |
+| C3 | 成本模型 | **3** | 3 | 1 | 文档 | 按 CU-hour 计费，闲置归零；无单项目费用；Free 100 个项目且不因闲置暂停；Agent Plan 赞助平台的免费层 |
+| C4 | 关系 + 向量 + 全文 | **3** | 3 | 3 | 文档 | pgvector 0.8.7 + Lakebase Search（存储侧向量索引、BM25、RRF 混合检索、CJK 分词器）；中文召回率未实测 |
+| C5 | 细粒度最小权限 | **2** | 2 | 2 | 文档 | 项目级 API key、Collaborator 角色 + 单项目授权、MCP OAuth 只读作用域、`roleName` 钉角色；但 API key 永不过期，项目级 key 就是 Editor，没有只读 key |
+| C6 | 护栏 | **2** | 2 | 2 | 文档 | 只读在 Postgres 层强制、项目范围、工具分类、`secrets=none`、保护分支、单项目消费上限；没有服务端的破坏性 SQL 确认，提示注入无专门缓解（未查证） |
+| C7 | 可观测与审计 | **1** | 1 | 2 | 文档 | 有 Operations 记录、监控面板、`inspect_database`、Scale 计划可导出日志；自助审计日志在 Roadmap 上仍是"即将推出"，扩展列表里没有 pgaudit |
+| C8 | 实时 / 事件 | **1**（原 2） | 2 | 3 | 文档 | GA 部分只有逻辑复制 / CDC；Realtime（任意 SQL 的 live query）仍是 beta（仅 PG18、4 个区域、不支持 RLS），只计入含预览分 |
+| C9 | 队列 / 定时 | **2** | 2 | 2 | 文档 | Function Triggers 定时 + 可运行 15 分钟以上的 Functions；无原生队列（官方称即将推出）；`pg_cron` 与 scale-to-zero 冲突 |
+| C10 | LLM 友好 | **3** | 3 | 3 | 文档 | 每页 `.md` + llms.txt、Agent Skills、Plugin、MCP 文档工具与 `search_api`、`auth.md` 供 Agent 自助开户、`list_incidents` |
+| | **合计** | **23 / 30** | **24 / 30** | 23 / 30 | | **主分 23/30（含预览 24/30）** |
+
+实测项 0 个，文档项 10 个。
+
+**与上一版的差异**：只有 C8 变了（2 → 主分 1、含预览 2），原因是 Realtime 仍是 beta（[Neon Realtime](https://neon.com/docs/realtime/overview.md) 页首标注 Beta，[Roadmap](https://neon.com/docs/introduction/roadmap.md) 把 Realtime GA 列在"即将推出"）。C2 按新定义核对后仍是 3：copy-on-write 带数据的分支和快照都是 GA。Supabase 一列取自 04 第 2 节，未在本文重评。
 
 ### C1 Agent 可操作接口：3 分
 
@@ -134,12 +140,13 @@ flowchart LR
 ### C7 可观测与审计：1 分
 
 - **有的**：控制平面 Operations 记录每次用户或系统发起的变更（建分支、改配置、启停计算等），可在 Console / CLI / API 查看，见 [Operations](https://neon.com/docs/manage/operations.md)，但文档没写是否记录"由谁发起"（**未查证**）。监控面板保留 1 / 3 / 14 天（Free / Launch / Scale）；指标和 Postgres 日志导出到 Datadog / OTel 仅限 Scale，见 [Pricing](https://neon.com/pricing.md) 和 [Plans](https://neon.com/docs/introduction/plans.md)。MCP 有 `inspect_database`（15 项只读诊断）和 Functions / Object Storage 日志查询，见 [MCP 文档](https://neon.com/docs/ai/neon-mcp-server)。Data API 有安全 / 性能顾问接口（alpha），见 [Get advisor issues](https://neon.com/docs/reference/api/dataapi/get-project-advisor-security-issues.md)。
-- **缺的**：Neon 文档索引里没有找到"平台审计日志"页面（**未查证**，可能存在但未公开）；[扩展列表](https://neon.com/docs/extensions/pg-extensions.md) 里没有 pgaudit。Neon 博客介绍过 pgaudit 的用法，见 [Postgres logging vs PGAudit](https://neon.com/blog/postgres-logging-vs-pgaudit)，但没有说明 Neon 托管平台是否提供（**未查证**）。
+- **缺的**：Neon 文档索引里没有"平台审计日志"页面；[Neon Roadmap](https://neon.com/docs/introduction/roadmap.md) 把"自助查看全部数据库访问的审计日志"列为即将推出，目前只有 HIPAA 项目可以通过支持工单申请审计日志；Data API 顾问接口是 alpha，不计入主分；[扩展列表](https://neon.com/docs/extensions/pg-extensions.md) 里没有 pgaudit。Neon 博客介绍过 pgaudit 的用法，见 [Postgres logging vs PGAudit](https://neon.com/blog/postgres-logging-vs-pgaudit)，但没有说明 Neon 托管平台是否提供（**未查证**）。
 - 要回答"Agent 做了什么"，目前主要靠 Operations 和 MCP 客户端自己的日志。需要统一审计的企业场景，Databricks Lakebase 通过 Unity Catalog 提供，见 [Lakebase GA 博客](https://www.databricks.com/blog/databricks-lakebase-generally-available)。
 
-### C8 实时 / 事件：2 分
+### C8 实时 / 事件：主分 1 分（含预览 2 分）
 
-- **Realtime（beta）**：把任意只读、确定性的 SQL（含 join、聚合、窗口函数）变成 live query，带类型安全的订阅和乐观更新，支持分支和 scale-to-zero；它是 Electric 团队在 Neon 内部开发的后继产品。限制：只支持 Postgres 18；仅 4 个 AWS 区域；**不支持 RLS**（对开启 RLS 的表的 live query 会被拒绝）；与 IP Allow / Private Networking 不兼容；开启后整个项目永久切到 `wal_level=logical` 并重启所有计算；beta 期间免费、不做性能承诺。见 [Neon Realtime](https://neon.com/docs/realtime/overview.md)。
+- **为什么主分是 1**：GA 部分只有逻辑复制 / CDC，与 PlanetScale Postgres、TiDB Cloud 在本项的依据相同。Realtime 到 2026-12-04 仍是 beta，Neon 自己把 Realtime GA 列在 Roadmap 的"即将推出"里，见 [Neon Roadmap](https://neon.com/docs/introduction/roadmap.md)，所以只计入含预览分（2 分）。
+- **Realtime（beta，只计入含预览分）**：把任意只读、确定性的 SQL（含 join、聚合、窗口函数）变成 live query，带类型安全的订阅和乐观更新，支持分支和 scale-to-zero；它是 Electric 团队在 Neon 内部开发的后继产品。限制：只支持 Postgres 18；仅 4 个 AWS 区域；**不支持 RLS**（对开启 RLS 的表的 live query 会被拒绝）；与 IP Allow / Private Networking 不兼容；开启后整个项目永久切到 `wal_level=logical` 并重启所有计算；beta 期间免费、不做性能承诺。见 [Neon Realtime](https://neon.com/docs/realtime/overview.md)。
 - **逻辑复制**：可以做 CDC 往外推，但订阅端连着时计算不会归零，见 [Scale to Zero](https://neon.com/docs/introduction/scale-to-zero.md)。
 - 扣分点：没有查到类似 Supabase Database Webhooks 的"表变更 → HTTP"原生功能（**未查证**）；Function Triggers 只支持定时和对象上传触发，见 [Neon Functions](https://neon.com/docs/compute/functions/overview.md)。
 
@@ -333,13 +340,13 @@ Supabase 的磁盘按包含额度内估算，未单独计费；付费项目能�
 
 ## 9. 结论（按 agent 模式）
 
-**是。** 按 04 的同一套标准，Neon 得 24/30，Supabase 得 23/30。两者强弱项几乎互补：Neon 强在供给、分支和成本，Supabase 强在全栈成熟度、实时和审计。
+**是。** 按 04 的同一套标准，Neon 得主分 23/30（含预览 24/30），Supabase 得 23/30。两者强弱项几乎互补：Neon 强在供给、分支和成本，Supabase 强在全栈成熟度、实时和审计。下表提到的 beta 功能（Realtime、仅结构分支、脱敏分支）按规则不计入主分。
 
 | Agent 模式 | Neon 是否 Agent Ready | Supabase（04） | 原因 |
 |---|---|---|---|
-| A. 编码 Agent 开发应用 | **是（略强于 Supabase）** | 是 | 托管 MCP + Skills + Plugin；带数据的 CoW 分支、快照回滚、脱敏分支；MCP 的只读事务和 `roleName` 在服务端强制 |
+| A. 编码 Agent 开发应用 | **是（略强于 Supabase）** | 是 | 托管 MCP + Skills + Plugin；带数据的 CoW 分支、快照回滚（GA），脱敏分支（beta）；MCP 的只读事务和 `roleName` 在服务端强制 |
 | B. AI App Builder 替用户托管后端 | **是** | 是（事实标准） | Agent Plan、Claimable、无单项目费用；Replit、Retool、Anything 等在用。全栈原语较新（Realtime beta、Functions 只在 4 个区域），Lovable / Bolt 仍以 Supabase 为主 |
-| C. 生产 Agent 的记忆 / RAG / 工作流状态 | **大体是** | 大体是 | 向量 + BM25 + CJK 分词在一个库里；但没有原生队列、Realtime 无 RLS、审计弱、计算 HA 未上线、有冷启动 |
+| C. 生产 Agent 的记忆 / RAG / 工作流状态 | **大体是** | 大体是 | 向量 + BM25 + CJK 分词在一个库里；但没有原生队列、GA 的事件推送只有逻辑复制（Realtime 是 beta 且无 RLS）、审计弱、计算 HA 未上线、有冷启动 |
 | D. 每会话一个临时库（成百上千） | **是（目前最强之一）** | 否 / 弱 | 秒级 CoW 带数据、闲置归零、TTL、无单项目费；1,000 个短命库约 $16–18/月，保留 7 天约 $24–41/月 |
 | 自主 Agent 带写权限直连生产 | **否** | 否 | Neon 官方同样建议 MCP 只用于开发测试，不接触生产和 PII |
 

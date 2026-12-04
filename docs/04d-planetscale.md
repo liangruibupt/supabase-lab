@@ -2,13 +2,13 @@
 
 > 最后查证日期: 2026-12-04
 >
-> 本文是 [04 Supabase 是不是 Agent Ready Database？](04-agent-ready.md) 的子文档。沿用 04 第 1 节的 10 项标准（C1–C10，每项 0–3 分）和 4 种 agent 模式（A 编码 Agent、B AI App Builder、C 记忆 / RAG、D 每会话一个临时库），分数可以和 Supabase 23/30、Neon 24/30（[04a](04a-neon.md)）、TiDB Cloud 16/30（[04b](04b-tidb-cloud.md)）直接比较。
+> 本文是 [04 Supabase 是不是 Agent Ready Database？](04-agent-ready.md) 的子文档。沿用 04 第 1 节的 10 项标准（C1–C10，每项 0–3 分）和 4 种 agent 模式（A 编码 Agent、B AI App Builder、C 记忆 / RAG、D 每会话一个临时库），分数可以和 Supabase 23/30、Neon 主分 23/30（含预览 24/30，[04a](04a-neon.md)）、TiDB Cloud（重评前 16/30，以 [04b](04b-tidb-cloud.md) 为准）直接比较。2026-12-04 按统一规则重评：主分只算 GA 功能、C2 按新定义核对、每项标注证据来源（见第 3 节）。
 >
 > 范围：PlanetScale 托管平台（planetscale.com）的 **Postgres** 和 **Vitess（MySQL 兼容）** 两条产品线，按两套分数分别打分（理由见第 3 节开头）。分片 Postgres 产品 Neki 仍处于 Platform Preview，只在第 1 节简单介绍，不打分。本文所有 PlanetScale 数据来自官方文档、博客、changelog 和 GitHub 上的公开源码，**没有做实测**；需要实测才能确认的地方标"未实测"，查不到官方说法的标"未查证"。
 
 ## TL;DR
 
-- **结论：部分是，偏"生产库 + Agent 运维"，不偏"Agent 随手开库"。** 按 04 的标准，PlanetScale Postgres 得 **19/30**，PlanetScale Vitess 得 **17/30**，都低于 Supabase（23）和 Neon（24），高于 TiDB Cloud（16）。
+- **结论：部分是，偏"生产库 + Agent 运维"，不偏"Agent 随手开库"。** 按 04 的标准，PlanetScale Postgres 得 **主分 19/30**，PlanetScale Vitess 得 **主分 16/30**（重评前 17，C2 从 2 降到 1，见第 3 节），都低于 Supabase（23）和 Neon（主分 23）；TiDB Cloud 的分数以 [04b](04b-tidb-cloud.md) 为准（重评前为 16）。计分用到的功能都已 GA，所以没有单独的"含预览"分；全部分项来自文档，本仓库没有实测 PlanetScale。
 - **强项是 MCP 的权限模型**：OAuth 授权时可以按组织或按库选"无 / 只读 / 全部"；组织管理员可以全局把 MCP 查询权限压到"只读"或"不能查询"；每次查询现建现删一个临时凭证；Postgres 上读查询用的临时角色**不绕过 RLS**；另有一个不含查询工具的 insights-only 端点。Service token 有过期时间、可限 IP、可按库授予细粒度权限。见 [PlanetScale MCP](https://planetscale.com/docs/mcp-server) 和 [MCP service token](https://planetscale.com/docs/mcp/service-token.md)。
 - **短板在分支和成本**：Postgres 分支要么是空库，要么从备份恢复成一个独立集群，**不是 copy-on-write**；也没有 deploy request。Vitess 分支只复制 schema，带数据要开 Data Branching（从最新备份整份恢复），但有 deploy request、gated deploy 和 30 分钟内的 schema revert。两条线都**没有 scale-to-zero、没有免费层**（Hobby 计划 2024-04-08 停止）。托管 MCP 只能查询和看指标，**不能建库或建分支**，这类操作要走 API / CLI。
 - **模式 D 成本**（1,000 个会话库 / 月）：只存在 1 小时时，Postgres 约 **$12/月**、Vitess 约 **$39/月**，和 Supabase（约 $38）、Neon（约 $16–18）同一量级；保留 7 天时，Postgres 约 **$1,156/月**、Vitess 约 **$2,321/月**，和 Supabase（约 $2,283）接近，比 Neon（约 $24–41）高两个数量级。原因是 PlanetScale 按"分支存在的时间"计费，闲置不归零（第 7 节）。
@@ -76,21 +76,27 @@ flowchart LR
 
 来源：[Postgres branching](https://planetscale.com/docs/postgres/branching.md)、[Vitess branching](https://planetscale.com/docs/vitess/schema-changes/branching.md)、[Postgres extensions](https://planetscale.com/docs/postgres/extensions.md)、[Vitess vectors](https://planetscale.com/docs/vitess/vectors.md)、[Password roles](https://planetscale.com/docs/vitess/security/password-roles.md)、[PlanetScale plans](https://planetscale.com/docs/planetscale-plans.md)、[pricing.md](https://planetscale.com/pricing.md)。MCP 两边相同（两边都标注 "Available for Vitess and Postgres"）。
 
-| # | 标准 | PS Postgres | PS Vitess | Supabase | Neon | TiDB Cloud | 一句话理由 |
-|---|---|---|---|---|---|---|---|
-| C1 | Agent 可操作接口 | **2** | **2** | 3 | 3 | 2 | 托管 MCP（OAuth / service token）+ 完整 API + CLI + Terraform；但 MCP 只有查询、Insights、指标、账单类工具，不能建库、建分支、开 deploy request |
-| C2 | 快速临时供给与分支 | **1** | **2** | 2 | 3 | 3 | Postgres 分支是空库或从备份整份恢复的独立集群，无 CoW、无 deploy request、无检查点；Vitess 自动复制 schema，有 Data Branching、deploy request、30 分钟 schema revert |
-| C3 | 成本模型 | **1** | **1** | 1 | 3 | 3 | 无 scale-to-zero、无免费层；Postgres 开发分支 $5/月按毫秒计，Vitess 开发分支每库含约 1,440 小时 / 月，但生产分支最低 $39 |
-| C4 | 关系 + 向量 + 全文 | **3** | **2** | 3 | 3 | 2 | Postgres：pgvector + pgvectorscale + TIN（BM25、短语、邻近）+ pg_trgm；Vitess：自研向量索引，全文检索文档未写（未查证） |
-| C5 | 细粒度最小权限 | **3** | **2** | 2 | 2 | 1 | OAuth 按库选无 / 只读 / 全部；组织级 MCP 查询开关；每次查询临时凭证；service token 有 TTL、IP 限制、按库授权；Postgres 角色可设 TTL，MCP 读角色不绕过 RLS。Vitess 没有行级权限 |
-| C6 | 护栏 | **2** | **2** | 2 | 2 | 1 | 读查询由数据库角色强制只读；写工具在服务端拦截 TRUNCATE 和无 WHERE 的 UPDATE / DELETE；DDL 确认只是让模型自己设一个参数；删除保护、双管理员删除；Vitess 有 safe migrations + 部署审批，Postgres 有 Traffic Control 和 pg_strict；未见针对提示注入的结果包装 |
-| C7 | 可观测与审计 | **2** | **2** | 2 | 1 | 1 | 组织审计日志（含 service token、密码、分支、角色事件）+ Insights 记录全部查询并标出 MCP 来源 + 7 天日志 + 认证尝试导出；没有 pgaudit / SQL 级审计 |
-| C8 | 实时 / 事件 | **1** | **1** | 3 | 2 | 1 | Postgres 支持逻辑复制 / CDC（wal2json）；Vitess 有 Debezium / Airbyte 连接器；平台 webhook 只覆盖运维事件，没有表变更推送 |
-| C9 | 队列 / 定时 | **1** | **0** | 2 | 2 | 0 | Postgres 有 pg_cron，无队列、无函数；Vitess 不支持存储过程、触发器和 EVENT |
-| C10 | LLM 友好 | **3** | **3** | 3 | 3 | 2 | 每页 `.md` + llms.txt、`pscale agent-guide --format json`、Skills、Claude / Codex / VS Code 插件、MCP 文档搜索与 schema 工具、可用 SQL 查询的公开价格表 |
-| | **合计** | **19 / 30** | **17 / 30** | 23 / 30 | 24 / 30 | 16 / 30 | |
+**评分规则（2026-12-04 重评）**：主分只算 GA 功能，preview / beta 功能另算"含预览"分；C2 = 2 要求"快速 API 供给 + 某种分支（仅结构 / 空库 / 完整副本）"，没有 copy-on-write 也没有已证实的快速供给时 C2 ≤ 1；每行标注证据来源（**实测** = 本仓库实验测过，**文档** = 只看了厂商文档）。
 
-Supabase、Neon、TiDB Cloud 的分项分数取自 [04 第 2 节](04-agent-ready.md#2-supabase-逐项评分)、[04a 第 3 节](04a-neon.md#3-逐项评分)和 [04b 第 2 节](04b-tidb-cloud.md#2-逐项评分)。
+**功能状态查证（2026-12-04）**：计分用到的功能都是 GA。Postgres 本身 2025-09-22 GA（[Postgres GA](https://planetscale.com/changelog/postgres-ga)）；TIN 发布时即为 GA（[Introducing TIN](https://planetscale.com/blog/introducing-tin)）；Vitess 向量 2025-03-25 GA（[Vectors GA](https://planetscale.com/blog/announcing-planetscale-vectors-ga)）；托管 MCP、service token、Data Branching、deploy request、safe migrations、Traffic Control（Postgres 计划内含，见 [plans](https://planetscale.com/docs/planetscale-plans.md)）、审计日志、认证尝试导出、pg_cron 的文档页都没有 beta / preview 标记。处于预览的只有不计分的功能：库级休眠（beta，见 [Database sleeping](https://planetscale.com/docs/plans/database-sleeping.md)）、Stripe Projects（developer preview，见 [Stripe Projects](https://planetscale.com/docs/connect/stripe-projects.md)）、create_branch API 里的多区域 ARN 参数（Beta），以及 Neki（Platform Preview）。所以两条产品线的"含预览"分与主分相同。
+
+| # | 标准 | PS Postgres | PS Vitess | Supabase（04） | Neon 主分（04a） | TiDB Cloud（04b，重评前） | 证据 | 一句话理由 |
+|---|---|---|---|---|---|---|---|---|
+| C1 | Agent 可操作接口 | **2** | **2** | 3 | 3 | 2 | 文档 | 托管 MCP（OAuth / service token）+ 完整 API + CLI + Terraform；但 MCP 只有查询、Insights、指标、账单类工具，不能建库、建分支、开 deploy request |
+| C2 | 快速临时供给与分支 | **1** | **1**（原 2） | 2 | 3 | 3 | 文档 | 两边的分支都不是 CoW：Postgres 分支是空库或从备份整份恢复的独立集群；Vitess 分支复制 schema，带数据要走 Data Branching（从最新备份整份恢复）。官方没有给出建库 / 建分支耗时（未查证），API 要轮询到 `ready`，所以"快速供给"不能计入，按新定义两边都是 1。Vitess 的 deploy request 和 30 分钟 revert 是 schema 变更护栏，算在 C6 |
+| C3 | 成本模型 | **1** | **1** | 1 | 3 | 3 | 文档 | 无 scale-to-zero（库级手动休眠是 beta，不计分）、无免费层；Postgres 开发分支 $5/月按毫秒计，Vitess 开发分支每库含约 1,440 小时 / 月，但生产分支最低 $39 |
+| C4 | 关系 + 向量 + 全文 | **3** | **2** | 3 | 3 | 2 | 文档 | Postgres：pgvector + pgvectorscale + TIN（BM25、短语、邻近）+ pg_trgm；Vitess：自研向量索引，全文检索文档未写（未查证） |
+| C5 | 细粒度最小权限 | **3** | **2** | 2 | 2 | 1 | 文档 | OAuth 按库选无 / 只读 / 全部；组织级 MCP 查询开关；每次查询临时凭证；service token 有 TTL、IP 限制、按库授权；Postgres 角色可设 TTL，MCP 读角色不绕过 RLS。Vitess 没有行级权限 |
+| C6 | 护栏 | **2** | **2** | 2 | 2 | 1 | 文档 | 读查询由数据库角色强制只读；写工具在服务端拦截 TRUNCATE 和无 WHERE 的 UPDATE / DELETE；DDL 确认只是让模型自己设一个参数；删除保护、双管理员删除；Vitess 有 safe migrations + 部署审批，Postgres 有 Traffic Control 和 pg_strict；未见针对提示注入的结果包装 |
+| C7 | 可观测与审计 | **2** | **2** | 2 | 1 | 1 | 文档 | 组织审计日志（含 service token、密码、分支、角色事件）+ Insights 记录全部查询并标出 MCP 来源 + 7 天日志 + 认证尝试导出；没有 pgaudit / SQL 级审计 |
+| C8 | 实时 / 事件 | **1** | **1** | 3 | 1 | 1 | 文档 | Postgres 支持逻辑复制 / CDC（wal2json）；Vitess 有 Debezium / Airbyte 连接器；平台 webhook 只覆盖运维事件，没有表变更推送 |
+| C9 | 队列 / 定时 | **1** | **0** | 2 | 2 | 0 | 文档 | Postgres 有 pg_cron，无队列、无函数；Vitess 不支持存储过程、触发器和 EVENT |
+| C10 | LLM 友好 | **3** | **3** | 3 | 3 | 2 | 文档 | 每页 `.md` + llms.txt、`pscale agent-guide --format json`、Skills、Claude / Codex / VS Code 插件、MCP 文档搜索与 schema 工具、可用 SQL 查询的公开价格表 |
+| | **合计（主分）** | **19 / 30** | **16 / 30** | 23 / 30 | 23 / 30（含预览 24） | 16 / 30 | | 含预览分与主分相同 |
+
+实测项 0 个，文档项 10 个（Postgres、Vitess 各 10 项，全部为文档）。
+
+**与上一版的差异**：只有 Vitess 的 C2 变了（2 → 1）。旧版给 2 分的依据是"自动复制 schema + Data Branching + deploy request"，但新定义要求 2 分必须有快速 API 供给，而 PlanetScale 官方没有给出建分支或备份恢复的耗时（未查证），带数据的分支又是从备份整份恢复；deploy request 和 revert 属于 C6 护栏，已在 C6 计分。Postgres 的 C2 按新定义核对后仍是 1。如果以后实测证明建分支是秒级，两条产品线的 C2 都应回到 2（Postgres 有空库分支，Vitess 有仅结构分支）。Neon 一列按 [04a](04a-neon.md#3-逐项评分) 重评后的主分更新（C8 2 → 1）。Supabase 和 TiDB Cloud 两列取自 [04 第 2 节](04-agent-ready.md#2-supabase-逐项评分)和 [04b 第 2 节](04b-tidb-cloud.md#2-逐项评分)的重评前数值，以各自文档为准。
 
 ### C1 Agent 可操作接口：Postgres 2 分，Vitess 2 分
 
@@ -100,9 +106,9 @@ Supabase、Neon、TiDB Cloud 的分项分数取自 [04 第 2 节](04-agent-ready
 - **开源情况**：[planetscale/mcp-server](https://github.com/planetscale/mcp-server)（Apache-2.0）只包含部分手写工具，README 说其余工具由 OpenAPI 生成、不在仓库里。
 - **扣分点**：04 的 3 分要求"MCP、API、CLI 三者能力对齐"。PlanetScale 的 MCP 定位是"看懂和查询已有库"，供给类操作必须由 Agent 另外调 API / CLI，所以给 2 分。
 
-### C2 快速临时供给与分支：Postgres 1 分，Vitess 2 分
+### C2 快速临时供给与分支：Postgres 1 分，Vitess 1 分（重评前 2 分）
 
-细节见第 4 节。要点：
+细节见第 4 节。按新定义的核对：没有 copy-on-write，所以最高 2 分；2 分还要求快速 API 供给，而 PlanetScale 文档没有给出建库、建分支或备份恢复的耗时，只要求建完后轮询到 `ready`（**未查证**，**未实测**），按规则不能计入。剩下的情况是"只有整份复制 / 恢复的带数据分支、没有已证实的快速供给"，两边都是 1 分。Vitess 的 deploy request、审批和 30 分钟 revert 是 schema 变更护栏，在 C6 计分，不再重复算在 C2。要点：
 
 - **Postgres**：从 Branches 页或 API 建的分支是**完全空的库**，不复制 schema 也不复制数据；要带数据只能从备份恢复，恢复出来的是一个独立集群，规格默认继承父分支。没有 deploy request，开发分支上验证过的 DDL 要手工在生产上再执行一次。见 [Postgres branching](https://planetscale.com/docs/postgres/branching.md) 和 [create_branch API](https://planetscale.com/docs/api/reference/create_branch.md)。
 - **Vitess**：新开发分支自动复制父分支 schema；开启 Data Branching 后可以选"从最新备份"带上数据；schema 变更走 deploy request，可要求管理员审批、可 gated（手动切换），部署后 30 分钟内可 revert 且保留期间写入的数据。见 [Vitess branching](https://planetscale.com/docs/vitess/schema-changes/branching.md)、[Data Branching](https://planetscale.com/docs/vitess/schema-changes/data-branching.md) 和 [Deploy requests](https://planetscale.com/docs/vitess/schema-changes/deploy-requests.md)。
@@ -354,7 +360,7 @@ PlanetScale 没有闲置归零，所以计费时长 = 分支存在的时长，"�
 
 ## 9. 结论（按 agent 模式）
 
-**部分是。** 按 04 的同一套标准，PlanetScale Postgres 得 19/30，Vitess 得 17/30。它在权限和 schema 变更流程上是这几家里最严的之一，但分支是复制而不是 CoW、没有 scale-to-zero、MCP 不能开库，这三点让它不适合"Agent 批量开库"。
+**部分是。** 按 04 的同一套标准，PlanetScale Postgres 得主分 19/30，Vitess 得主分 16/30（计分功能都已 GA，含预览分相同；全部为文档证据）。它在权限和 schema 变更流程上是这几家里最严的之一，但分支是复制而不是 CoW、没有 scale-to-zero、MCP 不能开库，这三点让它不适合"Agent 批量开库"。
 
 | Agent 模式 | PS Postgres | PS Vitess | Supabase（04） | Neon（04a） | 原因 |
 |---|---|---|---|---|---|
