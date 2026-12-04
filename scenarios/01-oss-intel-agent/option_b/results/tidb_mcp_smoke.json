@@ -1,0 +1,46 @@
+{
+  "url": "http://127.0.0.1:8765/mcp",
+  "tools": [
+    "db_query",
+    "show_databases",
+    "show_tables"
+  ],
+  "calls": [
+    {
+      "label": "select_1",
+      "tool": "db_query",
+      "is_error": false,
+      "text": "{\n  \"rows\": [\n    {\n      \"one\": 1\n    }\n  ],\n  \"truncated\": false\n}"
+    },
+    {
+      "label": "whoami",
+      "tool": "db_query",
+      "is_error": false,
+      "text": "{\n  \"rows\": [\n    {\n      \"u\": \"<REDACTED>@%\",\n      \"db\": \"intel\"\n    }\n  ],\n  \"truncated\": false\n}"
+    },
+    {
+      "label": "grants",
+      "tool": "db_query",
+      "is_error": false,
+      "text": "{\n  \"rows\": [\n    {\n      \"Grants for User\": \"GRANT USAGE ON *.* TO '<REDACTED>'@'%'\"\n    },\n    {\n      \"Grants for User\": \"GRANT SELECT ON `intel`.* TO '<REDACTED>'@'%'\"\n    }\n  ],\n  \"truncated\": false\n}"
+    },
+    {
+      "label": "intel_tables",
+      "tool": "db_query",
+      "is_error": false,
+      "text": "{\n  \"rows\": [\n    {\n      \"table_name\": \"gh_events\",\n      \"table_rows\": 13631\n    },\n    {\n      \"table_name\": \"repo_catalog\",\n      \"table_rows\": 236\n    }\n  ],\n  \"truncated\": false\n}"
+    },
+    {
+      "label": "mysql_user_probe",
+      "tool": "db_query",
+      "is_error": true,
+      "text": "Error executing tool db_query: (pymysql.err.OperationalError) (1142, \"SELECT command denied to user '<REDACTED>'@'%' for table 'user'\")\n[SQL: SELECT COUNT(*) AS n FROM mysql.user]\n(Background on this error at: https://sqlalche.me/e/21/e3q8)"
+    },
+    {
+      "label": "write_probe_via_db_query",
+      "tool": "db_query",
+      "is_error": true,
+      "text": "Error executing tool db_query: read-only server: statements must start with one of ('select', 'with', 'show', 'describe', 'desc', 'explain')"
+    }
+  ]
+}

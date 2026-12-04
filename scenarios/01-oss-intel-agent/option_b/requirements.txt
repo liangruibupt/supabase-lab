@@ -1,0 +1,4 @@
+# Local MCP smoke-test client (smoke_mcp.py). The TiDB MCP server has its own
+# pins in tidb_mcp/requirements.txt (it needs mcp<2).
+mcp==2.3.0
+httpx2==2.17.1

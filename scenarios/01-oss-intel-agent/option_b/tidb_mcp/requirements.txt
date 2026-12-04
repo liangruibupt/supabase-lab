@@ -1,0 +1,8 @@
+# Read-only TiDB MCP server (server.py). pytidb 0.0.14 imports
+# mcp.server.fastmcp, which MCP Python SDK 2.x removed, so mcp stays on 1.x.
+pytidb[mcp]==0.0.14
+mcp==1.30.0
+sqlalchemy==2.1.9
+pymysql==1.2.4
+starlette==1.10.0
+boto3==1.44.18
