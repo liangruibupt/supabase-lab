@@ -59,7 +59,21 @@ def mcp_post(url, payload, creds, region, headers=None, session_id=None):
         return status, sid, text[:500]
 
 
-SUPABASE_MCP_URL = ("https://mcp.supabase.com/mcp?project_ref=olwygcmeondftyadcqzl"
+
+def _project_ref_from_creds(url_key: str) -> str:
+    """Read the Supabase project ref from the local credential file (not hard-coded in the repo)."""
+    path = Path.home() / ".config/supabase-lab/supabase_pat"
+    if not path.exists():
+        return "<project-ref>"
+    for line in path.read_text(encoding="utf-8").splitlines():
+        key, _, value = line.partition("=")
+        if key.strip() == url_key:
+            return value.strip().split("//", 1)[1].split(".", 1)[0]
+    return "<project-ref>"
+
+
+SUPABASE_PROJECT_REF = _project_ref_from_creds("USEAST1ProjectURL")
+SUPABASE_MCP_URL = ("https://mcp.supabase.com/mcp?project_ref=" + SUPABASE_PROJECT_REF +
                     "&read_only=true&features=database")   # SPEC §5, same URL as harness B
 RO_PAT_FILE = Path("/home/ubuntu/.config/supabase-lab/supabase_pat_mcp_readonly")
 RO_PAT_KEY = "kirocrew-test-useast1-readonly-token"        # us-east-1 read-only token (SPEC §8)

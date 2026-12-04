@@ -1,5 +1,5 @@
 -- Scenario 01 Supabase teardown. Run manually in the SQL editor of project
--- olwygcmeondftyadcqzl (a Kiro Crew safety rule blocks the agent from running DROP).
+-- <useast1-project-ref> (a Kiro Crew safety rule blocks the agent from running DROP).
 -- Leaves the vector extension in place (other experiments use it).
 drop schema if exists intel cascade;
 revoke authenticated from intel_memory;

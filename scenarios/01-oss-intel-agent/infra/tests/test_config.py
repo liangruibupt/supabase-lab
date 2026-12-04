@@ -50,8 +50,8 @@ def test_supabase_secret_uses_session_mode_and_pooler_users():
                "db_port": 6543, "db_name": "postgres"}]
     s = C.supabase_secret({"INTEL_READER_PASSWORD": "r", "INTEL_MEMORY_PASSWORD": "m"}, C.pick_pooler(pooler))
     assert s["port"] == 5432 and s["host"].endswith("pooler.supabase.com")
-    assert s["reader_user"] == "intel_reader.olwygcmeondftyadcqzl"
-    assert s["memory_user"] == "intel_memory.olwygcmeondftyadcqzl"
+    assert s["reader_user"] == f"intel_reader.{C.SUPABASE_PROJECT_REF}"
+    assert s["memory_user"] == f"intel_memory.{C.SUPABASE_PROJECT_REF}"
     assert set(s) == {"host", "port", "dbname", "reader_user", "reader_password", "memory_user", "memory_password"}
 
 
@@ -140,7 +140,7 @@ B_TEMPLATE = {
     "systemPrompt": [{"text": "${SYSTEM_PROMPT_B}"}],
     "tools": [
         {"type": "remote_mcp", "name": "supabase", "config": {"remoteMcp": {
-            "url": "https://mcp.supabase.com/mcp?project_ref=olwygcmeondftyadcqzl&read_only=true&features=database",
+            "url": "https://mcp.supabase.com/mcp?project_ref=${SUPABASE_PROJECT_REF}&read_only=true&features=database",
             "headers": {"Authorization": KEY_REF}}}},
         {"type": "remote_mcp", "name": "tidb", "config": {"remoteMcp": {
             "url": "${TIDB_MCP_RUNTIME_URL}",
@@ -155,7 +155,7 @@ B_TEMPLATE = {
 RT_ARN = f"arn:aws:bedrock-agentcore:us-east-1:{ACCT}:runtime/oss_intel_tidb_mcp-abcdefghij"
 B_VALUES = {"HARNESS_ROLE_ARN": "r", "MODEL_ID": "m", "SYSTEM_PROMPT_B": "prompt b", "ACCOUNT_ID": ACCT,
             "TIDB_MCP_RUNTIME_URL": C.runtime_mcp_url(RT_ARN), "GATEWAY_ARN": GW_ARN,
-            "MEMORY_TARGET_NAME": C.TARGET_NAME}
+            "MEMORY_TARGET_NAME": C.TARGET_NAME, "SUPABASE_PROJECT_REF": "testref"}
 
 
 def test_harness_b_fills_and_enforces():

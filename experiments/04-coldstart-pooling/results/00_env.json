@@ -5,13 +5,13 @@
     "CLIENT_INSTANCE": "r8g.xlarge"
   },
   "project": {
-    "id": "mkvuhqawewixobfwbapo",
+    "id": "<seoul-project-ref>",
     "name": "liangruibupt's Project",
     "region": "ap-northeast-2",
     "status": "ACTIVE_HEALTHY",
     "created_at": "2026-12-03T09:58:50.18306Z",
     "database": {
-      "host": "db.mkvuhqawewixobfwbapo.supabase.co",
+      "host": "db.<seoul-project-ref>.supabase.co",
       "version": "17.12.0.002",
       "postgres_engine": "17",
       "release_channel": "ga"
@@ -32,15 +32,15 @@
     "status": 200,
     "body": [
       {
-        "identifier": "mkvuhqawewixobfwbapo",
+        "identifier": "<seoul-project-ref>",
         "database_type": "PRIMARY",
         "is_using_scram_auth": true,
-        "db_user": "postgres.mkvuhqawewixobfwbapo",
+        "db_user": "postgres.<seoul-project-ref>",
         "db_host": "aws-1-ap-northeast-2.pooler.supabase.com",
         "db_port": 6543,
         "db_name": "postgres",
-        "connection_string": "postgresql://postgres.mkvuhqawewixobfwbapo:<redacted>@aws-1-ap-northeast-2.pooler.supabase.com:6543/postgres",
-        "connectionString": "postgresql://postgres.mkvuhqawewixobfwbapo:<redacted>@aws-1-ap-northeast-2.pooler.supabase.com:6543/postgres",
+        "connection_string": "postgresql://postgres.<seoul-project-ref>:<redacted>@aws-1-ap-northeast-2.pooler.supabase.com:6543/postgres",
+        "connectionString": "postgresql://postgres.<seoul-project-ref>:<redacted>@aws-1-ap-northeast-2.pooler.supabase.com:6543/postgres",
         "default_pool_size": null,
         "max_client_conn": null,
         "pool_mode": "transaction"
@@ -157,8 +157,8 @@
     }
   ],
   "hosts": {
-    "api": "mkvuhqawewixobfwbapo.supabase.co",
-    "direct": "db.mkvuhqawewixobfwbapo.supabase.co",
+    "api": "<seoul-project-ref>.supabase.co",
+    "direct": "db.<seoul-project-ref>.supabase.co",
     "pooler": "aws-1-ap-northeast-2.pooler.supabase.com"
   },
   "resolve": {

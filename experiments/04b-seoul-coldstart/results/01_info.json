@@ -23,7 +23,7 @@
         "server": "cloudflare"
       }
     },
-    "host": "mkvuhqawewixobfwbapo.supabase.co",
+    "host": "<seoul-project-ref>.supabase.co",
     "_outer": {
       "http": 200,
       "ms": 1951.1,
@@ -55,7 +55,7 @@
         "server": "cloudflare"
       }
     },
-    "host": "mkvuhqawewixobfwbapo.supabase.co",
+    "host": "<seoul-project-ref>.supabase.co",
     "_outer": {
       "http": 200,
       "ms": 777.1,

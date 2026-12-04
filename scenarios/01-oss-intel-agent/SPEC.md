@@ -10,7 +10,7 @@
 
 后端：
 - **TiDB Cloud Starter**（MySQL 兼容，us-east-1）：GitHub 事件分析（大表聚合）。
-- **Supabase**（us-east-1 项目 `olwygcmeondftyadcqzl`）：README 语义检索（pgvector）+ 用户长期记忆（RLS 隔离）。
+- **Supabase**（us-east-1 项目 `<useast1-project-ref>`）：README 语义检索（pgvector）+ 用户长期记忆（RLS 隔离）。
 
 对比两种工具接入方式：
 - **方案 A**：AgentCore Gateway + 一个 Lambda，暴露 6 个窄工具，参数化查询。
@@ -122,7 +122,7 @@ grant select, insert, delete on intel.memories to authenticated;
 
 ## 5. 方案 B 接口
 
-- Supabase 托管 MCP：`https://mcp.supabase.com/mcp?project_ref=olwygcmeondftyadcqzl&read_only=true&features=database`，Bearer 一个只读的 us-east-1 项目令牌（用户提供，见 §8）。
+- Supabase 托管 MCP：`https://mcp.supabase.com/mcp?project_ref=<useast1-project-ref>&read_only=true&features=database`，Bearer 一个只读的 us-east-1 项目令牌（用户提供，见 §8）。
 - TiDB MCP：优先官方托管的远程 MCP（若 TiDB Cloud 提供）；否则用 PingCAP 开源 TiDB MCP server 以 `intel_ro` 账号连接，托管方式由方案 B 子任务调研（AgentCore Gateway 的 MCP target 或 AgentCore Runtime），写清楚选择理由。
 - 记忆：同方案 A 的 `save_memory`、`recall_memories`（同一 Gateway，`allowedTools` 只放这两个）。
 - 系统提示词：与 A 共用一份基础提示，B 额外附 `intel` 两边的表结构说明。

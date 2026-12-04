@@ -1,5 +1,5 @@
 {
-  "url": "https://mcp.supabase.com/mcp?project_ref=olwygcmeondftyadcqzl&read_only=true&features=database",
+  "url": "https://mcp.supabase.com/mcp?project_ref=<useast1-project-ref>&read_only=true&features=database",
   "tools": [
     "execute_sql",
     "list_extensions",

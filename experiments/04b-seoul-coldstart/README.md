@@ -25,7 +25,7 @@
 | 测量客户端 | Edge Function `exp4b-probe`，带 `x-region: ap-northeast-2` 调用 | 本实验 |
 | probe 实际执行位置 | `SB_REGION=ap-northeast-2`；出站经过 Cloudflare `colo=ICN`（`loc=KR`） | 函数环境变量；`https://www.cloudflare.com/cdn-cgi/trace`（[`results/01_info.json`](results/01_info.json)） |
 | probe → 目标函数是否留在首尔 | 是。不带 `x-region` 和带 `x-region` 两种调用，响应头 `x-sb-edge-region` 全部是 `ap-northeast-2`，`cf-ray` 后缀全是 `ICN`；目标函数里的 `SB_REGION`、日志 Boot 事件的 `region` 也都是 `ap-northeast-2`（187 次成功调用、28 个 Boot 事件，没有例外） | 响应头、函数返回体、`function_logs` |
-| Supabase 项目 | ref `mkvuhqawewixobfwbapo`，ap-northeast-2，Free plan | Management API |
+| Supabase 项目 | ref `<seoul-project-ref>`，ap-northeast-2，Free plan | Management API |
 | Edge Runtime | `supabase-edge-runtime-1.79.1 (compatible with Deno v2.1.4)` | probe 里的 `Deno.version` |
 | 运行时间 | 2026-12-04 00:45:32 – 01:55:13 UTC（约 70 分钟） | [`results/02_cold.json`](results/02_cold.json) |
 | 并行负载 | 实验 2 在同一项目上跑（`exp2_*` 表、MCP 查询）。按其工作目录的文件时间，活动窗口约 **00:39–00:58 UTC**，和第 1 轮（00:45–01:09）重叠，第 2、3 轮没有重叠。每轮之间抽样 `pg_stat_activity`：客户端连接始终只有 5–6 个（PostgREST、Storage、postgres_exporter、Management API），`exp2_*` 表在 00:45 有 2 张、01:09 起为 0。第 1 轮和后两轮的冷样本没有看出系统差异（见下文） | `results/02_cold.json` 的 `activity` |

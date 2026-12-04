@@ -19,7 +19,7 @@
       "name": "supabase",
       "config": {
         "remoteMcp": {
-          "url": "https://mcp.supabase.com/mcp?project_ref=olwygcmeondftyadcqzl&read_only=true&features=database",
+          "url": "https://mcp.supabase.com/mcp?project_ref=${SUPABASE_PROJECT_REF}&read_only=true&features=database",
           "headers": {
             "Authorization": "${arn:aws:bedrock-agentcore:us-east-1:${ACCOUNT_ID}:token-vault/default/apikeycredentialprovider/oss-intel-supabase-mcp-ro}"
           }

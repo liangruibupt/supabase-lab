@@ -8,7 +8,7 @@
 
 | 问题 | 结论 | 依据 |
 |---|---|---|
-| Supabase 托管 MCP 在 harness 里怎么接 | `remote_mcp`，URL `https://mcp.supabase.com/mcp?project_ref=olwygcmeondftyadcqzl&read_only=true&features=database`，请求头 `Authorization: Bearer <PAT>` | 官方 CI 鉴权写法；本地实测通过 |
+| Supabase 托管 MCP 在 harness 里怎么接 | `remote_mcp`，URL `https://mcp.supabase.com/mcp?project_ref=<useast1-project-ref>&read_only=true&features=database`，请求头 `Authorization: Bearer <PAT>` | 官方 CI 鉴权写法；本地实测通过 |
 | 这个 URL 暴露哪些工具 | 4 个：`execute_sql`、`list_tables`、`list_extensions`、`list_migrations`（`read_only` 去掉了 `apply_migration`） | [results/supabase_mcp_smoke.json](results/supabase_mcp_smoke.json) |
 | 只读是否生效 | 生效：SQL 以 `supabase_read_only_user` 执行，`transaction_read_only=on`，`CREATE TEMP TABLE` 报 `25006` | 同上 |
 | **只读用户能否读到所有人的记忆** | **能**。该角色 `rolbypassrls=true`，且是 `pg_read_all_data` 成员，`intel.memories` 有 SELECT 权限。RLS 和按表 REVOKE 都挡不住它 | 同上，见"风险 1" |

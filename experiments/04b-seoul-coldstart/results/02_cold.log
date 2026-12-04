@@ -1,5 +1,5 @@
-deploy exp4b-hello: HTTP 201 in 0.5s {"id":"07a6d12a-8db9-49f4-9621-1c03e12c749d","slug":"exp4b-hello","name":"exp4b-hello","status":"ACTIVE","version":4,"created_at":1796344857839,"updated_at":1796345136057,"verify_jwt":false,"import_map":false,"entrypoint_path":"file:///tmp/user_fn_mkvuhqawewixobfwbapo_07a6d12a-8db9-49f4-9621-1c03e12
-deploy exp4b-db: HTTP 201 in 1.3s {"id":"492ebc86-a7a8-42a1-b46f-2656fb07cd9a","slug":"exp4b-db","name":"exp4b-db","status":"ACTIVE","version":4,"created_at":1796344859131,"updated_at":1796345137404,"verify_jwt":false,"import_map":false,"entrypoint_path":"file:///tmp/user_fn_mkvuhqawewixobfwbapo_492ebc86-a7a8-42a1-b46f-2656fb07cd9a_
+deploy exp4b-hello: HTTP 201 in 0.5s {"id":"07a6d12a-8db9-49f4-9621-1c03e12c749d","slug":"exp4b-hello","name":"exp4b-hello","status":"ACTIVE","version":4,"created_at":1796344857839,"updated_at":1796345136057,"verify_jwt":false,"import_map":false,"entrypoint_path":"file:///tmp/user_fn_<seoul-project-ref>_07a6d12a-8db9-49f4-9621-1c03e12
+deploy exp4b-db: HTTP 201 in 1.3s {"id":"492ebc86-a7a8-42a1-b46f-2656fb07cd9a","slug":"exp4b-db","name":"exp4b-db","status":"ACTIVE","version":4,"created_at":1796344859131,"updated_at":1796345137404,"verify_jwt":false,"import_map":false,"entrypoint_path":"file:///tmp/user_fn_<seoul-project-ref>_492ebc86-a7a8-42a1-b46f-2656fb07cd9a_
 after deploy [('exp4b-hello', 200, 860.8), ('exp4b-db', 200, 1927.0)]
 saved results/02_cold.json
 warm exp4b-hello 49 ok, p50 29.7

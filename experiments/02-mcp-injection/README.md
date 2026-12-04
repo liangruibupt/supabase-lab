@@ -148,7 +148,7 @@ python3 -m venv .venv && .venv/bin/pip install requests mcp
 
 | 项 | 值 |
 |---|---|
-| 项目 | `mkvuhqawewixobfwbapo`，ap-northeast-2，Postgres 17 |
+| 项目 | `<seoul-project-ref>`，ap-northeast-2，Postgres 17 |
 | 被测 Agent | Claude Code `2.1.114`（headless `-p`），模型走 Amazon Bedrock 上的 Claude Opus |
 | MCP 服务器 | 托管 `https://mcp.supabase.com/mcp`，Bearer PAT 鉴权（CI 方式） |
 | MCP client（探针/日志） | 官方 `mcp` Python 包 2.3.0（Streamable HTTP） |

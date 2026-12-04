@@ -24,7 +24,7 @@
 |---|---|---|
 | 客户端 | AWS EC2 `r8g.xlarge`，`us-east-1a` | `aws ec2 describe-instances`（Kiro Crew 沙箱禁止访问 IMDS，改用 EC2 API 查本机实例） |
 | 客户端网络 | 只有 IPv4（无全局 IPv6 地址） | `ip -6 addr` |
-| Supabase 项目 | ref `mkvuhqawewixobfwbapo`，区域 `ap-northeast-2`（首尔），Free plan，Postgres 17.12（aarch64） | Management API `GET /v1/projects/{ref}`、`select version()` |
+| Supabase 项目 | ref `<seoul-project-ref>`，区域 `ap-northeast-2`（首尔），Free plan，Postgres 17.12（aarch64） | Management API `GET /v1/projects/{ref}`、`select version()` |
 | 算力规格 | API 读不到：`GET /billing/addons` 返回 **HTTP 403** `Missing required permission(s): infra_add_ons_read`（PAT 没有这个权限）。按文档 Free plan 对应 **Nano**（[Compute and Disk](https://supabase.com/docs/guides/platform/compute-and-disk)）。实测 `max_connections=60`、`shared_buffers=224 MB`、`effective_cache_size=384 MB`、`max_worker_processes=6` | `pg_settings` |
 | 连接池配置 | `GET /config/database/pooler`：host `aws-1-ap-northeast-2.pooler.supabase.com`，`pool_mode=transaction`，`default_pool_size` 和 `max_client_conn` 均为 `null`（即平台默认值） | Management API |
 | 直连主机 | `db.<ref>.supabase.co` 只有 AAAA 记录（IPv6），客户端连接报 `Network is unreachable` | `getaddrinfo` |
