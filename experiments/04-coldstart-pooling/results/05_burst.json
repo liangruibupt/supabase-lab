@@ -1,0 +1,81 @@
+{
+  "count": 100,
+  "runs": {
+    "in_region/direct_5432": {
+      "count": 100,
+      "ok": 68,
+      "failed": 32,
+      "success_rate": 0.68,
+      "latency_ms": {
+        "n": 68,
+        "p50": 882.8,
+        "p95": 5283.7,
+        "p99": 5289.2,
+        "min": 816.4,
+        "max": 5294.0,
+        "mean": 2414.3
+      },
+      "wall_ms": 5316,
+      "errors": {
+        "remaining connection slots are reserved for roles with the SUPERUSER attribute": 21,
+        "sorry, too many clients already": 11
+      },
+      "edge_region": "ap-northeast-2"
+    },
+    "in_region/tx_6543": {
+      "count": 100,
+      "ok": 100,
+      "failed": 0,
+      "success_rate": 1.0,
+      "latency_ms": {
+        "n": 100,
+        "p50": 533.9,
+        "p95": 545.6,
+        "p99": 547.4,
+        "min": 360.4,
+        "max": 547.6,
+        "mean": 509.1
+      },
+      "wall_ms": 562,
+      "errors": {},
+      "edge_region": "ap-northeast-2"
+    },
+    "client/tx_6543": {
+      "count": 100,
+      "ok": 100,
+      "failed": 0,
+      "success_rate": 1.0,
+      "latency_ms": {
+        "n": 100,
+        "p50": 1366.7,
+        "p95": 1396.5,
+        "p99": 1399.9,
+        "min": 1222.0,
+        "max": 1403.1,
+        "mean": 1345.7
+      },
+      "wall_ms": 1405,
+      "errors": {}
+    },
+    "client/session_5432": {
+      "count": 100,
+      "ok": 30,
+      "failed": 70,
+      "success_rate": 0.3,
+      "latency_ms": {
+        "n": 30,
+        "p50": 1807.8,
+        "p95": 2392.4,
+        "p99": 2399.0,
+        "min": 1217.8,
+        "max": 2400.1,
+        "mean": 1815.4
+      },
+      "wall_ms": 2413,
+      "errors": {
+        "OperationalError: connection failed: connection to server at \"15.164.188.235\", port 5432 failed: FATAL:  (EMAXCONNSESSION) max clients reached in session mode - max clients are limited to pool_size: 15": 30,
+        "OperationalError: connection failed: connection to server at \"43.202.154.182\", port 5432 failed: FATAL:  (EMAXCONNSESSION) max clients reached in session mode - max clients are limited to pool_size: 15": 40
+      }
+    }
+  }
+}

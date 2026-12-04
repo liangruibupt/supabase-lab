@@ -1,0 +1,21 @@
+deploy exp4-hello: HTTP 201 in 0.4s {"id":"f39736ab-a8ad-44f8-96e4-8d0c5ffdac33","slug":"exp4-hello","name":"exp4-hello","status":"ACTIVE","version":2,"created_at":1796308107686,"updated_at":1796308134652,"verify_jwt":false,"import_map":false,"entrypoint_path":"file:///tmp/user_fn_mkvuhqawewixobfwbapo_f39736ab-a8ad-44f8-96e4-8d0c5ffdac33_2/source/index.ts","ezbr_sha256":"dc44a3a01a9a8b313b78db9f5c9f6621ac065a74a4a0b91940812999d2f4f2
+deploy exp4-db: HTTP 201 in 1.3s {"id":"5108d52f-623c-492b-a892-79e6b6a98891","slug":"exp4-db","name":"exp4-db","status":"ACTIVE","version":2,"created_at":1796308109062,"updated_at":1796308135983,"verify_jwt":false,"import_map":false,"entrypoint_path":"file:///tmp/user_fn_mkvuhqawewixobfwbapo_5108d52f-623c-492b-a892-79e6b6a98891_2/source/index.ts","ezbr_sha256":"4f1e3c5512d3856b57f18ec23a02d5181494c15a5786369264f91438b2b6c612"}
+exp4-hello after_deploy 200 128.2 51.5
+exp4-db after_deploy 200 821.6 657.5
+saved results/02_edge_cold.json
+idle 60s ...
+exp4-hello idle_60s 200 119.1 37.6
+exp4-db idle_60s 200 878.3 344.6
+saved results/02_edge_cold.json
+idle 300s ...
+exp4-hello idle_300s 200 181.5 88.4
+exp4-db idle_300s 200 2698.8 1651.8
+saved results/02_edge_cold.json
+idle 900s ...
+exp4-hello idle_900s 200 413.3 29.2
+exp4-db idle_900s 200 1095.7 717.4
+saved results/02_edge_cold.json
+exp4-hello {'n': 30, 'p50': 25.4, 'p95': 53.6, 'p99': 92.3, 'min': 19.7, 'max': 107.4, 'mean': 31.2} {'n': 0}
+exp4-db {'n': 30, 'p50': 653.8, 'p95': 782.2, 'p99': 855.9, 'min': 226.3, 'max': 873.7, 'mean': 610.6} {'n': 30, 'p50': 610.8, 'p95': 689.4, 'p99': 757.3, 'min': 205.4, 'max': 778.7, 'mean': 548.4}
+exp4-db@ap-northeast-2 {'n': 30, 'p50': 263.1, 'p95': 510.3, 'p99': 2126.9, 'min': 239.0, 'max': 2714.8, 'mean': 359.3} {'n': 30, 'p50': 37.9, 'p95': 77.2, 'p99': 448.2, 'min': 20.9, 'max': 598.4, 'mean': 58.1}
+saved results/02_edge_cold.json

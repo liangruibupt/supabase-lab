@@ -1,0 +1,283 @@
+{
+  "points": [
+    {
+      "fn": "exp4-hello",
+      "phase": "after_deploy",
+      "status": 200,
+      "client_ms": 128.2,
+      "server_exec_ms": 81.0,
+      "boot_ms": 24.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": null
+    },
+    {
+      "fn": "exp4-hello",
+      "phase": "after_deploy_followup",
+      "status": 200,
+      "client_ms": 51.5,
+      "server_exec_ms": 16.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": null
+    },
+    {
+      "fn": "exp4-db",
+      "phase": "after_deploy",
+      "status": 200,
+      "client_ms": 821.6,
+      "server_exec_ms": 811.0,
+      "boot_ms": 32.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": 637.3
+    },
+    {
+      "fn": "exp4-db",
+      "phase": "after_deploy_followup",
+      "status": 200,
+      "client_ms": 657.5,
+      "server_exec_ms": 644.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": 626.9
+    },
+    {
+      "fn": "exp4-hello",
+      "phase": "idle_60s",
+      "status": 200,
+      "client_ms": 119.1,
+      "server_exec_ms": 96.0,
+      "boot_ms": 24.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": null
+    },
+    {
+      "fn": "exp4-hello",
+      "phase": "idle_60s_followup",
+      "status": 200,
+      "client_ms": 37.6,
+      "server_exec_ms": 19.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": null
+    },
+    {
+      "fn": "exp4-db",
+      "phase": "idle_60s",
+      "status": 200,
+      "client_ms": 878.3,
+      "server_exec_ms": 860.0,
+      "boot_ms": 34.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": 640.1
+    },
+    {
+      "fn": "exp4-db",
+      "phase": "idle_60s_followup",
+      "status": 200,
+      "client_ms": 344.6,
+      "server_exec_ms": 330.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": 240.9
+    },
+    {
+      "fn": "exp4-hello",
+      "phase": "idle_300s",
+      "status": 200,
+      "client_ms": 181.5,
+      "server_exec_ms": 162.0,
+      "boot_ms": 22.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": null
+    },
+    {
+      "fn": "exp4-hello",
+      "phase": "idle_300s_followup",
+      "status": 200,
+      "client_ms": 88.4,
+      "server_exec_ms": 72.0,
+      "boot_ms": 23.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": null
+    },
+    {
+      "fn": "exp4-db",
+      "phase": "idle_300s",
+      "status": 200,
+      "client_ms": 2698.8,
+      "server_exec_ms": 2686.0,
+      "boot_ms": 33.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": 736.2
+    },
+    {
+      "fn": "exp4-db",
+      "phase": "idle_300s_followup",
+      "status": 200,
+      "client_ms": 1651.8,
+      "server_exec_ms": 1641.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": 225.1
+    },
+    {
+      "fn": "exp4-hello",
+      "phase": "idle_900s",
+      "status": 200,
+      "client_ms": 413.3,
+      "server_exec_ms": 366.0,
+      "boot_ms": 23.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": null
+    },
+    {
+      "fn": "exp4-hello",
+      "phase": "idle_900s_followup",
+      "status": 200,
+      "client_ms": 29.2,
+      "server_exec_ms": 16.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": null
+    },
+    {
+      "fn": "exp4-db",
+      "phase": "idle_900s",
+      "status": 200,
+      "client_ms": 1095.7,
+      "server_exec_ms": 1085.0,
+      "boot_ms": 32.0,
+      "new_isolate": true,
+      "edge_region": "us-east-1",
+      "query_ms": 837.6
+    },
+    {
+      "fn": "exp4-db",
+      "phase": "idle_900s_followup",
+      "status": 200,
+      "client_ms": 717.4,
+      "server_exec_ms": 704.0,
+      "boot_ms": null,
+      "new_isolate": false,
+      "edge_region": "us-east-1",
+      "query_ms": 622.5
+    }
+  ],
+  "warm": {
+    "exp4-hello": {
+      "n": 30,
+      "errors": 0,
+      "client_ms": {
+        "n": 30,
+        "p50": 25.4,
+        "p95": 53.6,
+        "p99": 92.3,
+        "min": 19.7,
+        "max": 107.4,
+        "mean": 31.2
+      },
+      "server_exec_ms": {
+        "n": 30,
+        "p50": 13.0,
+        "p95": 23.1,
+        "p99": 37.5,
+        "min": 10.0,
+        "max": 43.0,
+        "mean": 15.1
+      },
+      "query_ms": {
+        "n": 0
+      },
+      "new_isolates": 0,
+      "boot_ms": []
+    },
+    "exp4-db": {
+      "n": 30,
+      "errors": 0,
+      "client_ms": {
+        "n": 30,
+        "p50": 653.8,
+        "p95": 782.2,
+        "p99": 855.9,
+        "min": 226.3,
+        "max": 873.7,
+        "mean": 610.6
+      },
+      "server_exec_ms": {
+        "n": 30,
+        "p50": 640.5,
+        "p95": 773.3,
+        "p99": 844.2,
+        "min": 218.0,
+        "max": 861.0,
+        "mean": 599.0
+      },
+      "query_ms": {
+        "n": 30,
+        "p50": 610.8,
+        "p95": 689.4,
+        "p99": 757.2,
+        "min": 205.4,
+        "max": 778.7,
+        "mean": 548.4
+      },
+      "new_isolates": 1,
+      "boot_ms": [
+        31.0
+      ]
+    },
+    "exp4-db@ap-northeast-2": {
+      "n": 30,
+      "errors": 0,
+      "client_ms": {
+        "n": 30,
+        "p50": 263.1,
+        "p95": 510.3,
+        "p99": 2126.9,
+        "min": 239.0,
+        "max": 2714.8,
+        "mean": 359.3
+      },
+      "server_exec_ms": {
+        "n": 30,
+        "p50": 251.5,
+        "p95": 497.5,
+        "p99": 2117.1,
+        "min": 230.0,
+        "max": 2707.0,
+        "mean": 346.4
+      },
+      "query_ms": {
+        "n": 30,
+        "p50": 37.9,
+        "p95": 77.2,
+        "p99": 448.2,
+        "min": 20.9,
+        "max": 598.4,
+        "mean": 58.1
+      },
+      "new_isolates": 1,
+      "boot_ms": [
+        29.0
+      ]
+    }
+  },
+  "log_rows": {
+    "edge": 123,
+    "boot": 16
+  }
+}
