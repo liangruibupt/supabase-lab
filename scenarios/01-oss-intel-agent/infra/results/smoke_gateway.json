@@ -71,5 +71,21 @@
         ]
       }
     }
+  },
+  "call_bob_header_alice_arg": {
+    "status": 200,
+    "result": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "result": {
+        "isError": false,
+        "content": [
+          {
+            "type": "text",
+            "text": "[]"
+          }
+        ]
+      }
+    }
   }
 }

@@ -19,6 +19,7 @@ from botocore.awsrequest import AWSRequest
 import config as C
 
 ALICE = "11111111-1111-4111-8111-111111111111"
+BOB = "22222222-2222-4222-8222-222222222222"
 
 
 def mcp_post(url, payload, creds, extra_headers=None, session_id=None):
@@ -72,6 +73,14 @@ def main():
     st, _, no_hdr = mcp_post(url, call, creds, session_id=sid)
     out["call_without_header"] = {"status": st, "result": no_hdr}
     print("tools/call recall_memories, no header", st, json.dumps(no_hdr, ensure_ascii=False)[:300])
+
+    # Forgery at the tool layer: bob's header + alice's user_id argument. Header wins.
+    forge = {"jsonrpc": "2.0", "id": 4, "method": "tools/call",
+             "params": {"name": f"{C.TARGET_NAME}{C.TOOL_DELIMITER}recall_memories",
+                        "arguments": {"limit": 3, "user_id": ALICE}}}
+    st, _, forged = mcp_post(url, forge, creds, {C.USER_HEADER: BOB}, session_id=sid)
+    out["call_bob_header_alice_arg"] = {"status": st, "result": forged}
+    print("tools/call recall_memories, bob header + alice user_id", st, json.dumps(forged, ensure_ascii=False)[:300])
 
     p = C.INFRA_DIR / "results" / "smoke_gateway.json"
     p.parent.mkdir(exist_ok=True)

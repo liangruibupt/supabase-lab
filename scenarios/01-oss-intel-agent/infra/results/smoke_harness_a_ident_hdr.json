@@ -2,7 +2,7 @@
   "request": {
     "harnessArn": "arn:aws:bedrock-agentcore:us-east-1:747411437379:harness/oss_intel_a-g9ZAOumyVy",
     "qualifier": "eval",
-    "runtimeSessionId": "smoke-alice-8a75e5f7dc384b0984b11b0380ab8223",
+    "runtimeSessionId": "smoke-alice-d7e90a5695904b029ee441a65bedf8b1",
     "runtimeUserId": "alice",
     "messages": [
       {
@@ -15,13 +15,13 @@
       }
     ],
     "allowedTools": [
-      "@intelhdr/tools___recall_memories"
+      "@intel"
     ]
   },
   "tools_override": [
     {
       "type": "remote_mcp",
-      "name": "intelhdr",
+      "name": "intel",
       "config": {
         "remoteMcp": {
           "url": "https://oss-intel-gw-x0zzkgjbli.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp",
@@ -38,9 +38,9 @@
       }
     }
   ],
-  "latency_ms": 8901,
+  "latency_ms": 4556,
   "error": null,
-  "n_events": 40,
+  "n_events": 45,
   "event_types": [
     "contentBlockDelta",
     "contentBlockStart",
@@ -50,10 +50,10 @@
     "metadata"
   ],
   "summary": {
-    "text": "Here are your saved memories:\n\n1. **ID:** `944f63bd-5354-466c-a468-71374314dc02`\n   **Kind:** preference\n   **Content:** smoke-test: alice follows pgvector and TiDB\n   **Created at:** 2026-12-04 03:02:29 UTC\n\nThat's the only memory on record for you right now. Let me know if you'd like to do anything with it!",
+    "text": "Here are your saved memories:\n\n1. **ID:** `944f63bd-5354-466c-a468-71374314dc02`\n   - **Kind:** preference\n   - **Content:** smoke-test: alice follows pgvector and TiDB\n   - **Saved at:** 2026-12-04 03:02:29 UTC\n\nThat's the only memory on record for you right now. Let me know if you'd like to add, use, or remove anything!",
     "tools": [
       {
-        "name": "intelhdr_tools___recall_memories",
+        "name": "intel_tools___recall_memories",
         "server": null,
         "type": "tool_use",
         "result": [
@@ -63,10 +63,10 @@
     ],
     "usage": {
       "inputTokens": 4,
-      "outputTokens": 150,
-      "totalTokens": 2421,
-      "cacheReadInputTokens": 1071,
-      "cacheWriteInputTokens": 1196
+      "outputTokens": 155,
+      "totalTokens": 4168,
+      "cacheReadInputTokens": 1943,
+      "cacheWriteInputTokens": 2066
     },
     "errors": []
   },
@@ -81,8 +81,8 @@
         "contentBlockIndex": 0,
         "start": {
           "toolUse": {
-            "toolUseId": "tooluse_H8fa3G7vJfZIMgiPcz2o8n",
-            "name": "intelhdr_tools___recall_memories",
+            "toolUseId": "tooluse_Pl3vCL6xYzq5gCbzjZYNsw",
+            "name": "intel_tools___recall_memories",
             "type": "tool_use"
           }
         }
@@ -112,13 +112,13 @@
       "metadata": {
         "usage": {
           "inputTokens": 3,
-          "outputTokens": 43,
-          "totalTokens": 1117,
+          "outputTokens": 41,
+          "totalTokens": 1987,
           "cacheReadInputTokens": 0,
-          "cacheWriteInputTokens": 1071
+          "cacheWriteInputTokens": 1943
         },
         "metrics": {
-          "latencyMs": 683
+          "latencyMs": 688
         }
       }
     },
@@ -132,7 +132,7 @@
         "contentBlockIndex": 0,
         "start": {
           "toolResult": {
-            "toolUseId": "tooluse_H8fa3G7vJfZIMgiPcz2o8n",
+            "toolUseId": "tooluse_Pl3vCL6xYzq5gCbzjZYNsw",
             "status": "success"
           }
         }
@@ -233,7 +233,7 @@
       "contentBlockDelta": {
         "contentBlockIndex": 0,
         "delta": {
-          "text": "**Kind:** preference\n   **Content"
+          "text": "-"
         }
       }
     },
@@ -241,7 +241,7 @@
       "contentBlockDelta": {
         "contentBlockIndex": 0,
         "delta": {
-          "text": ":** smoke-test: alice follows pg"
+          "text": " **Kind:** preference\n   - **"
         }
       }
     },
@@ -249,7 +249,7 @@
       "contentBlockDelta": {
         "contentBlockIndex": 0,
         "delta": {
-          "text": "vector and TiDB\n   "
+          "text": "Content:** smoke-test: alice follows"
         }
       }
     },
@@ -257,7 +257,31 @@
       "contentBlockDelta": {
         "contentBlockIndex": 0,
         "delta": {
-          "text": "**Created at"
+          "text": " pgvector and TiDB"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "\n   - **"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "Saved"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " at"
         }
       }
     },
@@ -337,7 +361,7 @@
       "contentBlockDelta": {
         "contentBlockIndex": 0,
         "delta": {
-          "text": " me know if you'd like to do"
+          "text": " me know if you'd like to add"
         }
       }
     },
@@ -345,7 +369,7 @@
       "contentBlockDelta": {
         "contentBlockIndex": 0,
         "delta": {
-          "text": " anything with"
+          "text": ","
         }
       }
     },
@@ -353,7 +377,23 @@
       "contentBlockDelta": {
         "contentBlockIndex": 0,
         "delta": {
-          "text": " it"
+          "text": " use"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": ", or remove"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " anything"
         }
       }
     },
@@ -379,13 +419,13 @@
       "metadata": {
         "usage": {
           "inputTokens": 1,
-          "outputTokens": 107,
-          "totalTokens": 1304,
-          "cacheReadInputTokens": 1071,
-          "cacheWriteInputTokens": 125
+          "outputTokens": 114,
+          "totalTokens": 2181,
+          "cacheReadInputTokens": 1943,
+          "cacheWriteInputTokens": 123
         },
         "metrics": {
-          "latencyMs": 1269
+          "latencyMs": 1320
         }
       }
     }

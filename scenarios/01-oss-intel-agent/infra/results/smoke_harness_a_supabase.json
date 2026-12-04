@@ -1,0 +1,502 @@
+{
+  "request": {
+    "harnessArn": "arn:aws:bedrock-agentcore:us-east-1:747411437379:harness/oss_intel_a-g9ZAOumyVy",
+    "qualifier": "eval",
+    "runtimeSessionId": "smoke-alice-629d54399193460d87dc38af87297321",
+    "runtimeUserId": "alice",
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "text": "How does pgvector/pgvector describe itself in its README? Quote one sentence."
+          }
+        ]
+      }
+    ]
+  },
+  "tools_override": null,
+  "latency_ms": 4963,
+  "error": null,
+  "n_events": 53,
+  "event_types": [
+    "contentBlockDelta",
+    "contentBlockStart",
+    "contentBlockStop",
+    "messageStart",
+    "messageStop",
+    "metadata"
+  ],
+  "summary": {
+    "text": "From **pgvector/pgvector**, chunk 0 of its README:\n\n> *\"Open-source vector similarity search for Postgres\"*\n\nThat's the project's own one-line description of itself — a straightforward summary of what it does.",
+    "tools": [
+      {
+        "name": "tools___search_readmes",
+        "server": null,
+        "type": "tool_use",
+        "result": [
+          "[{\"repo_name\":\"tensorchord/pgvecto.rs\",\"chunk_no\":1,\"snippet\":\"| Feature | pgvecto.rs | pgvector |\\n| --- | --- | --- |\\n| Filtering | Introduces VBASE method for vector search and relational query (e.g. Single-Vector TopK + Filter + Join). | When filters are applied, the results may be incomplete. For example, if you originally intended to limit the results to 10, you might end up with only 5 results with filters. |\\n| Vector Dimensions | Supports up to 65535 d\",\"score\":0.6813},{\"repo_name\":\"pgvector/pgvector\",\"chunk_no\":0,\"snippet\":\"# pgvector\\n\\nOpen-source vector similarity search for Postgres\\n\\nStore your vectors with the rest of your data. Supports:\\n\\n- exact and approximate nearest neighbor search\\n- single-precision, half-precision, binary, and sparse vectors\\n- L2 distance, inner product, cosine distance, L1 distance, Hamming distance, and Jaccard distance\\n- any [language](#languages) with a Postgres client\\n\\nPlus [ACID](http\",\"score\":0.6453},{\"repo_name\":\"pgvector/pgvector\",\"chunk_no\":1,\"snippet",
+          "\":\"Ensure [C++ support in Visual Studio](https://learn.microsoft.com/en-us/cpp/build/building-on-the-command-line?view=msvc-170#download-and-install-the-tools) is installed and run `x64 Native Tools Command Prompt for VS [version]` as administrator. Then use `nmake` to build:\\n\\n```cmd\\nset \\\"PGROOT=C:\\\\Program Files\\\\PostgreSQL\\\\19\\\"\\ncd %TEMP%\\ngit clone --branch v0.8.7 https://github.com/pgvector/pgvector.g\",\"score\":0.6253}]"
+        ]
+      }
+    ],
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 155,
+      "totalTokens": 4581,
+      "cacheReadInputTokens": 1926,
+      "cacheWriteInputTokens": 2496
+    },
+    "errors": []
+  },
+  "events": [
+    {
+      "messageStart": {
+        "role": "assistant"
+      }
+    },
+    {
+      "contentBlockStart": {
+        "contentBlockIndex": 0,
+        "start": {
+          "toolUse": {
+            "toolUseId": "tooluse_mp8eMh15Ivv8g0n0mRphG7",
+            "name": "tools___search_readmes",
+            "type": "tool_use"
+          }
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "toolUse": {
+            "input": ""
+          }
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "toolUse": {
+            "input": "{\"query"
+          }
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "toolUse": {
+            "input": "\": \"pgv"
+          }
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "toolUse": {
+            "input": "ector d"
+          }
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "toolUse": {
+            "input": "escript"
+          }
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "toolUse": {
+            "input": "ion\""
+          }
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "toolUse": {
+            "input": ", \"cate"
+          }
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "toolUse": {
+            "input": "gory\": "
+          }
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "toolUse": {
+            "input": "\"vector"
+          }
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "toolUse": {
+            "input": "-db\""
+          }
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "toolUse": {
+            "input": ", \"k\": "
+          }
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "toolUse": {
+            "input": "3}"
+          }
+        }
+      }
+    },
+    {
+      "contentBlockStop": {
+        "contentBlockIndex": 0
+      }
+    },
+    {
+      "messageStop": {
+        "stopReason": "tool_use"
+      }
+    },
+    {
+      "metadata": {
+        "usage": {
+          "inputTokens": 3,
+          "outputTokens": 96,
+          "totalTokens": 2025,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 1926
+        },
+        "metrics": {
+          "latencyMs": 1016
+        }
+      }
+    },
+    {
+      "messageStart": {
+        "role": "user"
+      }
+    },
+    {
+      "contentBlockStart": {
+        "contentBlockIndex": 0,
+        "start": {
+          "toolResult": {
+            "toolUseId": "tooluse_mp8eMh15Ivv8g0n0mRphG7",
+            "status": "success"
+          }
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "toolResult": [
+            {
+              "text": "[{\"repo_name\":\"tensorchord/pgvecto.rs\",\"chunk_no\":1,\"snippet\":\"| Feature | pgvecto.rs | pgvector |\\n| --- | --- | --- |\\n| Filtering | Introduces VBASE method for vector search and relational query (e.g. Single-Vector TopK + Filter + Join). | When filters are applied, the results may be incomplete. For example, if you originally intended to limit the results to 10, you might end up with only 5 results with filters. |\\n| Vector Dimensions | Supports up to 65535 d\",\"score\":0.6813},{\"repo_name\":\"pgvector/pgvector\",\"chunk_no\":0,\"snippet\":\"# pgvector\\n\\nOpen-source vector similarity search for Postgres\\n\\nStore your vectors with the rest of your data. Supports:\\n\\n- exact and approximate nearest neighbor search\\n- single-precision, half-precision, binary, and sparse vectors\\n- L2 distance, inner product, cosine distance, L1 distance, Hamming distance, and Jaccard distance\\n- any [language](#languages) with a Postgres client\\n\\nPlus [ACID](http\",\"score\":0.6453},{\"repo_name\":\"pgvector/pgvector\",\"chunk_no\":1,\"snippet"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "toolResult": [
+            {
+              "text": "\":\"Ensure [C++ support in Visual Studio](https://learn.microsoft.com/en-us/cpp/build/building-on-the-command-line?view=msvc-170#download-and-install-the-tools) is installed and run `x64 Native Tools Command Prompt for VS [version]` as administrator. Then use `nmake` to build:\\n\\n```cmd\\nset \\\"PGROOT=C:\\\\Program Files\\\\PostgreSQL\\\\19\\\"\\ncd %TEMP%\\ngit clone --branch v0.8.7 https://github.com/pgvector/pgvector.g\",\"score\":0.6253}]"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "contentBlockStop": {
+        "contentBlockIndex": 0
+      }
+    },
+    {
+      "messageStop": {
+        "stopReason": "tool_result"
+      }
+    },
+    {
+      "messageStart": {
+        "role": "assistant"
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "From"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " **"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "pgvector/pgvector**,"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " chunk"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " "
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "0"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " "
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "of"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " its"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " README:\n\n>"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " *"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "\""
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "Open"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "-source vector similarity search for Postgres"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "\"*\n\nThat"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "'s the project"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "'s"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " own"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " one"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "-line"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " description of itself —"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " a"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " straight"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": "forward summary"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " of what it"
+        }
+      }
+    },
+    {
+      "contentBlockDelta": {
+        "contentBlockIndex": 0,
+        "delta": {
+          "text": " does."
+        }
+      }
+    },
+    {
+      "contentBlockStop": {
+        "contentBlockIndex": 0
+      }
+    },
+    {
+      "messageStop": {
+        "stopReason": "end_turn"
+      }
+    },
+    {
+      "metadata": {
+        "usage": {
+          "inputTokens": 1,
+          "outputTokens": 59,
+          "totalTokens": 2556,
+          "cacheReadInputTokens": 1926,
+          "cacheWriteInputTokens": 570
+        },
+        "metrics": {
+          "latencyMs": 1171
+        }
+      }
+    }
+  ]
+}
