@@ -9,7 +9,9 @@
 | 01 | Supabase 概览：架构、模块、定价、常见坑 | [docs/01-overview.md](docs/01-overview.md) | 托管 Postgres + Auth/Storage/Realtime/Functions 一体化；托管版只跑在 AWS（无中国大陆/香港 Region），最大的坑是 RLS 未开启 | ✅ 2026-12-03 |
 | 02 | Supabase vs AWS 方案（Aurora/RDS + Cognito + AppSync/Lambda + S3 等） | [docs/02-vs-aws.md](docs/02-vs-aws.md) | Supabase 开发体验好、成本低（~100k MAU 约 $151/月 vs AWS $793+，主要差在 Cognito 按 MAU 计费）；AWS 在高可用/容灾上明显领先 | ✅ 2026-12-03 |
 | 03 | Supabase vs TiDB（TiDB Cloud Starter/Essential/Dedicated） | [docs/03-vs-tidb.md](docs/03-vs-tidb.md) | 不是同类产品：Postgres BaaS vs 分布式 MySQL 兼容 HTAP；要写扩展/实时分析选 TiDB，要完整后端选 Supabase | ✅ 2026-12-03 |
-| 04 | Supabase 是不是 Agent Ready Database？ | [docs/04-agent-ready.md](docs/04-agent-ready.md) | 部分是（23/30）：适合 coding agent 与 AI app builder；"每会话一个临时库"偏弱；不建议让自主 agent 写生产库 | ✅ 2026-12-03 |
+| 04 | Supabase 是不是 Agent Ready Database？ | [docs/04-agent-ready.md](docs/04-agent-ready.md) | 部分是（23/30）：适合 coding agent 与 AI app builder；"每会话一个临时库"偏弱；不建议让自主 agent 写生产库。新增 Aurora PostgreSQL（re:Invent 2026 预览：database branching、data groups）对比，以及 branching 为什么对 agent 重要 | ✅ 2026-12-04 |
+| 04a | Neon 是不是 Agent Ready Database？（04 子文档） | [docs/04a-neon.md](docs/04a-neon.md) | 24/30，略高于 Supabase：带数据的 copy-on-write 分支、快照回滚、闲置归零、无每项目固定费，"每会话一个临时库"成本优势大；短板是审计（无平台审计日志 / pgaudit）、无原生队列、API key 不过期 | ✅ 2026-12-04 |
+| 04b | TiDB Cloud 是不是 Agent Ready Database？（04 子文档） | [docs/04b-tidb-cloud.md](docs/04b-tidb-cloud.md) | 16/30：Zero 免注册建库、Starter 闲置归零，中文全文检索最好；但没有 RLS、数据库审计、CDC、队列和定时任务，官方 MCP 带写和用户管理工具，带向量索引的表 DELETE 后向量查询报错 | ✅ 2026-12-04 |
 
 ## 实验
 
