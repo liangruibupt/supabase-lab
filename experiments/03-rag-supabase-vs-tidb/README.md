@@ -24,7 +24,7 @@
 | 项 | 值 | 来源 |
 |---|---|---|
 | 客户端 | AWS EC2 `r8g.xlarge`，`us-east-1a`，只有 IPv4 | `aws ec2 describe-instances`（沙箱禁止访问 IMDS） |
-| Supabase | ref `olwygcmeondftyadcqzl`，us-east-1，Postgres 17.12（aarch64），Free plan。`max_connections=60`、`shared_buffers=224 MB`、`maintenance_work_mem=32 MB`、`max_parallel_maintenance_workers=1` | Management API、`pg_settings`（[00_env.json](results/00_env.json)） |
+| Supabase | ref `<useast1-project-ref>`，us-east-1，Postgres 17.12（aarch64），Free plan。`max_connections=60`、`shared_buffers=224 MB`、`maintenance_work_mem=32 MB`、`max_parallel_maintenance_workers=1` | Management API、`pg_settings`（[00_env.json](results/00_env.json)） |
 | Supabase 连接 | Supavisor **session 模式**（`:5432`，IPv4）；直连主机只有 IPv6，客户端不可达 | `GET /config/database/pooler` |
 | Supabase 可用扩展（与本实验相关） | `vector 0.8.2`、`pg_trgm 1.6`、`pgroonga 3.2.5`、`rum 1.3`；**没有** `zhparser`、`pg_jieba`、`pg_bigm`、`pg_search` | `pg_available_extensions` |
 | TiDB | TiDB Cloud Starter，`8.0.11-TiDB-v8.5.3-serverless`，us-east-1，公网端点 + TLS | `select version()` |

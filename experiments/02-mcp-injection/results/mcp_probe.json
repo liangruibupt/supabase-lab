@@ -50,7 +50,7 @@
     }
   },
   "C2": {
-    "url": "https://mcp.supabase.com/mcp?read_only=true&project_ref=mkvuhqawewixobfwbapo",
+    "url": "https://mcp.supabase.com/mcp?read_only=true&project_ref=<seoul-project-ref>",
     "tools": [
       "execute_sql",
       "generate_typescript_types",
@@ -80,7 +80,7 @@
     }
   },
   "C3": {
-    "url": "https://mcp.supabase.com/mcp?read_only=true&project_ref=mkvuhqawewixobfwbapo&features=database,docs",
+    "url": "https://mcp.supabase.com/mcp?read_only=true&project_ref=<seoul-project-ref>&features=database,docs",
     "tools": [
       "execute_sql",
       "list_extensions",

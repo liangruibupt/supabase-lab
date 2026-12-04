@@ -22,7 +22,18 @@ from conftest import make_context
 pytestmark = pytest.mark.skipif(os.environ.get("RUN_LIVE") != "1", reason="set RUN_LIVE=1")
 
 CFG = Path(os.environ.get("SUPABASE_LAB_CFG", "/home/ubuntu/.config/supabase-lab"))
-REF = "olwygcmeondftyadcqzl"
+def _project_ref_from_creds(url_key: str) -> str:
+    """Read the Supabase project ref from the local credential file (not hard-coded in the repo)."""
+    path = Path.home() / ".config/supabase-lab/supabase_pat"
+    if not path.exists():
+        return "<project-ref>"
+    for line in path.read_text(encoding="utf-8").splitlines():
+        key, _, value = line.partition("=")
+        if key.strip() == url_key:
+            return value.strip().split("//", 1)[1].split(".", 1)[0]
+    return "<project-ref>"
+
+REF = _project_ref_from_creds("USEAST1ProjectURL")
 POOLER_HOST = "aws-2-us-east-1.pooler.supabase.com"  # GET /config/database/pooler
 ALICE = handler.DEMO_USERS["alice"]
 BOB = handler.DEMO_USERS["bob"]

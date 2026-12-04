@@ -1,5 +1,5 @@
 {
-  "url": "https://mcp.supabase.com/mcp?project_ref=mkvuhqawewixobfwbapo&features=database,debugging",
+  "url": "https://mcp.supabase.com/mcp?project_ref=<seoul-project-ref>&features=database,debugging",
   "marker": "exp2logmarker7f3a",
   "postgres_logs_marker_found": false,
   "postgres_logs_table_ref_found": false,

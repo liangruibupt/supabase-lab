@@ -326,6 +326,7 @@ class Deployer:
             "ACCOUNT_ID": self.account_id, "REGION": C.REGION, "MODEL_ID": C.MODEL_ID,
             "GATEWAY_ARN": self.gateway_arn(),
             "MEMORY_TARGET_NAME": C.TARGET_NAME,
+            "SUPABASE_PROJECT_REF": C.SUPABASE_PROJECT_REF,
             "HARNESS_ROLE_ARN": C.role_arn(self.account_id, C.ROLE_HARNESS),
             "SYSTEM_PROMPT_B": prompt_b,
             "TIDB_MCP_RUNTIME_URL": rt.get("mcp_url") or C.runtime_mcp_url(

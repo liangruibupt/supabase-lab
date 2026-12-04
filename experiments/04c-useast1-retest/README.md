@@ -23,7 +23,7 @@
 | 项 | 值 | 来源 |
 |---|---|---|
 | 客户端 | AWS EC2 `r8g.xlarge`，`us-east-1a`，只有 IPv4 | 同实验 4；`ip -6 addr` 没有全局地址 |
-| Supabase 项目 | ref `olwygcmeondftyadcqzl`（`supabase-lab-exp`），`us-east-1`，Free plan，Postgres 17.12，2026-12-03 23:49 UTC 创建 | Management API `GET /v1/projects/{ref}` |
+| Supabase 项目 | ref `<useast1-project-ref>`（`supabase-lab-exp`），`us-east-1`，Free plan，Postgres 17.12，2026-12-03 23:49 UTC 创建 | Management API `GET /v1/projects/{ref}` |
 | 算力规格 | API 读不到：`GET /billing/addons` 返回 **HTTP 403**，`missing_permissions: ["infra_add_ons_read"]`。按文档 Free = Nano（[Compute and Disk](https://supabase.com/docs/guides/platform/compute-and-disk)）。实测 `max_connections=60`、`superuser_reserved_connections=3`、`shared_buffers=224 MB`、`max_worker_processes=6`，和实验 4 的首尔项目完全相同 | `pg_settings` |
 | 其它 403 | `GET /config/database/postgres` 也返回 403（实验 4 未单独记录） | Management API |
 | 连接池配置 | host `aws-2-us-east-1.pooler.supabase.com`，`pool_mode=transaction`，`default_pool_size`、`max_client_conn` 均为 `null`（平台默认） | `GET /config/database/pooler` |

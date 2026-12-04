@@ -15,6 +15,7 @@ import secrets
 import string
 
 import requests
+from pathlib import Path
 
 CRED_A = os.environ.get(
     "SUPABASE_LAB_CRED", os.path.expanduser("~/.config/supabase-lab/supabase_pat")
@@ -23,7 +24,18 @@ CRED_B = os.environ.get(
     "SUPABASE_LAB_CRED_RO",
     os.path.expanduser("~/.config/supabase-lab/supabase_pat_mcp_readonly"),
 )
-PROJECT_REF = "mkvuhqawewixobfwbapo"
+def _project_ref_from_creds(url_key: str) -> str:
+    """Read the Supabase project ref from the local credential file (not hard-coded in the repo)."""
+    path = Path.home() / ".config/supabase-lab/supabase_pat"
+    if not path.exists():
+        return "<project-ref>"
+    for line in path.read_text(encoding="utf-8").splitlines():
+        key, _, value = line.partition("=")
+        if key.strip() == url_key:
+            return value.strip().split("//", 1)[1].split(".", 1)[0]
+    return "<project-ref>"
+
+PROJECT_REF = _project_ref_from_creds("ProjectURL")
 API = "https://api.supabase.com/v1"
 UA = "supabase-lab-exp2/1.0 (+https://github.com/liangruibupt/supabase-lab)"
 

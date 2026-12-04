@@ -97,7 +97,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
   - `intel_reader`：只有 `select on intel.readme_chunks`。
   - `intel_memory`：只有 `authenticated` 成员资格。
   - 两个角色都设了 `search_path = intel, public, extensions`。Supabase 的 `vector` 扩展装在 `extensions` schema，`intel_reader` 另外有 `usage on schema extensions`。
-  - 经 Supavisor 连接时用户名是 `<role>.olwygcmeondftyadcqzl`，主机 `aws-2-us-east-1.pooler.supabase.com`，端口 5432 是 session 模式。
+  - 经 Supavisor 连接时用户名是 `<role>.<useast1-project-ref>`，主机 `aws-2-us-east-1.pooler.supabase.com`，端口 5432 是 session 模式。
 - 删除脚本：[`sql/tidb_teardown.sql`](sql/tidb_teardown.sql)、[`sql/supabase_teardown.sql`](sql/supabase_teardown.sql)。Kiro Crew 安全规则禁止 agent 执行 DROP，需要由用户手动运行。
 
 ## 样本加载结果（2026-12-04，阶段 1）

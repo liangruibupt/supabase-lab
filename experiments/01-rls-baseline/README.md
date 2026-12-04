@@ -33,7 +33,7 @@
 
 | 项 | 值 |
 |---|---|
-| 项目 | `mkvuhqawewixobfwbapo`，ap-northeast-2，Postgres 17.12，项目创建于 2026-12-03 09:58 UTC |
+| 项目 | `<seoul-project-ref>`，ap-northeast-2，Postgres 17.12，项目创建于 2026-12-03 09:58 UTC |
 | 创建选项 | "Enable RLS on new tables automatically"（生成 `ensure_rls` 事件触发器） |
 | Data API 暴露的 schema | `public,graphql_public`（`GET /v1/projects/<ref>/postgrest`，只读，未修改） |
 | 角色 | `postgres`、`service_role` 有 `BYPASSRLS`；`anon`、`authenticated` 没有 |

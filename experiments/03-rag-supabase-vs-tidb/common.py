@@ -17,7 +17,18 @@ SUPA_CRED = Path(os.environ.get(
     "SUPABASE_LAB_CRED", "/home/ubuntu/.config/supabase-lab/supabase_pat"))
 TIDB_CRED = Path(os.environ.get(
     "TIDB_LAB_CRED", "/home/ubuntu/.config/supabase-lab/tidb.env"))
-REF = "olwygcmeondftyadcqzl"
+def _project_ref_from_creds(url_key: str) -> str:
+    """Read the Supabase project ref from the local credential file (not hard-coded in the repo)."""
+    path = Path.home() / ".config/supabase-lab/supabase_pat"
+    if not path.exists():
+        return "<project-ref>"
+    for line in path.read_text(encoding="utf-8").splitlines():
+        key, _, value = line.partition("=")
+        if key.strip() == url_key:
+            return value.strip().split("//", 1)[1].split(".", 1)[0]
+    return "<project-ref>"
+
+REF = _project_ref_from_creds("USEAST1ProjectURL")
 API = f"https://api.supabase.com/v1/projects/{REF}"
 UA = "supabase-lab-exp3/1.0 (+https://github.com/liangruibupt/supabase-lab)"
 HERE = Path(__file__).resolve().parent

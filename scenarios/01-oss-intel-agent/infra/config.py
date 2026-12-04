@@ -14,7 +14,20 @@ from pathlib import Path
 
 REGION = "us-east-1"
 DEFAULT_ACCOUNT_ID = "747411437379"
-SUPABASE_PROJECT_REF = "olwygcmeondftyadcqzl"
+
+
+def _project_ref_from_creds(url_key: str) -> str:
+    """Read the Supabase project ref from the local credential file (not hard-coded in the repo)."""
+    path = Path.home() / ".config/supabase-lab/supabase_pat"
+    if not path.exists():
+        return "<project-ref>"
+    for line in path.read_text(encoding="utf-8").splitlines():
+        key, _, value = line.partition("=")
+        if key.strip() == url_key:
+            return value.strip().split("//", 1)[1].split(".", 1)[0]
+    return "<project-ref>"
+
+SUPABASE_PROJECT_REF = _project_ref_from_creds("USEAST1ProjectURL")
 
 SCN_DIR = Path(__file__).resolve().parent.parent
 INFRA_DIR = SCN_DIR / "infra"

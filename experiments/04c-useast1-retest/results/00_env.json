@@ -5,13 +5,13 @@
     "CLIENT_INSTANCE": "r8g.xlarge"
   },
   "project": {
-    "id": "olwygcmeondftyadcqzl",
+    "id": "<useast1-project-ref>",
     "name": "supabase-lab-exp",
     "region": "us-east-1",
     "status": "ACTIVE_HEALTHY",
     "created_at": "2026-12-03T23:49:08.109564Z",
     "database": {
-      "host": "db.olwygcmeondftyadcqzl.supabase.co",
+      "host": "db.<useast1-project-ref>.supabase.co",
       "version": "17.12.0.002",
       "postgres_engine": "17",
       "release_channel": "ga"
@@ -32,15 +32,15 @@
     "status": 200,
     "body": [
       {
-        "identifier": "olwygcmeondftyadcqzl",
+        "identifier": "<useast1-project-ref>",
         "database_type": "PRIMARY",
         "is_using_scram_auth": true,
-        "db_user": "postgres.olwygcmeondftyadcqzl",
+        "db_user": "postgres.<useast1-project-ref>",
         "db_host": "aws-2-us-east-1.pooler.supabase.com",
         "db_port": 6543,
         "db_name": "postgres",
-        "connection_string": "postgresql://postgres.olwygcmeondftyadcqzl:<redacted>@aws-2-us-east-1.pooler.supabase.com:6543/postgres",
-        "connectionString": "postgresql://postgres.olwygcmeondftyadcqzl:<redacted>@aws-2-us-east-1.pooler.supabase.com:6543/postgres",
+        "connection_string": "postgresql://postgres.<useast1-project-ref>:<redacted>@aws-2-us-east-1.pooler.supabase.com:6543/postgres",
+        "connectionString": "postgresql://postgres.<useast1-project-ref>:<redacted>@aws-2-us-east-1.pooler.supabase.com:6543/postgres",
         "default_pool_size": null,
         "max_client_conn": null,
         "pool_mode": "transaction"
@@ -157,8 +157,8 @@
     }
   ],
   "hosts": {
-    "api": "olwygcmeondftyadcqzl.supabase.co",
-    "direct": "db.olwygcmeondftyadcqzl.supabase.co",
+    "api": "<useast1-project-ref>.supabase.co",
+    "direct": "db.<useast1-project-ref>.supabase.co",
     "pooler": "aws-2-us-east-1.pooler.supabase.com"
   },
   "resolve": {

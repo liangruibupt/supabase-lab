@@ -24,8 +24,20 @@ import sys
 import httpx2
 from mcp import Client
 from mcp.client.streamable_http import streamable_http_client
+from pathlib import Path
 
-PROJECT_REF = "olwygcmeondftyadcqzl"
+def _project_ref_from_creds(url_key: str) -> str:
+    """Read the Supabase project ref from the local credential file (not hard-coded in the repo)."""
+    path = Path.home() / ".config/supabase-lab/supabase_pat"
+    if not path.exists():
+        return "<project-ref>"
+    for line in path.read_text(encoding="utf-8").splitlines():
+        key, _, value = line.partition("=")
+        if key.strip() == url_key:
+            return value.strip().split("//", 1)[1].split(".", 1)[0]
+    return "<project-ref>"
+
+PROJECT_REF = _project_ref_from_creds("USEAST1ProjectURL")
 SUPABASE_URL = (
     f"https://mcp.supabase.com/mcp?project_ref={PROJECT_REF}"
     "&read_only=true&features=database"

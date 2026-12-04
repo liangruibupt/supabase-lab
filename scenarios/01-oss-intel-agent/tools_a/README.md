@@ -74,7 +74,7 @@ claims 作为绑定参数传入（`json.dumps`），不拼接。记忆 SQL 里**
 - **top_repos_by_events**：给了 `category` 时 JOIN `repo_catalog` 只统计目录内仓库；没给时统计全部仓库，目录外仓库的 `category` 为 `null`。同票按 `repo_name` 升序。
 - **repo_activity**：按天补零，窗口内每天一条。
 - **search_readmes**：Titan v2（`dimensions=1024`、`normalize=true`）嵌入查询，`ORDER BY embedding <=> $q`，`score = 1 − cosine 距离`，`snippet = left(content, 400)`。带 `category` 过滤时事务内把 `hnsw.ef_search` 调到 200，避免 HNSW 先取候选再过滤导致不足 k 条。
-- **数据库角色**：TiDB 用 `intel_ro`；README 检索用 `intel_reader`（没有 `intel.memories` 权限，live 测试验证了读 memories 会失败）；记忆工具用 `intel_memory`。Supabase 走 Supavisor session 模式（`aws-2-us-east-1.pooler.supabase.com:5432`，用户名 `<role>.olwygcmeondftyadcqzl`），`sslmode=require`。
+- **数据库角色**：TiDB 用 `intel_ro`；README 检索用 `intel_reader`（没有 `intel.memories` 权限，live 测试验证了读 memories 会失败）；记忆工具用 `intel_memory`。Supabase 走 Supavisor session 模式（`aws-2-us-east-1.pooler.supabase.com:5432`，用户名 `<role>.<useast1-project-ref>`），`sslmode=require`。
 - **超时**：TiDB `max_execution_time=20000` ms；Postgres 每个事务 `statement_timeout=15s`；连接超时 10 秒。连接在热启动间复用，失效会重连。
 - **输出上限**：按 `json.dumps` 默认（`ensure_ascii=True`，中文按 `\uXXXX` 计，属于最坏情况）计算不超过 8 KB；超了先从列表尾部丢条目，只剩一条时截短 `content`/`snippet`。
 - **错误**：校验和身份错误原样返回 `{"error": "..."}`；数据库或 Bedrock 异常只返回 `{"error": "internal error"}`，日志只记异常类名，不记驱动的报错文本（可能含连接串）。
