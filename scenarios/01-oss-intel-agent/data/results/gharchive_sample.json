@@ -1,0 +1,69 @@
+{
+ "files": [
+  "2026-11-20-0.json.gz",
+  "2026-11-21-9.json.gz",
+  "2026-11-22-19.json.gz",
+  "2026-11-24-4.json.gz",
+  "2026-11-25-14.json.gz",
+  "2026-11-26-23.json.gz"
+ ],
+ "wall_secs": 3.0,
+ "table_rows": 13631,
+ "by_type": {
+  "ForkEvent": 248,
+  "IssuesEvent": 3509,
+  "PullRequestEvent": 8467,
+  "WatchEvent": 1407
+ },
+ "min_created_at": "2026-11-20 00:00:01",
+ "max_created_at": "2026-11-26 23:59:58",
+ "distinct_repos": 11033,
+ "progress": {
+  "done": {
+   "2026-11-20-0.json.gz": {
+    "seen": 4050,
+    "kept": 2525,
+    "inserted": 2525,
+    "secs": 0.5,
+    "at": "2026-12-04T02:30:03Z"
+   },
+   "2026-11-21-9.json.gz": {
+    "seen": 24510,
+    "kept": 1974,
+    "inserted": 1974,
+    "secs": 0.5,
+    "at": "2026-12-04T02:30:03Z"
+   },
+   "2026-11-22-19.json.gz": {
+    "seen": 22695,
+    "kept": 1950,
+    "inserted": 1950,
+    "secs": 0.6,
+    "at": "2026-12-04T02:30:04Z"
+   },
+   "2026-11-24-4.json.gz": {
+    "seen": 2764,
+    "kept": 1712,
+    "inserted": 1712,
+    "secs": 0.3,
+    "at": "2026-12-04T02:30:04Z"
+   },
+   "2026-11-25-14.json.gz": {
+    "seen": 4623,
+    "kept": 2918,
+    "inserted": 2918,
+    "secs": 0.5,
+    "at": "2026-12-04T02:30:05Z"
+   },
+   "2026-11-26-23.json.gz": {
+    "seen": 4331,
+    "kept": 2552,
+    "inserted": 2552,
+    "secs": 0.5,
+    "at": "2026-12-04T02:30:05Z"
+   }
+  },
+  "inserted_total": 13631
+ },
+ "finished_at": "2026-12-04T02:30:05Z"
+}
