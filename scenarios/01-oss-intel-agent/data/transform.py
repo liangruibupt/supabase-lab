@@ -1,4 +1,5 @@
 """Pure (no network) transforms shared by the loaders and covered by tests/."""
+import hashlib
 from datetime import datetime, timedelta, timezone
 
 CATEGORIES = ("vector-db", "llm-inference", "agent-framework", "database",
@@ -33,6 +34,73 @@ def normalize_event(ev: dict):
         a = (ev.get("payload") or {}).get("action")
         action = a[:32] if isinstance(a, str) else None
     return (eid, t, action, ts, rid, repo_name, login[:255])
+
+
+_TYPE_MARKERS = tuple(f'"type":"{t}"'.encode() for t in EVENT_TYPES)
+
+
+def maybe_wanted(line: bytes) -> bool:
+    """Cheap pre-filter before json.loads: does the line mention one of the 4 types?
+
+    Events are written as {"id":"..","type":"..",...}, so the marker sits in the
+    first ~60 bytes; checking a 200-byte prefix lets only ~27% of lines through (PushEvent etc. are skipped)
+    without parsing them. normalize_event still checks the real type.
+    """
+    head = line[:200]
+    return any(m in head for m in _TYPE_MARKERS)
+
+
+class ManifestCheck:
+    """Verify a decompressed hour stream against its OpenDigger .manifest.json.
+
+    The hour file is the segments concatenated in manifest order, so feeding
+    every line in order lets us hash each segment (sha256 over its `size`
+    bytes) and count events. Mismatches are collected, not raised.
+    """
+
+    def __init__(self, manifest: dict):
+        self.m = manifest
+        self.segs = manifest.get("segments") or []
+        self.i, self.seg_bytes, self.lines = 0, 0, 0
+        self.h = hashlib.sha256()
+        self.sha_ok = self.sha_bad = 0
+        self.notes = []
+
+    def feed(self, line: bytes):
+        self.lines += 1
+        if self.i >= len(self.segs):
+            return
+        self.h.update(line)
+        self.seg_bytes += len(line)
+        seg = self.segs[self.i]
+        if self.seg_bytes >= seg["size"]:
+            if self.seg_bytes == seg["size"] and self.h.hexdigest() == seg["sha256"]:
+                self.sha_ok += 1
+            else:
+                self.sha_bad += 1
+                if len(self.notes) < 5:
+                    self.notes.append(f"segment {seg.get('segment_key')} sha256/size mismatch")
+            self.i += 1
+            self.seg_bytes = 0
+            self.h = hashlib.sha256()
+
+    def result(self, compressed_bytes=None) -> dict:
+        exp = self.m.get("event_count")
+        out = {"event_count_manifest": exp, "event_count_seen": self.lines,
+               "event_count_ok": exp == self.lines,
+               "segments": len(self.segs), "segments_sha_ok": self.sha_ok,
+               "segments_sha_bad": self.sha_bad + (len(self.segs) - self.i)}
+        if compressed_bytes is not None:
+            out["compressed_bytes_ok"] = compressed_bytes == self.m.get("compressed_bytes")
+        notes = list(self.notes)
+        if self.i < len(self.segs):
+            notes.append(f"{len(self.segs) - self.i} segments not reached")
+        if not out["event_count_ok"]:
+            notes.append(f"event_count manifest={exp} seen={self.lines}")
+        out["ok"] = out["event_count_ok"] and out["segments_sha_bad"] == 0 \
+            and out.get("compressed_bytes_ok", True)
+        out["notes"] = notes
+        return out
 
 
 def hour_files(start: datetime, end: datetime):
