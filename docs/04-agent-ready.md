@@ -4,7 +4,7 @@
 >
 > 范围：Supabase 托管平台（supabase.com），不含自托管。价格、配额、功能状态以文中官方链接为准，可能随时变化。第三方数据单独标注。
 >
-> 子文档：[04a · Neon 是不是 Agent Ready](04a-neon.md)、[04b · TiDB Cloud 是不是 Agent Ready](04b-tidb-cloud.md)、[04c · Aurora 是不是 Agent Ready](04c-aurora.md)、[04d · PlanetScale 是不是 Agent Ready](04d-planetscale.md)。四篇用本文同一套 C1–C10 评分和 A–D agent 模式，本文第 6 节只保留对比结论，细节见子文档。
+> 子文档：[04a · Neon 是不是 Agent Ready](04a-neon.md)、[04b · TiDB Cloud 是不是 Agent Ready](04b-tidb-cloud.md)、[04c · Aurora 是不是 Agent Ready](04c-aurora.md)、[04d · PlanetScale 是不是 Agent Ready](04d-planetscale.md)、[04e · PolarDB 是不是 Agent Ready](04e-polardb.md)、[04f · OceanBase 是不是 Agent Ready](04f-oceanbase.md)。六篇用本文同一套 C1–C10 评分和 A–D agent 模式，本文第 6 节只保留对比结论，细节见子文档。
 
 ## TL;DR
 
@@ -240,6 +240,24 @@ sequenceDiagram
 | 依据 | 实测 4 项、文档 6 项 | 全部文档 | Starter 实测 5 项、文档 5 项；Premium / Dedicated 全部文档 | 全部文档 | 全部文档 | 全部文档 |
 | 深入文档 | 本文第 2–5 节 | [04a](04a-neon.md) | [04b](04b-tidb-cloud.md) | [04c](04c-aurora.md)、本文 6.1、6.2 | [04c](04c-aurora.md) | [04d](04d-planetscale.md) |
 
+**补充：PolarDB 和 OceanBase（2026-12-07，同一套计分规则，全部依据文档，本仓库没有实测）**
+
+| 产品 / 形态 | 主分 | 含预览 | 强项 | 硬伤 | 深入文档 |
+|---|---|---|---|---|---|
+| PolarDB for MySQL Agentic Database | **20/30** | 20 | 秒级 copy-on-write 分支、缩到零（C2、C3 满分），托管 MCP | 文档里找不到审计、CDC、定时（C8、C9 为 0）；MCP 登录要 `AliyunRAMFullAccess`；MCP 服务只在杭州 | [04e](04e-polardb.md) |
+| PolarDB for PostgreSQL Enterprise Edition（集群 + Serverless） | **20/30** | 20 | pgvector + zhparser / pg_jieba / BM25 中文全文，SQL 审计（C7 满分） | 没有分支，建集群 10–15 分钟（C2 为 1）；本地 MCP 只在客户端按关键字拦写 | [04e](04e-polardb.md) |
+| PolarDB for MySQL Enterprise Edition（集群 + Serverless） | **20/30** | 20 | 向量 + BM25 全文 + IK 分词，审计和 CDC | 同上，没有分支 | [04e](04e-polardb.md) |
+| PolarDB for PostgreSQL Agentic Database（2026-12-01 GA） | **18/30** | 18 | 秒级 copy-on-write 分支、缩到零 | 只在杭州、北京 GA；MCP 没有只读模式；文档里找不到审计、CDC、定时 | [04e](04e-polardb.md) |
+| PolarDB-X Enterprise Edition | **14/30** | 15 | 分布式，审计和 CDC | 全文检索仍是邀测；没有分支，不缩到零（C3 为 0） | [04e](04e-polardb.md) |
+| OceanBase Cloud 集群实例（AWS，MySQL 租户） | **15/30** | 16 | 向量、IK / jieba 中文全文、混合检索、SQL 内 AI 函数都是 GA（C4 满分）；付费 SQL 审计（C7 满分） | 没有 serverless 和缩到零（C3 为 0），AWS 上最小集群约 $1,065/月；建实例 API 只支持阿里云；官方 MCP 只能自托管，`execute_sql` 无服务端只读 | [04f](04f-oceanbase.md) |
+| OceanBase Community Edition（自托管 V4.4.2 LTS） | **15/30** | 16 | 同上 C4 满分 | 自己运维，没有分支 | [04f](04f-oceanbase.md) |
+| seekdb（OceanBase 的 AI 原生版，开源自托管） | **13/30** | 16 | Apache 2.0、可嵌入，文档和 skills 对 LLM 友好（C10 满分） | copy-on-write `FORK DATABASE` 仍是实验性，免注册 D0 只是试用，都只计入含预览；没有审计（C7 为 0） | [04f](04f-oceanbase.md) |
+
+读这张表要注意两点：
+
+- **C4 的可比性。** OceanBase 和 PolarDB 的向量 / 中文全文在各自文档里标为 GA，所以 C4 拿满分；TiDB Cloud Starter 的同类功能 PingCAP 仍标为预览，主分 C4 为 0。这是同一条规则的结果，但 OceanBase 和 PolarDB 都没有经过[实验 3](../experiments/03-rag-supabase-vs-tidb/README.md) 那样的召回率和 DELETE 测试，TiDB 是测过之后才多扣了 1 分。
+- **区域。** PolarDB 的 Agentic Database 目前只在中国区（杭州、北京）可用；OceanBase Cloud 有 AWS 区域，但建实例 API 只支持阿里云。本仓库的实验都跑在 AWS 托管的服务上。
+
 要点和来源：
 
 - **Neon**：Databricks《2026 State of AI Agents》称 Neon 上 80% 的新库和 97% 的分支由 Agent 创建，见 [Databricks 报告](https://www.databricks.com/resources/ebook/state-of-ai-agents)。MCP 服务端强制只读、项目范围，另有 Agent Plan。**主分 23/30（含预览 24/30）**，和 Supabase 持平；Realtime 仍是 beta，所以 C8 主分只有 2。强项是分支带数据、快照可回滚、闲置归零、没有每项目固定费，模式 D 的成本优势很大（1,000 个库每个保留 7 天，按标价估算 Neon 约 $24–41/月、Supabase Pro 约 $2,280/月）。短板是没有平台审计日志和 pgaudit（C7 只有 1）、没有原生队列、Realtime 仍是 beta 且不支持 RLS，API key 不会过期。逐项评分、分支机制和成本算例见 [04a · Neon](04a-neon.md)。
@@ -261,6 +279,12 @@ sequenceDiagram
 | [Aurora DSQL](04c-aurora.md) | 部分是（几秒建空集群，但无分支 / 克隆） | 部分是 | 部分是：事务状态好，向量要放别处 | 部分是（便宜、快，但每次从空库开始；默认每区 20 个集群） |
 | [PlanetScale Postgres](04d-planetscale.md) | 大体是（分支是空库，DDL 要手工再在生产执行） | 否 / 弱（无免费档，MCP 不能建库） | 大体是（pgvector + RLS，无队列 / 实时） | 弱（无 scale-to-zero） |
 | [PlanetScale Vitess](04d-planetscale.md) | 是（deploy request + 审批 + 30 分钟回滚） | 否 / 弱 | 部分是（无行级权限、无定时） | 否（最低 $39 / 生产分支） |
+| [PolarDB Agentic Database（MySQL / PG）](04e-polardb.md) | 是（秒级 copy-on-write 分支） | 部分是（只提供数据库） | 部分是（文档里找不到审计、CDC、定时） | 是（1,000 个会话计算约 $13–29/月；只在中国区） |
+| [PolarDB Enterprise Edition（PG / MySQL）](04e-polardb.md) | 弱（没有分支，建集群 10–15 分钟） | 弱 | PG 是、MySQL 大体是（向量 + 中文全文 + 审计） | 否 |
+| [PolarDB-X Enterprise Edition](04e-polardb.md) | 弱 | 否 | 部分是（全文仍是邀测） | 否 |
+| [OceanBase Cloud](04f-oceanbase.md) | 否 / 弱 | 否 | 是（向量、中文全文、混合检索都是 GA，但未实测） | 否（约 $1,065/月起，不缩到零） |
+| [seekdb](04f-oceanbase.md) | 部分是（只靠实验性 FORK 和 D0 试用） | 否 / 弱 | 大体是（单机或嵌入式） | 是，但只能通过试用 / 实验接口 |
+| [OceanBase Community Edition](04f-oceanbase.md) | 部分是 | 否 | 大体是 | 部分是 / 弱 |
 
 ### 6.1 为什么 Branching 对 Agent Ready 很重要
 
@@ -443,3 +467,5 @@ Aurora（re:Invent 2026）：
 - [04b · TiDB Cloud 是不是 Agent Ready](04b-tidb-cloud.md)
 - [04c · Aurora（PostgreSQL / DSQL）是不是 Agent Ready](04c-aurora.md)
 - [04d · PlanetScale 是不是 Agent Ready](04d-planetscale.md)
+- [04e · PolarDB 是不是 Agent Ready](04e-polardb.md)
+- [04f · OceanBase 是不是 Agent Ready](04f-oceanbase.md)

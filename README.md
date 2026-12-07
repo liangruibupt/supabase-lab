@@ -14,6 +14,8 @@
 | 04b | TiDB Cloud 是不是 Agent Ready Database？（04 子文档） | [docs/04b-tidb-cloud.md](docs/04b-tidb-cloud.md) | Starter 主分 10/30（含预览 15/30）：几乎所有面向 agent 的功能都还是预览或 beta，所以主分低；Premium 9/30、Dedicated 8/30，更高套餐没有分支、向量和全文，且有最低消费。Zero 免注册建库、Starter 闲置归零，中文全文检索最好；但没有 RLS、数据库审计、CDC、队列和定时任务，官方 MCP 带写和用户管理工具，带向量索引的表 DELETE 后向量查询报错 | ✅ 2026-12-04 |
 | 04c | Aurora（PostgreSQL / DSQL）是不是 Agent Ready Database？（04 子文档） | [docs/04c-aurora.md](docs/04c-aurora.md) | Aurora PostgreSQL 主分 24/30（含预览 25/30），几家里最高：IAM 短期令牌、CloudTrail + pgAudit 审计、列级脱敏，分支 copy-on-write 带数据并继承脱敏（预览，每集群 50 个）；短板是没有原生队列。Aurora DSQL 18/30（没有分支和克隆）：闲置归零、审计强，但没有 pgvector、全文、扩展和分支 | ✅ 2026-12-04 |
 | 04d | PlanetScale 是不是 Agent Ready Database？（04 子文档） | [docs/04d-planetscale.md](docs/04d-planetscale.md) | Postgres 19/30、Vitess 16/30：MCP 权限模型最细（按库授权、组织级上限、每次查询临时凭证，Postgres 读角色不绕过 RLS）；但分支是完整副本不是 copy-on-write，没有 scale-to-zero 和免费档，托管 MCP 不能建库或建分支 | ✅ 2026-12-04 |
+| 04e | PolarDB 是不是 Agent Ready Database？（04 子文档） | [docs/04e-polardb.md](docs/04e-polardb.md) | 分五种形态打分，最高 20/30：MySQL Agentic Database 有秒级 copy-on-write 分支和缩到零，但文档里找不到审计、CDC、定时；PG / MySQL Enterprise Edition 有向量、中文全文和审计，但没有分支；PG Agentic 18、PolarDB-X 14。Agentic 形态只在中国区，MCP 安全弱于 Supabase / Aurora | ✅ 2026-12-07 |
+| 04f | OceanBase 是不是 Agent Ready Database？（04 子文档） | [docs/04f-oceanbase.md](docs/04f-oceanbase.md) | OceanBase Cloud 和 Community Edition 15/30、seekdb 13/30（含预览都是 16）：向量、中文全文、混合检索都是 GA，适合 agent 记忆 / RAG；但 Cloud 不缩到零、AWS 上约 $1,065/月起，官方 MCP 只能自托管且没有服务端只读 | ✅ 2026-12-07 |
 
 ## 实验
 
